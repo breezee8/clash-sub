@@ -2,18 +2,24 @@ name: Update Nodes
 
 on:
   schedule:
-    # 每 6 小时跑一次（UTC）
     - cron: '0 */6 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+# 同一时间只跑一个，避免 push 冲突
+concurrency:
+  group: update-nodes
+  cancel-in-progress: false
+
 jobs:
   refresh:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
@@ -32,7 +38,16 @@ jobs:
           git add mobile-compat.yaml desktop-compat.yaml
           if git diff --staged --quiet; then
             echo "no change"
-          else
-            git commit -m "auto: refresh nodes $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
+            exit 0
           fi
+          git commit -m "auto: refresh nodes $(date -u +%Y-%m-%dT%H:%MZ)"
+          # 最多重试 3 次 rebase + push
+          for i in 1 2 3; do
+            if git pull --rebase --autostash origin main && git push origin main; then
+              echo "pushed on attempt $i"
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "push failed"
+          exit 1
