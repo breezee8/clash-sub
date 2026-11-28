@@ -1,0 +1,553 @@
+# 兼容版 | 仅 ss/http/socks5/vmess/trojan，所有 Clash 内核可读
+mixed-port: 7890
+allow-lan: false
+bind-address: '*'
+mode: rule
+log-level: info
+ipv6: true
+unified-delay: true
+tcp-concurrent: true
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+  - '*.lan'
+  - '*.local'
+  - localhost.ptlogin2.qq.com
+  default-nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  nameserver:
+  - https://doh.pub/dns-query
+  - https://dns.alidns.com/dns-query
+  nameserver-policy:
+    geosite:cn: https://doh.pub/dns-query
+proxies:
+- name: 01-US-http-410ms
+  password: gs4BXwT6SW
+  port: 10988
+  server: 154.26.192.123
+  type: http
+  username: fQ67Dpe5dU
+- name: 02-VN-socks5-489ms
+  password: jHsK2gqs
+  port: 62000
+  server: 103.184.113.236
+  type: socks5
+  username: qT46DZLv
+- name: 03-TH-socks5-695ms
+  password: YlRoWvE0dL_cUqS94wPeKnA4
+  port: 62000
+  server: 87.84.49.245
+  type: socks5
+  username: ks878449260d
+- name: 04-US-http-962ms
+  password: exaxgqkKkd0TAMrCxeonWg==
+  port: 443
+  server: usgp1-cdn-route.couldflare-cdn.com
+  tls: true
+  type: http
+  udp: true
+  username: mrwdfNTD8M79LCukCieldrqZWqs=
+- name: 05-JP-http-1047ms
+  port: 443
+  server: fan.571589.xyz
+  tls: true
+  type: http
+- name: 06-DE-http-1106ms
+  port: 9002
+  server: 158.173.154.1
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: 07-US-http-1126ms
+  password: 'null'
+  port: 9002
+  server: 138.199.35.219
+  skip-cert-verify: true
+  sni: 138.199.35.219
+  tls: true
+  type: http
+  username: 'null'
+- name: 08-US-http-1128ms
+  password: ''
+  port: 9002
+  server: 138.199.35.200
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+- name: 09-US-http-1154ms
+  password: ''
+  port: 9002
+  server: 138.199.35.201
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+- name: 10-RO-http-1166ms
+  port: 9002
+  server: 193.176.84.25
+  skip-cert-verify: true
+  tls: true
+  type: http
+- name: 11-IE-http-1211ms
+  port: 443
+  server: 34.249.214.108
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: 12-RO-http-1211ms
+  port: 9002
+  server: 193.176.84.37
+  skip-cert-verify: true
+  sni: www.bing.com
+  tls: true
+  type: http
+- name: 13-RO-http-1219ms
+  port: 9002
+  server: 193.176.84.34
+  skip-cert-verify: true
+  tls: true
+  type: http
+- name: 14-TH-socks5-1233ms
+  password: Ks4Iab43
+  port: 42000
+  server: 82.47.152.151
+  type: socks5
+  username: userLjVB
+- name: 15-RO-http-1258ms
+  port: 9002
+  server: 193.176.84.24
+  skip-cert-verify: true
+  tls: true
+  type: http
+- name: 16-NL-http-1272ms
+  password: 'null'
+  port: 9002
+  server: 84.17.47.147
+  skip-cert-verify: true
+  sni: 84.17.47.147
+  tls: true
+  type: http
+  username: 'null'
+- name: 17-US-http-1280ms
+  password: 'null'
+  port: 443
+  server: fan.365747.xyz
+  sni: fan.365747.xyz
+  tls: true
+  type: http
+  username: 'null'
+- name: 18-US-http-1493ms
+  port: 9443
+  server: 38.95.111.226
+  skip-cert-verify: true
+  tls: true
+  type: http
+- name: 19-SG-socks5-1562ms
+  password: '8888'
+  port: 1080
+  server: 47.236.168.243
+  type: socks5
+  username: '8888'
+- name: 20-SG-http-1618ms
+  password: ''
+  port: 9443
+  server: 149.88.99.209
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+- name: 21-RO-http-1685ms
+  password: 'null'
+  port: 9002
+  server: 193.176.84.27
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+- name: 22-NL-http-1851ms
+  password: None
+  port: 9002
+  server: 84.17.47.149
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: 23-TH-socks5-1885ms
+  password: fAgE2jqK
+  port: 42000
+  server: 151.246.108.69
+  type: socks5
+  username: h87527jJ
+- name: 24-TH-socks5-1942ms
+  password: 1pB7HV6u
+  port: 42000
+  server: 151.246.109.158
+  type: socks5
+  username: AJ3d9gJw
+- name: 25-NL-http-2041ms
+  password: freeuser1
+  port: 9251
+  server: nl205.freeconnect.link
+  sni: nl205.freeconnect.link
+  tls: true
+  type: http
+  username: freeuser1
+- name: 26-NL-http-2053ms
+  port: 9002
+  server: 84.17.47.124
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: 27-RO-http-2058ms
+  password: 'null'
+  port: 9002
+  server: 193.176.84.23
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+- name: 28-RO-http-2115ms
+  password: 'null'
+  port: 9002
+  server: 193.176.84.31
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+- name: 29-RO-http-2180ms
+  password: 'null'
+  port: 9002
+  server: 193.176.84.26
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+- name: 30-US-http-2287ms
+  password: ''
+  port: 9002
+  server: 138.199.35.212
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+- name: 31-RO-http-2423ms
+  password: 'null'
+  port: 9002
+  server: 193.176.84.35
+  skip-cert-verify: true
+  sni: 193.176.84.35
+  tls: true
+  type: http
+  username: 'null'
+- name: 32-RO-http-2523ms
+  password: 'null'
+  port: 9002
+  server: 193.176.84.19
+  skip-cert-verify: true
+  tls: true
+  type: http
+  username: 'null'
+- name: 33-UNK-http-2609ms
+  port: 443
+  server: 149.34.248.65
+  skip-cert-verify: true
+  sni: 149.34.248.65
+  tls: true
+  type: http
+- name: 34-UNK-http-2638ms
+  password: ''
+  port: 443
+  server: 149.88.21.129
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+- name: 35-EC-http-2841ms
+  password: ''
+  port: 9443
+  server: 38.165.231.71
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+- name: 36-US-http-3153ms
+  password: ''
+  port: 9002
+  server: 138.199.35.207
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+  username: ''
+- name: 37-US-socks5-3356ms
+  password: l1tlrdx52v
+  port: 62000
+  server: 66.253.2.69
+  type: socks5
+  username: u_rb1dba2
+- name: 38-NL-http-5224ms
+  password: None
+  port: 9002
+  server: 84.17.47.123
+  skip-cert-verify: true
+  tls: true
+  type: http
+  udp: true
+- name: 39-RO-http-5235ms
+  port: 9002
+  server: 193.176.84.36
+  skip-cert-verify: true
+  sni: www.bing.com
+  tls: true
+  type: http
+proxy-groups:
+- name: 🚀 节点选择
+  type: select
+  proxies:
+  - ♻️ 免费自动
+  - 🔒 优先WARP(AI专用)
+  - 🇺🇸 美国
+  - 🇻🇳 越南
+  - 🇹🇭 泰国
+  - 🇯🇵 日本
+  - 🇩🇪 德国
+  - 🇷🇴 罗马尼亚
+  - 🇮🇪 爱尔兰
+  - 🇳🇱 荷兰
+  - 🇸🇬 新加坡
+  - 🏳️ 未识别
+  - 🇪🇨 厄瓜多尔
+  - DIRECT
+- name: ♻️ 免费自动
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 50
+  proxies:
+  - 01-US-http-410ms
+  - 02-VN-socks5-489ms
+  - 03-TH-socks5-695ms
+  - 04-US-http-962ms
+  - 05-JP-http-1047ms
+  - 06-DE-http-1106ms
+  - 07-US-http-1126ms
+  - 08-US-http-1128ms
+  - 09-US-http-1154ms
+  - 10-RO-http-1166ms
+  - 11-IE-http-1211ms
+  - 12-RO-http-1211ms
+  - 13-RO-http-1219ms
+  - 14-TH-socks5-1233ms
+  - 15-RO-http-1258ms
+  - 16-NL-http-1272ms
+  - 17-US-http-1280ms
+  - 18-US-http-1493ms
+  - 19-SG-socks5-1562ms
+  - 20-SG-http-1618ms
+  - 21-RO-http-1685ms
+  - 22-NL-http-1851ms
+  - 23-TH-socks5-1885ms
+  - 24-TH-socks5-1942ms
+  - 25-NL-http-2041ms
+  - 26-NL-http-2053ms
+  - 27-RO-http-2058ms
+  - 28-RO-http-2115ms
+  - 29-RO-http-2180ms
+  - 30-US-http-2287ms
+  - 31-RO-http-2423ms
+  - 32-RO-http-2523ms
+  - 33-UNK-http-2609ms
+  - 34-UNK-http-2638ms
+  - 35-EC-http-2841ms
+  - 36-US-http-3153ms
+  - 37-US-socks5-3356ms
+  - 38-NL-http-5224ms
+  - 39-RO-http-5235ms
+- name: 🔒 优先WARP(AI专用)
+  type: fallback
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  proxies:
+  - ♻️ 免费自动
+- name: 🇺🇸 美国
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 50
+  proxies:
+  - 01-US-http-410ms
+  - 04-US-http-962ms
+  - 07-US-http-1126ms
+  - 08-US-http-1128ms
+  - 09-US-http-1154ms
+  - 17-US-http-1280ms
+  - 18-US-http-1493ms
+  - 30-US-http-2287ms
+  - 36-US-http-3153ms
+  - 37-US-socks5-3356ms
+- name: 🇻🇳 越南
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 50
+  proxies:
+  - 02-VN-socks5-489ms
+- name: 🇹🇭 泰国
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 50
+  proxies:
+  - 03-TH-socks5-695ms
+  - 14-TH-socks5-1233ms
+  - 23-TH-socks5-1885ms
+  - 24-TH-socks5-1942ms
+- name: 🇯🇵 日本
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 50
+  proxies:
+  - 05-JP-http-1047ms
+- name: 🇩🇪 德国
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 50
+  proxies:
+  - 06-DE-http-1106ms
+- name: 🇷🇴 罗马尼亚
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 50
+  proxies:
+  - 10-RO-http-1166ms
+  - 12-RO-http-1211ms
+  - 13-RO-http-1219ms
+  - 15-RO-http-1258ms
+  - 21-RO-http-1685ms
+  - 27-RO-http-2058ms
+  - 28-RO-http-2115ms
+  - 29-RO-http-2180ms
+  - 31-RO-http-2423ms
+  - 32-RO-http-2523ms
+  - 39-RO-http-5235ms
+- name: 🇮🇪 爱尔兰
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 50
+  proxies:
+  - 11-IE-http-1211ms
+- name: 🇳🇱 荷兰
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 50
+  proxies:
+  - 16-NL-http-1272ms
+  - 22-NL-http-1851ms
+  - 25-NL-http-2041ms
+  - 26-NL-http-2053ms
+  - 38-NL-http-5224ms
+- name: 🇸🇬 新加坡
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 50
+  proxies:
+  - 19-SG-socks5-1562ms
+  - 20-SG-http-1618ms
+- name: 🏳️ 未识别
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 50
+  proxies:
+  - 33-UNK-http-2609ms
+  - 34-UNK-http-2638ms
+- name: 🇪🇨 厄瓜多尔
+  type: url-test
+  url: http://www.gstatic.com/generate_204
+  interval: 180
+  tolerance: 50
+  proxies:
+  - 35-EC-http-2841ms
+- name: 🎯 全球直连
+  type: select
+  proxies:
+  - DIRECT
+  - 🚀 节点选择
+- name: 🛑 全球拦截
+  type: select
+  proxies:
+  - REJECT
+  - DIRECT
+- name: 🐟 漏网之鱼
+  type: select
+  proxies:
+  - 🚀 节点选择
+  - ♻️ 免费自动
+  - DIRECT
+rules:
+- DOMAIN-SUFFIX,lan,🎯 全球直连
+- DOMAIN-SUFFIX,local,🎯 全球直连
+- DOMAIN-SUFFIX,localhost,🎯 全球直连
+- IP-CIDR,127.0.0.0/8,🎯 全球直连,no-resolve
+- IP-CIDR,10.0.0.0/8,🎯 全球直连,no-resolve
+- IP-CIDR,172.16.0.0/12,🎯 全球直连,no-resolve
+- IP-CIDR,192.168.0.0/16,🎯 全球直连,no-resolve
+- IP-CIDR,100.64.0.0/10,🎯 全球直连,no-resolve
+- DOMAIN-SUFFIX,github.com,🚀 节点选择
+- DOMAIN-SUFFIX,githubusercontent.com,🚀 节点选择
+- DOMAIN-SUFFIX,githubassets.com,🚀 节点选择
+- DOMAIN-SUFFIX,google.com,🚀 节点选择
+- DOMAIN-SUFFIX,gstatic.com,🚀 节点选择
+- DOMAIN-SUFFIX,googleapis.com,🚀 节点选择
+- DOMAIN-SUFFIX,youtube.com,🚀 节点选择
+- DOMAIN-SUFFIX,googlevideo.com,🚀 节点选择
+- DOMAIN-SUFFIX,ytimg.com,🚀 节点选择
+- DOMAIN-SUFFIX,twitter.com,🚀 节点选择
+- DOMAIN-SUFFIX,x.com,🚀 节点选择
+- DOMAIN-SUFFIX,twimg.com,🚀 节点选择
+- DOMAIN-SUFFIX,telegram.org,🚀 节点选择
+- DOMAIN-SUFFIX,t.me,🚀 节点选择
+- DOMAIN-SUFFIX,tdesktop.com,🚀 节点选择
+- DOMAIN-SUFFIX,telegram-cdn.org,🚀 节点选择
+- DOMAIN-SUFFIX,discord.com,🚀 节点选择
+- DOMAIN-SUFFIX,discordapp.com,🚀 节点选择
+- DOMAIN-SUFFIX,wikipedia.org,🚀 节点选择
+- DOMAIN-SUFFIX,reddit.com,🚀 节点选择
+- DOMAIN-SUFFIX,medium.com,🚀 节点选择
+- DOMAIN-SUFFIX,docker.com,🚀 节点选择
+- DOMAIN-SUFFIX,pypi.org,🚀 节点选择
+- DOMAIN-SUFFIX,npmjs.org,🚀 节点选择
+- DOMAIN-KEYWORD,doubleclick,🛑 全球拦截
+- DOMAIN-SUFFIX,googlesyndication.com,🛑 全球拦截
+- DOMAIN-SUFFIX,googleadservices.com,🛑 全球拦截
+- DOMAIN-SUFFIX,cn,🎯 全球直连
+- GEOIP,CN,🎯 全球直连
+- MATCH,🚀 节点选择
+tun:
+  enable: true
+  stack: mixed
+  dns-hijack:
+  - any:53
+  auto-route: true
+  auto-detect-interface: true
