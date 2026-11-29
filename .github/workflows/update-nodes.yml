@@ -132,15 +132,17 @@ jobs:
             data/history.json
           retention-days: 7
 
-      - name: Commit and push
-        if: github.event.inputs.dry_run != 'true'
+      - name: Commit and push (main only)
+        # 只在 main 分支推送。其他分支（feature/*）走这条流程时只验证不提交，
+        # 符合「先在分支验证，授权后再合并」的约束。
+        if: github.ref == 'refs/heads/main' && github.event.inputs.dry_run != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add mobile.yaml desktop.yaml mobile-compat.yaml desktop-compat.yaml                   fast.yaml stable.yaml REPORT.md REPORT.json                   data/sources_status.json data/history.json docs/ 2>/dev/null ||           git add mobile.yaml desktop.yaml mobile-compat.yaml desktop-compat.yaml                   REPORT.md REPORT.json data/
+          git add -A
           if git diff --staged --quiet; then
             echo "no change"
             exit 0
@@ -148,7 +150,7 @@ jobs:
           git commit -m "auto: refresh nodes $(date -u +%Y-%m-%dT%H:%MZ)"
           git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           for i in 1 2 3; do
-            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+            if git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then
               echo "pushed on attempt $i"
               exit 0
             fi
@@ -156,3 +158,8 @@ jobs:
           done
           echo "push failed after 3 attempts"
           exit 1
+
+      - name: Report (branch run)
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::notice::分支运行不提交。产物已上传为 artifact，供人工审核后合并。"
