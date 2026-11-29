@@ -1,186 +1,314 @@
 # Clash 订阅
 
-自动更新的 Clash 节点订阅。每 6 小时抓取公开节点源，筛选后重新生成配置。
+一个**会自动更新的免费节点订阅**。复制一条链接，粘到 Clash 里，就能用。
 
-## 订阅地址
+每 6 小时自动换一批节点，全部经过真实测试——只发布真正能上网的。
 
-### 手机
+> **仓库已迁移**：旧地址 `breezee6/clash-sub` 已停用，只维护 `breezee8/clash-sub`。
 
-```
-https://cdn.jsdelivr.net/gh/breezee6/clash-sub@main/mobile-compat.yaml
-```
+---
 
-### 电脑
+## 一、复制这条链接
 
-```
-https://cdn.jsdelivr.net/gh/breezee6/clash-sub@main/desktop-compat.yaml
-```
-
-两个文件的区别只有一个：手机版带 `tun` 段（Android/iOS 靠它接管流量），电脑版不带（TUN 由客户端自己的开关控制）。
-
-### 备用地址
-
-jsDelivr 抽风的时候用 GitHub 直连：
+**手机用这个 👇**
 
 ```
-https://raw.githubusercontent.com/breezee6/clash-sub/main/mobile-compat.yaml
-https://raw.githubusercontent.com/breezee6/clash-sub/main/desktop-compat.yaml
+https://cdn.jsdelivr.net/gh/breezee8/clash-sub@main/mobile.yaml
 ```
 
-## 导入方法
-
-### Android — Clash Meta for Android
-
-1. 打开 App，进**配置**
-2. 右下角 `+` → **从 URL 导入**
-3. 粘贴手机版地址
-4. 下载完点一下启用，允许 VPN 权限
-
-### iOS — Stash
-
-1. 进**配置**
-2. 右上角 `+` → **Download from URL**
-3. 粘贴地址，保存
-
-### iOS — Shadowrocket
-
-1. 右上角 `+` → 类型选 **Subscribe**
-2. 粘贴地址
-3. 回到首页下拉刷新
-
-### 电脑 — Clash Plus / Clash Verge
-
-**Clash Plus**：配置 → 添加 → 从 URL → 粘贴电脑版地址
-
-**Clash Verge Rev**：配置 → 新建 → 远程 → 粘贴地址
-
-> 用桌面版（`desktop-compat.yaml`），不要用手机版。手机版里的 `tun.enable: true` 在某些桌面客户端上会强制开启 TUN，可能导致需要管理员权限或网络异常。
-
-## 这个订阅里有什么
+**电脑用这个 👇**
 
 ```
-节点:   ~120 个（每次更新数量浮动）
-协议:   ss / http / socks5 / vmess / trojan
-分组:   🚀 节点选择 / ♻️ 自动选择 / 🎯 全球直连 / 🛑 全球拦截 / 🐟 漏网之鱼
-规则:   局域网 + 国内域名/IP 直连，其余走代理
+https://cdn.jsdelivr.net/gh/breezee8/clash-sub@main/desktop.yaml
 ```
 
-`♻️ 自动选择` 是 `url-test` 类型，每 300 秒测一次，自动切换到最快的节点。平时不用手动选。
-
-## 自动更新是怎么跑的
+**老客户端用这个 👇**（Shadowrocket、Clash for Windows 等旧版本）
 
 ```
-每 6 小时（UTC 0/6/12/18 点，北京时间 8/14/20/2 点）
-        ↓
-GitHub Actions 执行 scripts/fetch_nodes.py
-        ↓
-抓取 4 个公开节点源
-        ↓
-过滤：只保留通用协议，剔除占位 IP（192.0.2.x 等）
-        ↓
-按 (类型, 服务器, 端口) 去重
-        ↓
-TCP 探测，2.5 秒内连不上的丢弃
-        ↓
-生成 mobile-compat.yaml 和 desktop-compat.yaml
-        ↓
-自动 commit + push
+https://cdn.jsdelivr.net/gh/breezee8/clash-sub@main/mobile-compat.yaml
 ```
 
-工作流文件在 `.github/workflows/update-nodes.yml`，加了并发锁，同一时间只跑一个实例。
+> 三个有什么区别？往下看 [订阅怎么选](#四订阅怎么选)。
 
-### 手动触发一次
+---
 
-仓库页面 → **Actions** → 左侧 **Update Nodes** → 右侧 **Run workflow** → **Run workflow**。
+## 二、怎么导入
 
-或者命令行：
+### 📱 安卓 — Clash Meta for Android
 
-```bash
-curl -X POST \
-  -H "Authorization: token <你的token>" \
-  -H "Accept: application/vnd.github+json" \
-  https://api.github.com/repos/breezee6/clash-sub/actions/workflows/update-nodes.yml/dispatches \
-  -d '{"ref":"main"}'
+```
+① 打开 App → 点「配置」（Profiles）
+② 右下角 + 号 → 选「从 URL 导入」
+③ 粘贴上面的链接 → 确定
+④ 等几秒下载完 → 点一下启用
+⑤ 第一次会弹 VPN 权限 → 允许
 ```
 
-### 本地跑一次看看
+### 🍎 iOS — Stash
 
-```bash
-pip install pyyaml
-python scripts/fetch_nodes.py
+```
+① 打开 App → 配置（Configuration）
+② 右上角 + 号 → Download from URL
+③ 粘贴链接 → 保存
+④ 点一下启用
 ```
 
-会在当前目录生成两个 yaml。
+### 🍎 iOS — Shadowrocket（小火箭）
 
-## 出问题怎么查
-
-### 订阅拉不下来
-
-按顺序排查：
-
-```bash
-# 1. jsDelivr 通不通
-curl -I https://cdn.jsdelivr.net/gh/breezee6/clash-sub@main/mobile-compat.yaml
-
-# 2. GitHub 直连通不通
-curl -I https://raw.githubusercontent.com/breezee6/clash-sub/main/mobile-compat.yaml
+```
+① 右上角 + 号 → 类型选 Subscribe
+② URL 栏粘贴「老客户端用」那条链接
+③ 完成 → 回首页下拉刷新
 ```
 
-两个都不通 → 换网络（切移动数据试试），或者挂代理。
+### 💻 电脑 — Clash Verge / Mihomo Party / Clash Plus
 
-### 拉到了但节点全超时
-
-**这是正常现象。** 免费公共节点寿命很短，几天到几周就死一批。
-
-配置里 `♻️ 自动选择` 会自动挑最快的，但前提是池子里还有活的。如果全部超时：
-
-1. 去仓库看最近一次自动更新是什么时候
-2. 如果超过 12 小时没更新，Actions 可能挂了 → 手动触发一次
-3. 如果刚更新过还是全超时，说明这批源本身质量差 → 等下一轮
-
-### 改了配置但 Clash 没变
-
-jsDelivr 有缓存，推完不会立刻生效。三个办法：
-
-```bash
-# ① 主动刷缓存
-curl https://purge.jsdelivr.net/gh/breezee6/clash-sub@main/mobile-compat.yaml
-
-# ② 用 commit hash 代替 main（绕开缓存）
-https://cdn.jsdelivr.net/gh/breezee6/clash-sub@<commit-sha>/mobile-compat.yaml
-
-# ③ 直接用 raw 地址
-https://raw.githubusercontent.com/breezee6/clash-sub/main/mobile-compat.yaml
+```
+① 打开客户端 → 配置 / Profiles
+② 新建 → 从 URL 导入 / Remote
+③ 粘贴电脑版链接
+④ 下载完点一下启用
 ```
 
-### Actions 报错失败
+> ⚠️ 电脑上**不要**用手机版链接。手机版会强制开启 TUN 模式，某些桌面客户端会要求管理员权限或导致网络异常。
 
-去 **Actions** 页面点开失败的那次运行，展开 **Commit if changed** 这一步看日志。
+---
 
-最常见的是两种：
+## 三、它是怎么工作的
 
-- **push 冲突**：已经加了并发锁和 rebase 重试，理论上不会再出。真出了就手动 Run workflow 一次
-- **抓取源挂了**：某个节点源 404 或改格式了，改 `scripts/fetch_nodes.py` 里的 `SOURCES` 列表
+```
+     ┌──────────────────────────────────────┐
+     │   每 6 小时自动跑一次（北京时间       │
+     │   8:00 / 14:00 / 20:00 / 2:00）      │
+     └──────────────────┬───────────────────┘
+                        ▼
+     ┌──────────────────────────────────────┐
+     │  从 10 个公开节点站抓取               │
+     │  约 3000 个候选节点                   │
+     └──────────────────┬───────────────────┘
+                        ▼
+     ┌──────────────────────────────────────┐
+     │  安全检查（六道门槛）                 │
+     │  · 协议白名单                        │
+     │  · 字段白名单（未知字段直接丢）       │
+     │  · 强制开启 TLS 证书验证             │
+     │  · 拦截内网/环回/保留地址             │
+     │  · 防 DNS 重绑定                     │
+     │  · 拒绝可疑插件                       │
+     │  ─────────────────                   │
+     │  淘汰约 13%                          │
+     └──────────────────┬───────────────────┘
+                        ▼
+     ┌──────────────────────────────────────┐
+     │  🇨🇳 端口能否连上？                   │
+     │  697 个能连                           │
+     └──────────────────┬───────────────────┘
+                        ▼
+     ┌──────────────────────────────────────┐
+     │  🔌 代理协议能否握手？                │
+     │  🌐 能否真的打开网页？                │
+     │  ⚡ 能否跑满带宽？                    │
+     │  ─────────────────                   │
+     │  只剩 147 个真的能用                  │
+     └──────────────────┬───────────────────┘
+                        ▼
+     ┌──────────────────────────────────────┐
+     │  按延迟/速度/稳定性打分排序           │
+     │  切成 6 份订阅，自动推送到 GitHub     │
+     └──────────────────────────────────────┘
+```
 
-## 安全提示
+**关键点：端口能连 ≠ 能用。**
 
-- 这个仓库是**公开**的，所以里面**不放任何私密东西**：没有 WARP 私钥、没有付费机场的凭证
-- 节点来自公开的免费节点池，安全性无法保证。**不要用这些节点登录网银、邮箱、公司系统**
-- 免费节点的出口 IP 是机房 IP，大部分会被流媒体和 AI 服务风控
+从 697 个「端口能连」里，只有 **147 个真的能上网**。市面上很多免费订阅直接把 697 个全发出来，实际可用率只有 20%。这份订阅只发那 147 个。
 
-如果只是临时用一下、测测连通性，够了。日常稳定使用建议用付费机场或自建。
+---
 
-## 修改配置
+## 四、订阅怎么选
 
-改 `scripts/fetch_nodes.py`：
+| 文件 | 节点数 | 协议 | 适合谁 |
+|---|---|---|---|
+| `mobile.yaml` | 147 | 全部 7 种 | 📱 手机，内核够新 |
+| `desktop.yaml` | 147 | 全部 7 种 | 💻 电脑，内核够新 |
+| `fast.yaml` | 84 | 全部 7 种 | ⚡ 只要快的（延迟 <300ms） |
+| `stable.yaml` | 142 | 全部 7 种 | 🛡️ 只要稳的（成功率 100%） |
+| `mobile-compat.yaml` | 99 | 只有 4 种老协议 | 🕰️ 老客户端 |
+| `desktop-compat.yaml` | 99 | 只有 4 种老协议 | 🕰️ 老客户端 |
 
-| 想改什么 | 改哪里 |
+### 什么时候用 compat 版
+
+如果导入后报这种错：
+
+```
+unsupported proxy type: vless
+parse config failed
+```
+
+说明你的客户端太老，不认识 `vless` / `hysteria2` / `anytls` 这些新协议。**换成 `mobile-compat.yaml`** 就行——它只保留 `ss` / `vmess` / `trojan` / `socks5` / `http` 这五种所有客户端都认识的。
+
+**不确定自己客户端新不新？** 先用主链接。报错了再换 compat 版。
+
+---
+
+## 五、它安全吗
+
+说实话，分层看：
+
+### ✅ 做到了什么
+
+| 项目 | 说明 |
 |---|---|
-| 加节点源 | `SOURCES` 列表 |
-| 支持更多协议 | `KEEP_TYPES` 集合 |
-| 每次保留多少节点 | `final = alive[:120]` 里的 120 |
-| 探测超时 | `tcp_ok()` 的 `timeout=2.5` |
-| DNS 设置 | 生成的 `cfg["dns"]` |
-| 分流规则 | 生成的 `cfg["rules"]` |
+| **TLS 验证强制开启** | 每个节点的 `skip-cert-verify` 都被强制改成 `false`，证书不对就拒绝连接 |
+| **不收录可疑配置** | 带 SIP003 插件的 ss 节点、SNI 写 IP 的节点，一律拒收 |
+| **日志不泄露凭证** | 报告和历史文件里查不到任何密码、UUID、节点地址 |
+| **公开可审计** | 全部代码在这，抓什么、怎么筛、发什么，都能查 |
 
-改完推上去，下一轮自动更新就会用新逻辑。想立刻生效就手动 Run workflow。
+### ⚠️ 做不到什么
+
+**这些节点不是我的。** 它们来自公开的免费节点池，运营方是匿名的。
+
+| 风险 | 说明 |
+|---|---|
+| **能看到你访问哪些网站** | 你访问 `google.com`，节点运营方看得到这个域名（但看不到内容，因为 HTTPS 加密） |
+| **可能记录连接日志** | 免费节点靠什么赚钱？没人知道 |
+| **出口 IP 是机房 IP** | 流媒体、AI 服务经常风控 |
+
+### 🚫 千万别做的事
+
+```
+❌ 用这些节点登录网银、支付宝
+❌ 登录公司邮箱、内部系统
+❌ 登录有二次验证的主账号
+❌ 访问 http:// 开头的网站时输入密码（明文传输）
+```
+
+**日常刷网页、看视频、查资料——没问题。** 敏感操作请关掉代理，或者用付费服务。
+
+### 🛡️ 国内网站不经过代理
+
+配置里有 `GEOIP,CN,直连` 规则。打开百度、淘宝、B站、微信时，流量**直接连**，根本不经过节点。
+
+所以不用担心中文网站的隐私问题。
+
+---
+
+## 六、出问题了怎么办
+
+```
+订阅拉不下来？
+│
+├─ 换个网络试试（WiFi 换 4G，或者反过来）
+│
+├─ 用备用地址（把 cdn.jsdelivr.net 换成 raw.githubusercontent.com）
+│  https://raw.githubusercontent.com/breezee8/clash-sub/main/mobile.yaml
+│
+└─ 还是不行 → 说明 jsDelivr 在你那边被墙了，挂个梯子再试
+
+─────────────────────────────────────────────
+
+拉下来了，但节点全是超时 / 显示 0ms？
+│
+├─ 这是正常的。免费节点几天就死一批
+│
+├─ 去 Actions 页面看最近一次自动更新是什么时候
+│  https://github.com/breezee8/clash-sub/actions
+│
+├─ 超过 12 小时没更新 → 手动点一次「Run workflow」
+│
+└─ 刚更新过还是全超时 → 这批源质量差，等下一轮（最多 6 小时）
+
+─────────────────────────────────────────────
+
+导入报错 unsupported proxy type？
+│
+└─ 客户端太老，换 compat 版：
+   https://cdn.jsdelivr.net/gh/breezee8/clash-sub@main/mobile-compat.yaml
+
+─────────────────────────────────────────────
+
+浏览器打不开国外网站，但国内正常？
+│
+├─ 检查系统代理有没有被关掉
+│  Windows：设置 → 网络和 Internet → 代理
+│
+└─ 或者客户端里节点没选中（点一下节点，或者切到「自动选择」）
+
+─────────────────────────────────────────────
+
+改了配置但 Clash 里没变化？
+│
+└─ 是 CDN 缓存。刷新一下：
+   https://purge.jsdelivr.net/gh/breezee8/clash-sub@main/mobile.yaml
+```
+
+---
+
+## 七、数据看板
+
+每次运行都会生成报告，包含漏斗、延迟分布、速度分布、协议构成。
+
+- **网页版**（手机也能看）：部署 Pages 后访问 `docs/index.html`
+- **Markdown 版**：[REPORT.md](REPORT.md)
+- **原始数据**：[REPORT.json](REPORT.json)
+
+---
+
+## 八、给折腾党
+
+想自己跑、改规则、加节点源？
+
+| 文档 | 内容 |
+|---|---|
+| [ARCHITECTURE.md](ARCHITECTURE.md) | 完整流程原理、8 个阶段详解、设计决策 |
+| [UPGRADE_REPORT.md](UPGRADE_REPORT.md) | 从 v1 到 v2 改了什么、为什么改 |
+
+### 本地跑一次
+
+```bash
+pip install -r requirements.txt
+python scripts/fetch_nodes.py                 # 完整流程
+python scripts/fetch_nodes.py --no-proxy-test # 只分析不发布（调试用）
+python tests/run_all.py                       # 跑单元测试
+```
+
+### 目录结构
+
+```
+clash-sub/
+├── README.md           ← 你在看的这个
+├── ARCHITECTURE.md     流程原理
+├── UPGRADE_REPORT.md   升级记录
+├── config/             所有可调参数
+│   ├── sources.yaml      抓哪些站
+│   ├── security.yaml     安全规则
+│   ├── runtime.yaml      并发/超时
+│   └── score.yaml        评分权重
+├── scripts/            9 个模块
+├── tests/              单元测试
+├── docs/               监控页面
+└── *.yaml              6 个订阅（自动生成）
+```
+
+### 想改什么
+
+| 需求 | 改哪个文件 |
+|---|---|
+| 加节点源 | `config/sources.yaml` |
+| 放宽/收紧安全规则 | `config/security.yaml` |
+| 调并发和超时 | `config/runtime.yaml` |
+| 调评分权重 | `config/score.yaml` |
+| 改分流规则 | `scripts/fetch_nodes.py` 的 `build_config()` |
+
+---
+
+## 九、一句话总结
+
+> **复制链接 → 粘进 Clash → 完事。**
+>
+> 每 6 小时自动换新的，只发真正能用的，国内网站不绕路。
+>
+> 免费节点有风险，别用来登重要账号。
+
+---
+
+<sub>数据每次运行都会变，本文档里的数字是最近一次运行的快照。看实时数据请点 [REPORT.md](REPORT.md)。</sub>

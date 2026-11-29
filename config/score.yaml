@@ -1,0 +1,28 @@
+# 评分权重
+#
+# 分数只用于内部排序与分级，**不是安全认证**。
+# 安全不合格的节点在 security_check 阶段已被隔离，不会到这里打分。
+#
+# 四项权重之和建议为 1.0。
+
+weights:
+  latency: 0.40    # 延迟分（对数衰减，低延迟区间更敏感）
+  success: 0.30    # 探针成功率
+  speed: 0.20      # 下载速度分（对数衰减）
+  history: 0.10    # 历史在线率；首次出现的节点给 50 分中性值
+
+# 打分基准（改这里会整体平移分数分布）
+benchmark:
+  latency_best_ms: 50        # <= 此值延迟项满分
+  latency_worst_ms: 1500     # >= 此值延迟项零分
+  speed_best_mbps: 20.0      # >= 此值速度项满分
+  speed_worst_mbps: 0.5      # <= 此值速度项零分
+
+# 分级阈值
+tiers:
+  fast:
+    min_score: 70
+    max_latency_ms: 300
+  stable:
+    min_score: 55
+    require_full_success: true

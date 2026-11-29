@@ -1,0 +1,210 @@
+{
+ "meta": {
+  "generated_at": "2026-11-29T12:25:58Z",
+  "run_id": "",
+  "commit": "",
+  "duration_sec": 92.3,
+  "engine": "clash-sub 2.0"
+ },
+ "sources": {
+  "enabled": 10,
+  "ok": 9,
+  "failed": 1,
+  "detail": {
+   "ruk1ng001": {
+    "ok": true,
+    "items": 47,
+    "error": ""
+   },
+   "ermaozi": {
+    "ok": true,
+    "items": 319,
+    "error": ""
+   },
+   "pawdroid": {
+    "ok": true,
+    "items": 0,
+    "error": ""
+   },
+   "anaer": {
+    "ok": true,
+    "items": 1795,
+    "error": ""
+   },
+   "barabama": {
+    "ok": true,
+    "items": 723,
+    "error": ""
+   },
+   "w1770946466": {
+    "ok": true,
+    "items": 185,
+    "error": ""
+   },
+   "mahdibland": {
+    "ok": true,
+    "items": 80,
+    "error": ""
+   },
+   "peasoft": {
+    "ok": true,
+    "items": 0,
+    "error": ""
+   },
+   "ripaojiedian": {
+    "ok": true,
+    "items": 14,
+    "error": ""
+   },
+   "freefq": {
+    "ok": false,
+    "items": 0,
+    "error": "yaml_not_mapping"
+   }
+  }
+ },
+ "funnel": {
+  "candidates": 3163,
+  "parsed": 3163,
+  "deduped": 3163,
+  "security_passed": 2774,
+  "security_rejected": 389,
+  "tcp_reachable": 0,
+  "handshake_ok": 0,
+  "proxy_request_ok": 0,
+  "download_tested": 0,
+  "published_max": 2774
+ },
+ "security": {
+  "reject_by_code": {
+   "ip_literal_sni": 51,
+   "ss_plugin_present": 1,
+   "protocol_not_allowed": 9,
+   "denied_ip:loopback": 11,
+   "dns_unresolved": 309,
+   "invalid_domain": 8
+  },
+  "dropped_fields": {
+   "x-toolall-mihomo": 29,
+   "tls": 164,
+   "servername": 20,
+   "sni": 5,
+   "skip-cert-verify": 98,
+   "auth": 5,
+   "client-fingerprint": 1,
+   "encryption": 145,
+   "xhttp-opts": 33,
+   "http-opts": 7,
+   "alpn": 6,
+   "security": 11,
+   "headerType": 7,
+   "ech-opts": 9,
+   "allowInsecure": 4,
+   "fp": 4,
+   "ech": 2,
+   "insecure": 4,
+   "network": 3,
+   "sub_tag": 370,
+   "country": 1,
+   "delay": 1
+  },
+  "rewritten_fields": {
+   "skip-cert-verify": 1699
+  }
+ },
+ "tests": {
+  "sample_total": 0,
+  "latency_ms": {
+   "count": 0,
+   "min": null,
+   "median": null,
+   "max": null,
+   "dist": [
+    {
+     "label": "<100ms",
+     "count": 0
+    },
+    {
+     "label": "100-300ms",
+     "count": 0
+    },
+    {
+     "label": "300-800ms",
+     "count": 0
+    },
+    {
+     "label": ">=800ms",
+     "count": 0
+    }
+   ]
+  },
+  "download_mbps": {
+   "count": 0,
+   "min": null,
+   "max": null,
+   "dist": [
+    {
+     "label": "<0.5",
+     "count": 0
+    },
+    {
+     "label": "0.5-2",
+     "count": 0
+    },
+    {
+     "label": "2-5",
+     "count": 0
+    },
+    {
+     "label": ">=5",
+     "count": 0
+    }
+   ]
+  }
+ },
+ "protocols": {
+  "vless": 1096,
+  "hysteria2": 57,
+  "anytls": 12,
+  "socks5": 13,
+  "http": 211,
+  "ss": 527,
+  "vmess": 519,
+  "trojan": 339
+ },
+ "subscriptions": {
+  "mobile.yaml": {
+   "count": 2774,
+   "ok": true,
+   "error": ""
+  },
+  "desktop.yaml": {
+   "count": 2774,
+   "ok": true,
+   "error": ""
+  },
+  "fast.yaml": {
+   "count": 0,
+   "ok": false,
+   "error": "insufficient_nodes(0<10)"
+  },
+  "stable.yaml": {
+   "count": 0,
+   "ok": false,
+   "error": "insufficient_nodes(0<10)"
+  },
+  "mobile-compat.yaml": {
+   "count": 1609,
+   "ok": true,
+   "error": ""
+  },
+  "desktop-compat.yaml": {
+   "count": 1609,
+   "ok": true,
+   "error": ""
+  }
+ },
+ "untested": [
+  "真实代理测试：被 --no-proxy-test 显式跳过"
+ ]
+}

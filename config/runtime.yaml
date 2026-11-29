@@ -1,0 +1,32 @@
+version: 1
+paths:
+  config_dir: config
+  data_dir: data
+  output_dir: .
+  history_file: data/history.json
+  sources_status_file: data/sources_status.json
+fetch:
+  timeout: 30
+  retries: 2
+  max_workers: 8
+  user_agent: clash-meta/1.19 (node-aggregator-2.0)
+dedupe:
+  include_credential_fingerprint: true
+  include_transport_fingerprint: true
+tcp_probe:
+  enabled: true
+  timeout: 2.5
+  max_workers: 50
+proxy_test:
+  enabled: false
+  rounds: 1
+  timeout: 8
+  max_workers: 7
+  max_nodes: 700
+  delay_timeout_ms: 6000
+report:
+  redact_credentials: true
+  fingerprint_length: 12
+retention:
+  history_days: 30
+  max_history_bytes: 5242880
