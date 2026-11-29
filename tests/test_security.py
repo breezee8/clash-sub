@@ -13,10 +13,19 @@ def _stat():
 
 
 def test_protocol_whitelist():
+    """白名单外的协议必须被拒；白名单内的必须被接受。"""
+    # 不在白名单：wireguard / ssh / snell
+    for bad in ("wireguard", "ssh", "snell", "unknown-proto"):
+        s = _stat()
+        r = sanitize_node({"name": "x", "type": bad, "server": "1.1.1.1",
+                           "port": 443}, SEC, s)
+        assert r is None, f"{bad} 应被拒绝"
+        assert s.rejected[0]["code"] == "protocol_not_allowed"
+    # 在白名单：hysteria2 现在合法（2.0 放开）
     s = _stat()
     r = sanitize_node({"name": "x", "type": "hysteria2", "server": "1.1.1.1",
-                       "port": 443}, SEC, s)
-    assert r is None and s.rejected[0]["code"] == "protocol_not_allowed"
+                       "port": 443, "password": "p"}, SEC, s)
+    assert r is not None, "hysteria2 在 2.0 白名单内，应被接受"
 
 
 def test_loopback_rejected():
