@@ -28,9 +28,9 @@ jobs:
 
     steps:
       - name: Checkout
+        # 不写死 ref，跟随触发分支（支持在 feature 分支上验证）
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
         with:
-          ref: main
           persist-credentials: false
 
       - name: Setup Python
