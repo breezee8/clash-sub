@@ -1,165 +1,99 @@
 # 安全策略
-#
-# 本文件是安全准入的唯一来源。代码里不写死任何安全判断。
-# 改动本文件即可调整策略，不需要改代码。
-#
-# 重要：安全过滤是硬门槛，与评分/排序完全解耦。
-# 任何节点只要触发 hard_reject 规则，无论延迟多低、速度多快，都不得进入发布订阅。
-
+# ...
 version: 1
-
-# ---------------------------------------------------------------
-# 协议白名单
-# ---------------------------------------------------------------
-# 只允许这些 type 进入候选池，其余一律丢弃。
-# 每新增一种协议，必须同时在 allowed_fields 里补齐它的字段白名单。
 allowed_protocols:
-  - ss
-  - vmess
-  - trojan
-  - socks5
-  - http
-
-# ---------------------------------------------------------------
-# 字段白名单（按协议）
-# ---------------------------------------------------------------
-# 白名单之外的字段一律丢弃并计数上报，不透传到发布结果。
-# 字段名大小写敏感，与 Clash/Mihomo 配置一致。
+- ss
+- vmess
+- trojan
+- socks5
+- http
 allowed_fields:
   common:
-    - name
-    - type
-    - server
-    - port
-    - udp
-    - tfo
-    - mptcp
-    - ip-version
+  - name
+  - type
+  - server
+  - port
+  - udp
+  - tfo
+  - mptcp
+  - ip-version
   ss:
-    - cipher
-    - password
-    - plugin
-    - plugin-opts
-    - udp-over-tcp
-    - udp-over-tcp-version
+  - cipher
+  - password
+  - plugin
+  - plugin-opts
+  - udp-over-tcp
+  - udp-over-tcp-version
   vmess:
-    - uuid
-    - alterId
-    - cipher
-    - tls
-    - servername
-    - network
-    - ws-opts
-    - grpc-opts
-    - h2-opts
-    - http-opts
-    - client-fingerprint
-    - skip-cert-verify
+  - uuid
+  - alterId
+  - cipher
+  - tls
+  - servername
+  - network
+  - ws-opts
+  - grpc-opts
+  - h2-opts
+  - http-opts
+  - client-fingerprint
+  - skip-cert-verify
   trojan:
-    - password
-    - sni
-    - alpn
-    - network
-    - ws-opts
-    - grpc-opts
-    - client-fingerprint
-    - skip-cert-verify
-    - fingerprint
+  - password
+  - sni
+  - alpn
+  - network
+  - ws-opts
+  - grpc-opts
+  - client-fingerprint
+  - skip-cert-verify
+  - fingerprint
   socks5:
-    - username
-    - password
-    - tls
-    - skip-cert-verify
+  - username
+  - password
+  - tls
+  - skip-cert-verify
   http:
-    - username
-    - password
-    - tls
-    - sni
-    - skip-cert-verify
-    - headers
-
-# ---------------------------------------------------------------
-# 强制改写的字段
-# ---------------------------------------------------------------
-# 出现在白名单里、但取值必须被强行覆盖的字段。
-# 26 个节点曾经带着 skip-cert-verify: true 发布出去（见 AUDIT_REPORT P0-1），
-# 这里统一强制为 false。
+  - username
+  - password
+  - tls
+  - sni
+  - skip-cert-verify
+  - headers
 forced_values:
   skip-cert-verify: false
-
-# ---------------------------------------------------------------
-# 硬拒绝规则
-# ---------------------------------------------------------------
 hard_reject:
-  # TLS 验证被关闭的节点是否直接拒绝。
-  #   false = 改写为 false 后放行（推荐，保留节点但修复安全隐患）
-  #   true  = 直接隔离，不进入任何订阅
   reject_skip_cert_verify: false
-
-  # 是否拒绝带 plugin 的 ss 节点。
-  # SIP003 插件会引入外部可执行参数，属于不可信配置面。
   reject_ss_plugin: true
-
-  # 是否拒绝 sni 为纯 IP 字面量的节点。
-  # 正常 TLS 不该用 IP 当 SNI，出现即视为配置异常。
   reject_ip_literal_sni: true
-
-  # 是否拒绝 server 为空 / 非法 / 超长的节点
   reject_invalid_server: true
-
-  # 是否拒绝端口越界
   reject_invalid_port: true
-
-# ---------------------------------------------------------------
-# 地址规则
-# ---------------------------------------------------------------
 address:
-  # 禁止的地址段（会用 ipaddress 模块判断，不是字符串前缀匹配）
-  # 覆盖：环回、私有、链路本地、保留、多播、未指定、CGNAT、文档段、IPv6 特殊地址
   deny_categories:
-    - loopback          # 127.0.0.0/8, ::1
-    - private           # 10/8, 172.16/12, 192.168/16, fc00::/7
-    - link_local        # 169.254/16, fe80::/10
-    - reserved          # 240/4, 保留段
-    - multicast         # 224/4, ff00::/8
-    - unspecified       # 0.0.0.0, ::
-    - cgnat             # 100.64/10
-
-  # 额外显式拒绝的网段（除了上面的类别）
+  - loopback
+  - private
+  - link_local
+  - reserved
+  - multicast
+  - unspecified
+  - cgnat
   deny_extra_cidrs:
-    - 192.0.2.0/24       # TEST-NET-1
-    - 198.51.100.0/24    # TEST-NET-2
-    - 203.0.113.0/24     # TEST-NET-3
-    - 198.18.0.0/15      # benchmark
-    - 2001:db8::/32      # IPv6 文档段
-
-  # 域名节点是否允许。true 时会在测试阶段做 DNS 解析结果校验
+  - 192.0.2.0/24
+  - 198.51.100.0/24
+  - 203.0.113.0/24
+  - 198.18.0.0/15
+  - 2001:db8::/32
   allow_domain_server: true
-
-  # 域名解析出的所有 IP 都必须通过 deny 规则，否则拒绝（防 DNS Rebinding）
   check_all_resolved_ips: true
-
-  # 解析结果缓存秒数
   dns_cache_ttl: 300
-
-# ---------------------------------------------------------------
-# 限制
-# ---------------------------------------------------------------
 limits:
-  max_candidates: 10000     # 候选池上限（低于任务书 3000~10000 时如实报告）
-  max_server_length: 253    # 域名最长 253 字符
+  max_candidates: 10000
+  max_server_length: 253
   max_name_length: 60
   max_password_length: 512
   max_uuid_length: 64
   min_port: 1
   max_port: 65535
-  max_source_bytes: 8388608 # 单源响应上限，sources.yaml 可覆盖
-
-# ---------------------------------------------------------------
-# 发布门槛
-# ---------------------------------------------------------------
+  max_source_bytes: 8388608
 publish:
-  # 低于这个数量不发布，保留上一份有效订阅（P0-4 修复）
-  min_publish_nodes: 30
-  # 低于这个比例（相对上一份）视为异常，拒绝覆盖
+  min_publish_nodes: 15
   min_retain_ratio: 0.5

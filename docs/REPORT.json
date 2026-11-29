@@ -1,0 +1,147 @@
+{
+ "meta": {
+  "generated_at": "2026-11-29T11:04:50Z",
+  "run_id": "",
+  "commit": "",
+  "duration_sec": 39.7,
+  "engine": "clash-sub 2.0"
+ },
+ "sources": {
+  "enabled": 3,
+  "ok": 3,
+  "failed": 0,
+  "detail": {
+   "ruk1ng001": {
+    "ok": true,
+    "items": 47,
+    "error": ""
+   },
+   "ermaozi": {
+    "ok": true,
+    "items": 344,
+    "error": ""
+   },
+   "pawdroid": {
+    "ok": true,
+    "items": 0,
+    "error": ""
+   }
+  }
+ },
+ "funnel": {
+  "candidates": 391,
+  "parsed": 391,
+  "deduped": 391,
+  "security_passed": 166,
+  "security_rejected": 225,
+  "tcp_reachable": 81,
+  "handshake_ok": 19,
+  "proxy_request_ok": 19,
+  "download_tested": 19,
+  "published_max": 19
+ },
+ "security": {
+  "reject_by_code": {
+   "ip_literal_sni": 2,
+   "protocol_not_allowed": 212,
+   "ss_plugin_present": 1,
+   "denied_ip:loopback": 10
+  },
+  "dropped_fields": {
+   "x-toolall-mihomo": 23,
+   "sni": 5
+  },
+  "rewritten_fields": {
+   "skip-cert-verify": 168
+  }
+ },
+ "tests": {
+  "sample_total": 166,
+  "latency_ms": {
+   "count": 19,
+   "min": 90,
+   "median": 261,
+   "max": 534,
+   "dist": [
+    {
+     "label": "<100ms",
+     "count": 1
+    },
+    {
+     "label": "100-300ms",
+     "count": 16
+    },
+    {
+     "label": "300-800ms",
+     "count": 2
+    },
+    {
+     "label": ">=800ms",
+     "count": 0
+    }
+   ]
+  },
+  "download_mbps": {
+   "count": 19,
+   "min": 7.42,
+   "max": 11.17,
+   "dist": [
+    {
+     "label": "<0.5",
+     "count": 0
+    },
+    {
+     "label": "0.5-2",
+     "count": 0
+    },
+    {
+     "label": "2-5",
+     "count": 0
+    },
+    {
+     "label": ">=5",
+     "count": 19
+    }
+   ]
+  }
+ },
+ "protocols": {
+  "socks5": 3,
+  "http": 6,
+  "ss": 9,
+  "vmess": 1
+ },
+ "subscriptions": {
+  "mobile.yaml": {
+   "count": 19,
+   "ok": true,
+   "error": ""
+  },
+  "desktop.yaml": {
+   "count": 19,
+   "ok": true,
+   "error": ""
+  },
+  "mobile-compat.yaml": {
+   "count": 19,
+   "ok": true,
+   "error": ""
+  },
+  "desktop-compat.yaml": {
+   "count": 19,
+   "ok": true,
+   "error": ""
+  },
+  "fast.yaml": {
+   "count": 17,
+   "ok": true,
+   "error": ""
+  },
+  "stable.yaml": {
+   "count": 19,
+   "ok": true,
+   "error": ""
+  }
+ },
+ "untested": []
+}

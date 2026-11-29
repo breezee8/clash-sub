@@ -1,38 +1,54 @@
 {
- "run_at": "2026-11-29T10:53:57Z",
+ "run_at": "2026-11-29T11:04:50Z",
  "sources": {
   "ruk1ng001": {
    "name": "Ruk1ng001/freeSub",
-   "ok": false,
-   "error": "network_URLError",
-   "items": 0,
-   "bytes": 0,
+   "ok": true,
+   "error": "",
+   "items": 47,
+   "bytes": 36100,
    "attempts": 1,
-   "checked_at": "2026-11-29T10:53:57Z"
+   "checked_at": "2026-11-29T11:04:10Z"
   },
   "ermaozi": {
    "name": "ermaozi/get_subscribe",
-   "ok": false,
-   "error": "network_URLError",
-   "items": 0,
-   "bytes": 0,
+   "ok": true,
+   "error": "",
+   "items": 344,
+   "bytes": 177966,
    "attempts": 1,
-   "checked_at": "2026-11-29T10:53:57Z"
+   "checked_at": "2026-11-29T11:04:11Z"
   },
   "pawdroid": {
    "name": "Pawdroid/Free-servers",
-   "ok": false,
-   "error": "network_URLError",
+   "ok": true,
+   "error": "",
    "items": 0,
-   "bytes": 0,
+   "bytes": 4008,
    "attempts": 1,
-   "checked_at": "2026-11-29T10:53:57Z"
+   "checked_at": "2026-11-29T11:04:11Z"
   }
  },
  "summary": {
-  "ok": false,
-  "reason": "below_min_publish",
-  "final": 0,
-  "min": 30
+  "ok": true,
+  "final": 19,
+  "candidates": 391,
+  "security_passed": 166,
+  "security_rejected": 225,
+  "proxy_request_ok": 19,
+  "tiers": {
+   "fast": 17,
+   "stable": 2,
+   "pool": 0
+  },
+  "subscriptions": {
+   "mobile.yaml": 19,
+   "desktop.yaml": 19,
+   "mobile-compat.yaml": 19,
+   "desktop-compat.yaml": 19,
+   "fast.yaml": 17,
+   "stable.yaml": 19
+  },
+  "duration_sec": 39.7
  }
 }

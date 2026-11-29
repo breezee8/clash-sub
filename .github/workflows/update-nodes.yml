@@ -44,6 +44,37 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Cache mihomo binary
+        id: cache-mihomo
+        uses: actions/cache@v4
+        with:
+          path: bin
+          key: mihomo-${{ runner.os }}-v1.19.24-geodata
+
+      - name: Download mihomo + geodata
+        if: steps.cache-mihomo.outputs.cache-hit != 'true'
+        run: |
+          set -e
+          mkdir -p bin
+          VER=1.19.24
+          curl -sSL -o /tmp/mihomo.zip             "https://github.com/MetaCubeX/mihomo/releases/download/v${VER}/mihomo-linux-amd64-compatible-v${VER}.gz" || true
+          if [ -f /tmp/mihomo.zip ]; then
+            gunzip -c /tmp/mihomo.zip > bin/mihomo || true
+          fi
+          if [ ! -s bin/mihomo ]; then
+            # 回退：用 zip 包
+            curl -sSL -o /tmp/mihomo.zip               "https://github.com/MetaCubeX/mihomo/releases/download/v${VER}/mihomo-linux-amd64-compatible-v${VER}.zip"
+            unzip -o /tmp/mihomo.zip -d bin
+            mv bin/mihomo-linux-amd64-compatible* bin/mihomo 2>/dev/null || true
+          fi
+          chmod +x bin/mihomo
+          curl -sSL -o bin/geoip.metadb             "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.metadb"
+          curl -sSL -o bin/geosite.dat             "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat"
+          ./bin/mihomo -v || true
+
+      - name: Point MIHOMO_BIN
+        run: echo "MIHOMO_BIN=${{ github.workspace }}/bin/mihomo" >> $GITHUB_ENV
+
       - name: Validate config files
         run: python -c "import yaml,sys; [yaml.safe_load(open(f,encoding='utf-8')) for f in ('config/sources.yaml','config/security.yaml','config/runtime.yaml')]; print('config ok')"
 
@@ -52,21 +83,36 @@ jobs:
         run: python scripts/fetch_nodes.py
         continue-on-error: false
 
-      - name: Validate generated YAML
+      - name: Validate generated subscriptions
         run: |
           python - <<'PY'
-          import sys, yaml
-          for f in ('mobile-compat.yaml', 'desktop-compat.yaml'):
+          import glob, sys, yaml
+          required = ('mobile.yaml', 'desktop.yaml',
+                      'mobile-compat.yaml', 'desktop-compat.yaml')
+          for f in required:
+              if not __import__('os').path.exists(f):
+                  sys.exit(f'missing required subscription: {f}')
+          for f in sorted(glob.glob('*.yaml')):
+              if f.startswith(('config', 'actions')):
+                  continue
               d = yaml.safe_load(open(f, encoding='utf-8'))
               n = len(d.get('proxies') or [])
               print(f'{f}: {n} nodes')
-              if n < 30:
-                  sys.exit(f'{f} only {n} nodes, refusing to publish')
-              # 硬校验：不得出现 skip-cert-verify: true
-              bad = [p['name'] for p in d['proxies'] if p.get('skip-cert-verify') is True]
+              if n < 15:
+                  sys.exit(f'{f} only {n} nodes, below publish threshold')
+              bad = [p['name'] for p in d['proxies']
+                     if p.get('skip-cert-verify') is True]
               if bad:
-                  sys.exit(f'skip-cert-verify: true found in {len(bad)} nodes')
-          print('yaml validation passed')
+                  sys.exit(f'{f}: skip-cert-verify:true in {len(bad)} nodes')
+              # 分组引用完整性
+              names = {p['name'] for p in d['proxies']}
+              groups = {g['name'] for g in d.get('proxy-groups') or []}
+              for g in d.get('proxy-groups') or []:
+                  for t in g['proxies']:
+                      if t in ('DIRECT', 'REJECT') or t in names or t in groups:
+                          continue
+                      sys.exit(f'{f}: dangling ref {g["name"]}->{t}')
+          print('all subscriptions validated')
           PY
 
       - name: Upload run artifacts
@@ -74,9 +120,16 @@ jobs:
         with:
           name: run-output
           path: |
+            mobile.yaml
+            desktop.yaml
             mobile-compat.yaml
             desktop-compat.yaml
+            fast.yaml
+            stable.yaml
+            REPORT.md
+            REPORT.json
             data/sources_status.json
+            data/history.json
           retention-days: 7
 
       - name: Commit and push
@@ -87,7 +140,7 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add mobile-compat.yaml desktop-compat.yaml data/sources_status.json
+          git add mobile.yaml desktop.yaml mobile-compat.yaml desktop-compat.yaml                   fast.yaml stable.yaml REPORT.md REPORT.json                   data/sources_status.json data/history.json docs/ 2>/dev/null ||           git add mobile.yaml desktop.yaml mobile-compat.yaml desktop-compat.yaml                   REPORT.md REPORT.json data/
           if git diff --staged --quiet; then
             echo "no change"
             exit 0

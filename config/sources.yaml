@@ -1,41 +1,66 @@
+# 节点源清单
+#
+# 字段说明：
+#   id            稳定标识，用于健康记录，改动会导致历史断裂
+#   name          展示名
+#   url           订阅地址
+#   enabled       是否启用。false 时完全跳过
+#   format        期望格式：clash | base64 | auto（auto 自动判断）
+#   trust         来源可信度：high | medium | low
+#                 只用于报告展示，不参与安全判定（安全判定一律逐节点进行）
+#   max_bytes     响应大小上限，超过则丢弃（防超大响应拖垮 runner）
+#   timeout       单源超时秒数
+#   retries       失败重试次数
+#   note          备注（失效原因、维护状态等）
+#
+# 健康状态不写在本文件，由运行时写入 data/sources_status.json。
+
 sources:
-- id: ruk1ng001
-  name: Ruk1ng001/freeSub
-  url: https://invalid.invalid/nope.yaml
-  enabled: true
-  format: clash
-  trust: medium
-  max_bytes: 4194304
-  timeout: 2
-  retries: 1
-  note: 每日更新，含节点质量标注
-- id: ermaozi
-  name: ermaozi/get_subscribe
-  url: https://invalid.invalid/nope.yaml
-  enabled: true
-  format: clash
-  trust: medium
-  max_bytes: 8388608
-  timeout: 2
-  retries: 1
-  note: 体量最大的源，节点多但质量参差
-- id: pawdroid
-  name: Pawdroid/Free-servers
-  url: https://invalid.invalid/nope.yaml
-  enabled: true
-  format: base64
-  trust: low
-  max_bytes: 2097152
-  timeout: 2
-  retries: 1
-  note: base64 分享链接格式，通常只有几条
-- id: aiboboxx
-  name: aiboboxx/clashfree
-  url: https://invalid.invalid/nope.yaml
-  enabled: false
-  format: clash
-  trust: low
-  max_bytes: 4194304
-  timeout: 2
-  retries: 1
-  note: 2026-11-29 审计实测 HTTP 404，已失效。保留记录便于后续复核
+  - id: ruk1ng001
+    name: Ruk1ng001/freeSub
+    url: https://raw.githubusercontent.com/Ruk1ng001/freeSub/main/clash.yaml
+    enabled: true
+    format: clash
+    trust: medium
+    max_bytes: 4194304
+    timeout: 30
+    retries: 2
+    note: 每日更新，含节点质量标注
+
+  - id: ermaozi
+    name: ermaozi/get_subscribe
+    url: https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml
+    enabled: true
+    format: clash
+    trust: medium
+    max_bytes: 8388608
+    timeout: 40
+    retries: 2
+    note: 体量最大的源，节点多但质量参差
+
+  - id: pawdroid
+    name: Pawdroid/Free-servers
+    url: https://raw.githubusercontent.com/Pawdroid/Free-servers/main/sub
+    enabled: true
+    format: base64
+    trust: low
+    max_bytes: 2097152
+    timeout: 30
+    retries: 2
+    note: base64 分享链接格式，通常只有几条
+
+  - id: aiboboxx
+    name: aiboboxx/clashfree
+    url: https://raw.githubusercontent.com/aiboboxx/clashfree/main/clash.yml
+    enabled: false
+    format: clash
+    trust: low
+    max_bytes: 4194304
+    timeout: 30
+    retries: 1
+    note: 2026-11-29 审计实测 HTTP 404，已失效。保留记录便于后续复核
+
+# 新增源时请确认：
+#   1. 该源明确允许被聚合与再分发
+#   2. 不包含需要绕过访问控制才能拿到的内容
+#   3. 不做高频轮询（本项目的 6 小时周期远低于常规滥用阈值）
