@@ -464,7 +464,10 @@ def main() -> int:
               f"{len(scored)} 个，跳过保留比例检查")
 
     # ---------- 分级订阅 ----------
-    subs = subgen.generate(scored, out_dir=".", on_progress=lambda m: print(m))
+    compat = set(sec.get("compat_protocols") or
+                 ["ss", "vmess", "trojan", "socks5", "http"])
+    subs = subgen.generate(scored, out_dir=".", on_progress=lambda m: print(m),
+                           compat_protocols=compat)
     ok_subs = [k for k, v in subs.items() if v.get("ok")]
     if not ok_subs:
         print("[FAIL] 全部订阅生成失败，保留旧文件")

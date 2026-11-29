@@ -113,23 +113,39 @@ def _atomic_write(path: str, content: str) -> None:
     os.replace(tmp, path)
 
 
+# 老内核（Clash for Windows / 旧版 Clash Meta / Shadowrocket）不认识的协议
+COMPAT_PROTOCOLS = {"ss", "vmess", "trojan", "socks5", "http"}
+
+
+def _filter_protocols(nodes: list[dict], allowed: set[str]) -> list[dict]:
+    return [n for n in nodes if n.get("type") in allowed]
+
+
 def generate(scored: list[dict], out_dir: str = ".",
-             on_progress: Callable[[str], None] | None = None) -> dict:
-    """按分级生成订阅。返回 {filename: {count, ok, error}}。"""
+             on_progress: Callable[[str], None] | None = None,
+             compat_protocols: set[str] | None = None) -> dict:
+    """按分级生成订阅。返回 {filename: {count, ok, error}}。
+
+    mobile/desktop/fast/stable 使用全部已允许协议（hysteria2 / vless 等）。
+    mobile-compat / desktop-compat 只保留老内核认得的协议，保证旧客户端可用。
+    """
     log = on_progress or (lambda m: None)
+    compat = compat_protocols or COMPAT_PROTOCOLS
 
     fast = [n for n in scored
             if n.get("tier") == "fast" and (n.get("latency_ms") or 99999) <= 300]
     stable = [n for n in scored if n.get("tier") in ("fast", "stable")]
     allnodes = scored
+    compat_nodes = _filter_protocols(allnodes, compat)
 
     plans = [
         ("mobile.yaml", allnodes, False),
         ("desktop.yaml", allnodes, True),
-        ("mobile-compat.yaml", allnodes, False),   # 兼容旧地址
-        ("desktop-compat.yaml", allnodes, True),   # 兼容旧地址
         ("fast.yaml", fast, False),
         ("stable.yaml", stable, True),
+        # 兼容订阅排在后面，避免拖累主订阅
+        ("mobile-compat.yaml", compat_nodes, False),
+        ("desktop-compat.yaml", compat_nodes, True),
     ]
 
     stamp = __import__("time").strftime("%Y-%m-%d %H:%M UTC", __import__("time").gmtime())

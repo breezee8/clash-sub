@@ -21,7 +21,9 @@ from typing import Any
 
 # 默认值，与 config/security.yaml 保持同步；运行时以配置文件为准
 DEFAULT_SECURITY = {
-    "allowed_protocols": ["ss", "vmess", "trojan", "socks5", "http"],
+    "allowed_protocols": ["ss", "vmess", "trojan", "socks5", "http",
+                          "hysteria2", "vless", "tuic", "anytls"],
+    "compat_protocols": ["ss", "vmess", "trojan", "socks5", "http"],
     # 默认值必须与 config/security.yaml 一致，否则配置缺失时会把所有字段剥光
     "allowed_fields": {
         "common": ["name", "type", "server", "port", "udp", "tfo", "mptcp",
@@ -29,11 +31,23 @@ DEFAULT_SECURITY = {
         "ss": ["cipher", "password"],
         "vmess": ["uuid", "alterId", "cipher", "tls", "servername", "network",
                   "ws-opts", "grpc-opts", "h2-opts", "http-opts",
-                  "client-fingerprint", "skip-cert-verify"],
+                  "client-fingerprint", "skip-cert-verify",
+                  "packet-encoding", "xudp"],
         "trojan": ["password", "sni", "alpn", "network", "ws-opts", "grpc-opts",
                    "client-fingerprint", "skip-cert-verify", "fingerprint"],
         "socks5": ["username", "password", "tls", "skip-cert-verify"],
         "http": ["username", "password", "tls", "sni", "skip-cert-verify", "headers"],
+        "hysteria2": ["password", "obfs", "obfs-password", "sni", "skip-cert-verify",
+                      "up", "down", "ports", "hop-interval", "alpn", "fingerprint",
+                      "ca", "ca-str", "fast-open"],
+        "vless": ["uuid", "flow", "tls", "servername", "network", "ws-opts",
+                  "grpc-opts", "reality-opts", "client-fingerprint",
+                  "skip-cert-verify", "packet-encoding", "xudp", "sni", "alpn",
+                  "fingerprint"],
+        "tuic": ["uuid", "password", "sni", "alpn", "congestion-controller",
+                 "udp-relay-mode", "reduce-rtt", "skip-cert-verify", "disable-sni"],
+        "anytls": ["password", "sni", "alpn", "skip-cert-verify",
+                   "client-fingerprint", "fingerprint", "udp"],
     },
     "forced_values": {"skip-cert-verify": False},
     "hard_reject": {
