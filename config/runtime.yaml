@@ -1,47 +1,32 @@
-# 运行时参数
-#
-# 放并发、超时、重试、路径等工程参数。与安全策略分开，便于分别调整。
-
 version: 1
-
 paths:
   config_dir: config
   data_dir: data
   output_dir: .
   history_file: data/history.json
   sources_status_file: data/sources_status.json
-
 fetch:
   timeout: 30
   retries: 2
   max_workers: 8
-  user_agent: "clash-meta/1.19 (node-aggregator-2.0)"
-
+  user_agent: clash-meta/1.19 (node-aggregator-2.0)
 dedupe:
-  # 去重键组成：协议 + 服务器 + 端口 + 凭证指纹 + 传输参数指纹
-  # 凭证只以 sha256 前 12 位参与计算，不落明文（见 AUDIT_REPORT P1-5）
   include_credential_fingerprint: true
   include_transport_fingerprint: true
-
 tcp_probe:
   enabled: true
   timeout: 2.5
   max_workers: 50
-  # 只做端口可达性判断，不作为可用依据（见 AUDIT_REPORT P0-3）
-  # 结果写入 tcp_reachable 字段，与代理测试结果分开统计
-
 proxy_test:
-  # 阶段 C 实现，本轮留空占位
   enabled: false
-  rounds: 2
+  rounds: 1
   timeout: 8
-  max_workers: 16
-
+  max_workers: 7
+  max_nodes: 700
+  delay_timeout_ms: 6000
 report:
-  # 报告里绝不出现 password / uuid / 完整 URI
   redact_credentials: true
   fingerprint_length: 12
-
 retention:
   history_days: 30
   max_history_bytes: 5242880

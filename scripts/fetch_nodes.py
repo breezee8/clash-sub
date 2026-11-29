@@ -294,7 +294,16 @@ def main() -> int:
         if yaml_text:
             try:
                 data = yaml.safe_load(yaml_text) or {}
-                items = data.get("proxies") or []
+                if not isinstance(data, dict):
+                    st = {"ok": False, "error": "yaml_not_mapping"}
+                    items = []
+                else:
+                    raw_items = data.get("proxies") or []
+                    if not isinstance(raw_items, list):
+                        st = {"ok": False, "error": "proxies_not_list"}
+                        items = []
+                    else:
+                        items = [x for x in raw_items if isinstance(x, dict)]
             except Exception as e:  # noqa: BLE001
                 st = {"ok": False, "error": f"yaml_parse:{type(e).__name__}"}
                 items = []
@@ -375,8 +384,9 @@ def main() -> int:
             probe_cfg = runtime.get("proxy_test", {})
             tests = test_batch(
                 accepted, binary=bin_path,
-                rounds=int(probe_cfg.get("rounds", 2)),
-                concurrency=int(probe_cfg.get("max_workers", 8)),
+                rounds=int(probe_cfg.get("rounds", 1)),
+                concurrency=int(probe_cfg.get("max_workers", 10)),
+                max_nodes=int(probe_cfg.get("max_nodes", 600)),
             )
             tmap = {t["name"]: t for t in tests}
             pool = [p for p in accepted

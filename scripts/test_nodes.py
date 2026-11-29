@@ -40,8 +40,8 @@ DEFAULT_TARGETS = {
 }
 
 # 超时收紧，避免坏节点拖慢整体
-T_DELAY_MS = 3000
-T_REQUEST = 8
+T_DELAY_MS = 6000
+T_REQUEST = 10
 T_DOWNLOAD = 20
 T_TCP = 2.0
 
