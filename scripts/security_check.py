@@ -22,7 +22,19 @@ from typing import Any
 # 默认值，与 config/security.yaml 保持同步；运行时以配置文件为准
 DEFAULT_SECURITY = {
     "allowed_protocols": ["ss", "vmess", "trojan", "socks5", "http"],
-    "allowed_fields": {},
+    # 默认值必须与 config/security.yaml 一致，否则配置缺失时会把所有字段剥光
+    "allowed_fields": {
+        "common": ["name", "type", "server", "port", "udp", "tfo", "mptcp",
+                   "ip-version"],
+        "ss": ["cipher", "password"],
+        "vmess": ["uuid", "alterId", "cipher", "tls", "servername", "network",
+                  "ws-opts", "grpc-opts", "h2-opts", "http-opts",
+                  "client-fingerprint", "skip-cert-verify"],
+        "trojan": ["password", "sni", "alpn", "network", "ws-opts", "grpc-opts",
+                   "client-fingerprint", "skip-cert-verify", "fingerprint"],
+        "socks5": ["username", "password", "tls", "skip-cert-verify"],
+        "http": ["username", "password", "tls", "sni", "skip-cert-verify", "headers"],
+    },
     "forced_values": {"skip-cert-verify": False},
     "hard_reject": {
         "reject_skip_cert_verify": False,
@@ -36,7 +48,10 @@ DEFAULT_SECURITY = {
             "loopback", "private", "link_local", "reserved",
             "multicast", "unspecified", "cgnat",
         ],
-        "deny_extra_cidrs": [],
+        "deny_extra_cidrs": [
+            "192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24",
+            "198.18.0.0/15", "2001:db8::/32",
+        ],
         "allow_domain_server": True,
         "check_all_resolved_ips": True,
         "dns_cache_ttl": 300,
@@ -244,6 +259,20 @@ def sanitize_node(node: Any, sec: dict, stats: SecurityResult,
             stats.reject(hint, "port_out_of_range", str(port))
             return None
 
+    # --- 硬拒绝：ss plugin（必须在字段白名单之前，否则 plugin 会先被剥掉）---
+    if hr.get("reject_ss_plugin", True) and ptype == "ss":
+        if node.get("plugin"):
+            stats.reject(hint, "ss_plugin_present", str(node.get("plugin")))
+            return None
+
+    # --- 硬拒绝：sni 为 IP 字面量（同样要在白名单前判断原始值）---
+    if hr.get("reject_ip_literal_sni", True):
+        for key in ("sni", "servername"):
+            val = node.get(key)
+            if isinstance(val, str) and _IPV4_LITERAL.match(val.strip()):
+                stats.reject(hint, "ip_literal_sni", f"{key}={val}")
+                return None
+
     # --- 字段白名单 ---
     common = set(sec.get("allowed_fields", {}).get("common", []))
     per_proto = set(sec.get("allowed_fields", {}).get(ptype, []))
@@ -261,20 +290,6 @@ def sanitize_node(node: Any, sec: dict, stats: SecurityResult,
         if clean.get(k) != v:
             clean[k] = v
             stats.rewritten_fields[k] = stats.rewritten_fields.get(k, 0) + 1
-
-    # --- 硬拒绝：ss plugin ---
-    if hr.get("reject_ss_plugin", True) and ptype == "ss":
-        if clean.get("plugin"):
-            stats.reject(hint, "ss_plugin_present", str(clean.get("plugin")))
-            return None
-
-    # --- 硬拒绝：sni 为 IP 字面量 ---
-    if hr.get("reject_ip_literal_sni", True):
-        for key in ("sni", "servername"):
-            val = clean.get(key)
-            if isinstance(val, str) and _IPV4_LITERAL.match(val.strip()):
-                stats.reject(hint, "ip_literal_sni", f"{key}={val}")
-                return None
 
     # --- 显式 reject_skip_cert_verify 分支 ---
     if hr.get("reject_skip_cert_verify", False):

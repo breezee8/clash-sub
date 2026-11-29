@@ -1,9 +1,9 @@
 {
  "meta": {
-  "generated_at": "2026-11-29T11:04:50Z",
+  "generated_at": "2026-11-29T11:09:17Z",
   "run_id": "",
   "commit": "",
-  "duration_sec": 39.7,
+  "duration_sec": 36.6,
   "engine": "clash-sub 2.0"
  },
  "sources": {
@@ -34,11 +34,11 @@
   "deduped": 391,
   "security_passed": 166,
   "security_rejected": 225,
-  "tcp_reachable": 81,
-  "handshake_ok": 19,
-  "proxy_request_ok": 19,
-  "download_tested": 19,
-  "published_max": 19
+  "tcp_reachable": 83,
+  "handshake_ok": 25,
+  "proxy_request_ok": 25,
+  "download_tested": 25,
+  "published_max": 25
  },
  "security": {
   "reject_by_code": {
@@ -48,32 +48,32 @@
    "denied_ip:loopback": 10
   },
   "dropped_fields": {
-   "x-toolall-mihomo": 23,
+   "x-toolall-mihomo": 22,
    "sni": 5
   },
   "rewritten_fields": {
-   "skip-cert-verify": 168
+   "skip-cert-verify": 165
   }
  },
  "tests": {
   "sample_total": 166,
   "latency_ms": {
-   "count": 19,
-   "min": 90,
-   "median": 261,
-   "max": 534,
+   "count": 25,
+   "min": 130,
+   "median": 263,
+   "max": 623,
    "dist": [
     {
      "label": "<100ms",
-     "count": 1
+     "count": 0
     },
     {
      "label": "100-300ms",
-     "count": 16
+     "count": 19
     },
     {
      "label": "300-800ms",
-     "count": 2
+     "count": 6
     },
     {
      "label": ">=800ms",
@@ -82,9 +82,9 @@
    ]
   },
   "download_mbps": {
-   "count": 19,
-   "min": 7.42,
-   "max": 11.17,
+   "count": 25,
+   "min": 5.65,
+   "max": 12.19,
    "dist": [
     {
      "label": "<0.5",
@@ -100,35 +100,35 @@
     },
     {
      "label": ">=5",
-     "count": 19
+     "count": 25
     }
    ]
   }
  },
  "protocols": {
-  "socks5": 3,
-  "http": 6,
-  "ss": 9,
-  "vmess": 1
+  "socks5": 5,
+  "http": 7,
+  "ss": 10,
+  "vmess": 3
  },
  "subscriptions": {
   "mobile.yaml": {
-   "count": 19,
+   "count": 25,
    "ok": true,
    "error": ""
   },
   "desktop.yaml": {
-   "count": 19,
+   "count": 25,
    "ok": true,
    "error": ""
   },
   "mobile-compat.yaml": {
-   "count": 19,
+   "count": 25,
    "ok": true,
    "error": ""
   },
   "desktop-compat.yaml": {
-   "count": 19,
+   "count": 25,
    "ok": true,
    "error": ""
   },
@@ -138,7 +138,7 @@
    "error": ""
   },
   "stable.yaml": {
-   "count": 19,
+   "count": 25,
    "ok": true,
    "error": ""
   }
