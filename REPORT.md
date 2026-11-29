@@ -1,9 +1,9 @@
 # REPORT
 
-> 生成时间：2026-11-29T12:26:55Z  
-> 运行 ID：`local`  
-> Commit：`unknown`  
-> 耗时：8.6 秒
+> 生成时间：2026-11-29T13:00:15Z  
+> 运行 ID：`46264732901`  
+> Commit：`f40fe622`  
+> 耗时：293.2 秒
 
 ## 一、来源
 
@@ -31,67 +31,76 @@
 | 候选池 | 3163 | 100% |
 | 解析成功 | 3163 | 100% |
 | 去重后 | 3163 | 100% |
-| 安全通过 | 2774 | 88% |
-| TCP 可达 | 0 | 0% |
-| 握手成功 | 0 | 0% |
-| 代理请求成功 | 0 | 0% |
-| 测速成功 | 0 | 0% |
+| 安全通过 | 2776 | 88% |
+| TCP 可达 | 695 | 25% |
+| 握手成功 | 140 | 5% |
+| 代理请求成功 | 140 | 5% |
+| 测速成功 | 140 | 5% |
 
 ## 三、安全
 
-- 拒绝：389 个
+- 拒绝：387 个
 
 | 拒绝码 | 数量 |
 |---|---|
-| `dns_unresolved` | 309 |
+| `dns_unresolved` | 307 |
 | `ip_literal_sni` | 51 |
 | `denied_ip:loopback` | 11 |
 | `protocol_not_allowed` | 9 |
 | `invalid_domain` | 8 |
 | `ss_plugin_present` | 1 |
 
-- 丢弃未知字段：`{"x-toolall-mihomo": 29, "tls": 164, "servername": 20, "sni": 5, "skip-cert-verify": 98, "auth": 5, "client-fingerprint": 1, "encryption": 145, "xhttp-opts": 33, "http-opts": 7, "alpn": 6, "security": 11, "headerType": 7, "ech-opts": 9, "allowInsecure": 4, "fp": 4, "ech": 2, "insecure": 4, "network": 3, "sub_tag": 370, "country": 1, "delay": 1}`
+- 丢弃未知字段：`{"x-toolall-mihomo": 29, "tls": 164, "servername": 20, "sni": 5, "skip-cert-verify": 98, "auth": 5, "client-fingerprint": 1, "encryption": 145, "xhttp-opts": 35, "http-opts": 7, "alpn": 6, "security": 11, "headerType": 7, "ech-opts": 9, "allowInsecure": 4, "fp": 4, "ech": 2, "insecure": 4, "network": 3, "sub_tag": 370, "country": 1, "delay": 1}`
 - 强制改写字段：`{"skip-cert-verify": 1699}`
 
 ## 四、性能
 
 ### 延迟（实测）
 
-- 样本：0
-- 最小 / 中位 / 最大：None / None / None ms
+- 样本：140
+- 最小 / 中位 / 最大：3 / 110 / 3598 ms
 
 | 区间 | 数量 |
 |---|---|
-| <100ms | 0 |
-| 100-300ms | 0 |
-| 300-800ms | 0 |
-| >=800ms | 0 |
+| <100ms | 49 |
+| 100-300ms | 78 |
+| 300-800ms | 11 |
+| >=800ms | 2 |
 
 ### 下载速度（实测）
 
-- 样本：0
-- 最小 / 最大：None / None Mbps
+- 样本：140
+- 最小 / 最大：8.17 / 10.13 Mbps
 
 | 区间 | 数量 |
 |---|---|
 | <0.5 | 0 |
 | 0.5-2 | 0 |
 | 2-5 | 0 |
-| >=5 | 0 |
+| >=5 | 140 |
 
 ## 五、协议分布
 
 | 协议 | 数量 |
 |---|---|
+| ss | 61 |
+| vless | 44 |
+| vmess | 19 |
+| http | 7 |
+| socks5 | 6 |
+| hysteria2 | 2 |
+| trojan | 1 |
 
 ## 六、订阅发布
 
 | 文件 | 节点数 | 状态 |
 |---|---|---|
-
-## 七、未测试项
-
-- 真实代理测试：被 --no-proxy-test 显式跳过
+| `mobile.yaml` | 140 | ✅ |
+| `desktop.yaml` | 140 | ✅ |
+| `fast.yaml` | 103 | ✅ |
+| `stable.yaml` | 137 | ✅ |
+| `mobile-compat.yaml` | 94 | ✅ |
+| `desktop-compat.yaml` | 94 | ✅ |
 
 ---
 

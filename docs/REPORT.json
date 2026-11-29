@@ -1,9 +1,9 @@
 {
  "meta": {
-  "generated_at": "2026-11-29T12:25:58Z",
-  "run_id": "",
-  "commit": "",
-  "duration_sec": 92.3,
+  "generated_at": "2026-11-29T13:00:15Z",
+  "run_id": "46264732901",
+  "commit": "f40fe622",
+  "duration_sec": 293.2,
   "engine": "clash-sub 2.0"
  },
  "sources": {
@@ -67,13 +67,13 @@
   "candidates": 3163,
   "parsed": 3163,
   "deduped": 3163,
-  "security_passed": 2774,
-  "security_rejected": 389,
-  "tcp_reachable": 0,
-  "handshake_ok": 0,
-  "proxy_request_ok": 0,
-  "download_tested": 0,
-  "published_max": 2774
+  "security_passed": 2776,
+  "security_rejected": 387,
+  "tcp_reachable": 695,
+  "handshake_ok": 140,
+  "proxy_request_ok": 140,
+  "download_tested": 140,
+  "published_max": 140
  },
  "security": {
   "reject_by_code": {
@@ -81,7 +81,7 @@
    "ss_plugin_present": 1,
    "protocol_not_allowed": 9,
    "denied_ip:loopback": 11,
-   "dns_unresolved": 309,
+   "dns_unresolved": 307,
    "invalid_domain": 8
   },
   "dropped_fields": {
@@ -93,7 +93,7 @@
    "auth": 5,
    "client-fingerprint": 1,
    "encryption": 145,
-   "xhttp-opts": 33,
+   "xhttp-opts": 35,
    "http-opts": 7,
    "alpn": 6,
    "security": 11,
@@ -113,35 +113,35 @@
   }
  },
  "tests": {
-  "sample_total": 0,
+  "sample_total": 1857,
   "latency_ms": {
-   "count": 0,
-   "min": null,
-   "median": null,
-   "max": null,
+   "count": 140,
+   "min": 3,
+   "median": 110,
+   "max": 3598,
    "dist": [
     {
      "label": "<100ms",
-     "count": 0
+     "count": 49
     },
     {
      "label": "100-300ms",
-     "count": 0
+     "count": 78
     },
     {
      "label": "300-800ms",
-     "count": 0
+     "count": 11
     },
     {
      "label": ">=800ms",
-     "count": 0
+     "count": 2
     }
    ]
   },
   "download_mbps": {
-   "count": 0,
-   "min": null,
-   "max": null,
+   "count": 140,
+   "min": 8.17,
+   "max": 10.13,
    "dist": [
     {
      "label": "<0.5",
@@ -157,54 +157,51 @@
     },
     {
      "label": ">=5",
-     "count": 0
+     "count": 140
     }
    ]
   }
  },
  "protocols": {
-  "vless": 1096,
-  "hysteria2": 57,
-  "anytls": 12,
-  "socks5": 13,
-  "http": 211,
-  "ss": 527,
-  "vmess": 519,
-  "trojan": 339
+  "http": 7,
+  "socks5": 6,
+  "vmess": 19,
+  "vless": 44,
+  "ss": 61,
+  "trojan": 1,
+  "hysteria2": 2
  },
  "subscriptions": {
   "mobile.yaml": {
-   "count": 2774,
+   "count": 140,
    "ok": true,
    "error": ""
   },
   "desktop.yaml": {
-   "count": 2774,
+   "count": 140,
    "ok": true,
    "error": ""
   },
   "fast.yaml": {
-   "count": 0,
-   "ok": false,
-   "error": "insufficient_nodes(0<10)"
+   "count": 103,
+   "ok": true,
+   "error": ""
   },
   "stable.yaml": {
-   "count": 0,
-   "ok": false,
-   "error": "insufficient_nodes(0<10)"
+   "count": 137,
+   "ok": true,
+   "error": ""
   },
   "mobile-compat.yaml": {
-   "count": 1609,
+   "count": 94,
    "ok": true,
    "error": ""
   },
   "desktop-compat.yaml": {
-   "count": 1609,
+   "count": 94,
    "ok": true,
    "error": ""
   }
  },
- "untested": [
-  "真实代理测试：被 --no-proxy-test 显式跳过"
- ]
+ "untested": []
 }
