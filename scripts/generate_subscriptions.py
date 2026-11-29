@@ -22,16 +22,80 @@ import yaml
 MIN_NODES = 10
 
 
-def build_config(nodes: list[dict], drop_tun: bool, *, name_prefix: str = "") -> dict:
+def _build_groups(all_names, private_names, public_names, split):
+    """构造分组。有私有节点时额外输出「💎 我的机场」组。"""
+    auto_proxies = all_names
+    select_list = ["♻️ 自动选择"]
+
+    groups = []
+    if split and private_names:
+        select_list.insert(0, "💎 我的机场")
+        groups.append({
+            "name": "💎 我的机场",
+            "type": "url-test",
+            "url": "https://www.gstatic.com/generate_204",
+            "interval": 180,
+            "tolerance": 50,
+            "proxies": private_names,
+        })
+        if public_names:
+            select_list.append("🆓 免费节点")
+            groups.append({
+                "name": "🆓 免费节点",
+                "type": "url-test",
+                "url": "https://www.gstatic.com/generate_204",
+                "interval": 300,
+                "tolerance": 50,
+                "proxies": public_names,
+            })
+        # 全量自动选择只放免费节点，避免私有节点被无谓消耗
+        auto_proxies = public_names or private_names
+
+    select_list.append("DIRECT")
+    head = [
+        {"name": "🚀 节点选择", "type": "select", "proxies": select_list},
+        {"name": "♻️ 自动选择", "type": "url-test",
+         "url": "https://www.gstatic.com/generate_204",
+         "interval": 300, "tolerance": 50, "proxies": auto_proxies},
+    ]
+    tail = [
+        {"name": "🎯 全球直连", "type": "select", "proxies": ["DIRECT", "🚀 节点选择"]},
+        {"name": "🛑 全球拦截", "type": "select", "proxies": ["REJECT", "DIRECT"]},
+        {"name": "🐟 漏网之鱼", "type": "select",
+         "proxies": ["🚀 节点选择", "♻️ 自动选择", "DIRECT"]},
+    ]
+    return head + groups + tail
+
+
+def build_config(nodes: list[dict], drop_tun: bool, *,
+                 name_prefix: str = "", split_by_source: bool = True) -> dict:
+    """生成配置。
+
+    split_by_source=True 时会按私有/公开来源分成两个组：
+        💎 我的机场  —— private=True 的节点
+        🆓 免费节点  —— 其余节点
+    节点名也带来源标记，一眼能分清。
+    """
     named = []
-    for i, n in enumerate(nodes, 1):
+    private_names = []
+    public_names = []
+
+    priv_i = pub_i = 0
+    for n in nodes:
         c = dict(n)
-        c.pop("score", None)
-        c.pop("tier", None)
-        c.pop("components", None)
-        c.pop("fingerprint", None)
-        c.pop("sample_sufficient", None)
-        c["name"] = f"{i:03d}-{c.get('type')}-{c.get('server')}"[:60]
+        for k in ("score", "tier", "components", "fingerprint",
+                  "sample_sufficient", "_src_id", "_src_name", "_tcp_reachable"):
+            c.pop(k, None)
+        if c.get("_private"):
+            priv_i += 1
+            tag = "💎"
+            c["name"] = f"💎{priv_i:02d}-{c.get('type')}-{c.get('server')}"[:60]
+            private_names.append(c["name"])
+        else:
+            pub_i += 1
+            c["name"] = f"{pub_i:03d}-{c.get('type')}-{c.get('server')}"[:60]
+            public_names.append(c["name"])
+        c.pop("_private", None)
         named.append(c)
 
     names = [n["name"] for n in named]
@@ -52,17 +116,8 @@ def build_config(nodes: list[dict], drop_tun: bool, *, name_prefix: str = "") ->
             "nameserver": ["https://doh.pub/dns-query", "https://dns.alidns.com/dns-query"],
         },
         "proxies": named,
-        "proxy-groups": [
-            {"name": "🚀 节点选择", "type": "select",
-             "proxies": ["♻️ 自动选择", "DIRECT"]},
-            {"name": "♻️ 自动选择", "type": "url-test",
-             "url": "https://www.gstatic.com/generate_204",
-             "interval": 300, "tolerance": 50, "proxies": names},
-            {"name": "🎯 全球直连", "type": "select", "proxies": ["DIRECT", "🚀 节点选择"]},
-            {"name": "🛑 全球拦截", "type": "select", "proxies": ["REJECT", "DIRECT"]},
-            {"name": "🐟 漏网之鱼", "type": "select",
-             "proxies": ["🚀 节点选择", "♻️ 自动选择", "DIRECT"]},
-        ],
+        "proxy-groups": _build_groups(names, private_names, public_names,
+                                      split_by_source),
         "rules": [
             "DOMAIN-SUFFIX,lan,🎯 全球直连",
             "DOMAIN-SUFFIX,local,🎯 全球直连",
@@ -138,25 +193,42 @@ def generate(scored: list[dict], out_dir: str = ".",
     allnodes = scored
     compat_nodes = _filter_protocols(allnodes, compat)
 
+    has_private = any(n.get("_private") for n in allnodes)
+
+    # 公开订阅：只含免费节点（会上传到 GitHub）
+    public_all = [n for n in allnodes if not n.get("_private")]
+    public_fast = [n for n in fast if not n.get("_private")]
+    public_stable = [n for n in stable if not n.get("_private")]
+    public_compat = [n for n in compat_nodes if not n.get("_private")]
+
     plans = [
-        ("mobile.yaml", allnodes, False),
-        ("desktop.yaml", allnodes, True),
-        ("fast.yaml", fast, False),
-        ("stable.yaml", stable, True),
+        ("mobile.yaml", public_all, False, True),
+        ("desktop.yaml", public_all, True, True),
+        ("fast.yaml", public_fast, False, True),
+        ("stable.yaml", public_stable, True, True),
         # 兼容订阅排在后面，避免拖累主订阅
-        ("mobile-compat.yaml", compat_nodes, False),
-        ("desktop-compat.yaml", compat_nodes, True),
+        ("mobile-compat.yaml", public_compat, False, True),
+        ("desktop-compat.yaml", public_compat, True, True),
     ]
+
+    # 私有订阅：含自己的机场节点（只在本地生成，不推送）
+    if has_private:
+        plans += [
+            ("private-desktop.yaml", allnodes, True, False),
+            ("private-mobile.yaml", allnodes, False, False),
+        ]
 
     stamp = __import__("time").strftime("%Y-%m-%d %H:%M UTC", __import__("time").gmtime())
     built = {}
-    for fname, nodes, drop_tun in plans:
-        if len(nodes) < MIN_NODES:
+    for fname, nodes, drop_tun, is_public in plans:
+        if len(nodes) < MIN_NODES and is_public:
             built[fname] = {"count": len(nodes), "ok": False,
                             "error": f"insufficient_nodes({len(nodes)}<{MIN_NODES})"}
             log(f"  skip {fname}: 节点不足 ({len(nodes)})")
             continue
-        cfg = build_config(nodes, drop_tun)
+        if not is_public and len(nodes) < 2:
+            continue
+        cfg = build_config(nodes, drop_tun, split_by_source=not is_public)
         ok, why = validate_config(cfg)
         if not ok:
             built[fname] = {"count": len(nodes), "ok": False, "error": why}

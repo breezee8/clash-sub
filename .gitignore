@@ -4,3 +4,6 @@ __pycache__/
 *.bak
 bin/
 live.yaml
+.env.private
+# 私有订阅（含自购机场节点，绝不能上传）
+private-*.yaml

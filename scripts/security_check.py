@@ -294,6 +294,10 @@ def sanitize_node(node: Any, sec: dict, stats: SecurityResult,
 
     clean: dict = {}
     for k, v in node.items():
+        # 下划线开头的是内部标记（来源、指纹等），不是节点配置字段
+        if k.startswith("_"):
+            clean[k] = v
+            continue
         if k in allowed:
             clean[k] = v
         else:

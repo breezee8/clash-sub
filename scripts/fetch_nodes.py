@@ -58,6 +58,22 @@ def _load_yaml(path: str, default=None):
         return default if default is not None else {}
 
 
+def _load_dotenv(path: str) -> dict:
+    """读简单的 KEY=VALUE 文件（.env.private）。"""
+    out = {}
+    try:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if not line or line.startswith("#") or "=" not in line:
+                    continue
+                k, v = line.split("=", 1)
+                out[k.strip()] = v.strip().strip('"').strip("'")
+    except FileNotFoundError:
+        pass
+    return out
+
+
 def load_sources(path: str = DEFAULT_SOURCES) -> list[dict]:
     data = _load_yaml(path, {})
     items = data.get("sources") or []
@@ -69,7 +85,26 @@ def load_sources(path: str = DEFAULT_SOURCES) -> list[dict]:
             "enabled": True, "format": "auto", "timeout": 30, "retries": 1,
             "max_bytes": 4194304,
         }]
-    return [s for s in items if s.get("enabled", True)]
+
+    dotenv = _load_dotenv(os.path.join(ROOT, ".env.private"))
+
+    active = []
+    for src in items:
+        if not src.get("enabled", True):
+            continue
+        # 私有源：地址从环境变量或 .env.private 读
+        env_key = src.get("url_env")
+        if env_key:
+            url = os.environ.get(env_key) or dotenv.get(env_key)
+            if not url:
+                print(f"  [skip] {src.get('id')}: 未设置 {env_key}（私有源已跳过）")
+                continue
+            src = dict(src)
+            src["url"] = url
+        if not src.get("url"):
+            continue
+        active.append(src)
+    return active
 
 
 # ======================================================================
@@ -311,6 +346,7 @@ def main() -> int:
             items = parse_links(links)
 
         got = 0
+        is_private = bool(src.get("private"))
         for p in items:
             if not isinstance(p, dict):
                 continue
@@ -321,6 +357,10 @@ def main() -> int:
             if key in seen:
                 continue
             seen.add(key)
+            # 标记来源，供后续分组与命名使用
+            p["_src_id"] = sid
+            p["_src_name"] = src.get("name") or sid
+            p["_private"] = is_private
             raw_nodes.append(p)
             got += 1
             if len(raw_nodes) >= max_candidates:
@@ -376,6 +416,11 @@ def main() -> int:
             analysis_only = True
         else:
             print(f"[5/8] 真实代理测试中…（{os.path.basename(bin_path)}）")
+            # 私有节点优先测，避免因测试量上限被漏掉
+            accepted.sort(key=lambda x: 0 if x.get("_private") else 1)
+            n_priv = sum(1 for x in accepted if x.get("_private"))
+            if n_priv:
+                print(f"      私有节点 {n_priv} 个优先测试")
             probe_cfg = runtime.get("proxy_test", {})
             tests = test_batch(
                 accepted, binary=bin_path,
