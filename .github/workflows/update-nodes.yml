@@ -10,7 +10,7 @@ on:
         required: false
         default: 'false'
 
-# 最小权限：只在需要提交时写 contents
+# 默认只读；写权限只给 job（GitHub Actions 不支持按 step 授权）
 permissions:
   contents: read
 
@@ -25,6 +25,9 @@ jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # 提交步骤需要写权限；分支运行虽然也有该权限，但 Commit 步骤被 if 拦住不会执行
+    permissions:
+      contents: write
 
     steps:
       - name: Checkout
