@@ -1,9 +1,9 @@
 # REPORT
 
-> 生成时间：2026-11-29T12:07:16Z  
+> 生成时间：2026-11-29T12:26:55Z  
 > 运行 ID：`local`  
 > Commit：`unknown`  
-> 耗时：539.8 秒
+> 耗时：8.6 秒
 
 ## 一、来源
 
@@ -14,13 +14,13 @@
 | 源 | 状态 | 抓取 | 错误 |
 |---|---|---|---|
 | ruk1ng001 | ✅ | 47 | — |
-| ermaozi | ✅ | 344 | — |
+| ermaozi | ✅ | 319 | — |
 | pawdroid | ✅ | 0 | — |
 | anaer | ✅ | 1795 | — |
-| barabama | ✅ | 722 | — |
+| barabama | ✅ | 723 | — |
 | w1770946466 | ✅ | 185 | — |
-| mahdibland | ✅ | 79 | — |
-| peasoft | ✅ | 8 | — |
+| mahdibland | ✅ | 80 | — |
+| peasoft | ✅ | 0 | — |
 | ripaojiedian | ✅ | 14 | — |
 | freefq | ❌ | 0 | yaml_not_mapping |
 
@@ -28,14 +28,14 @@
 
 | 阶段 | 数量 | 占候选 |
 |---|---|---|
-| 候选池 | 3194 | 100% |
-| 解析成功 | 3194 | 100% |
-| 去重后 | 3194 | 100% |
-| 安全通过 | 2805 | 88% |
-| TCP 可达 | 681 | 24% |
-| 握手成功 | 42 | 1% |
-| 代理请求成功 | 42 | 1% |
-| 测速成功 | 42 | 1% |
+| 候选池 | 3163 | 100% |
+| 解析成功 | 3163 | 100% |
+| 去重后 | 3163 | 100% |
+| 安全通过 | 2774 | 88% |
+| TCP 可达 | 0 | 0% |
+| 握手成功 | 0 | 0% |
+| 代理请求成功 | 0 | 0% |
+| 测速成功 | 0 | 0% |
 
 ## 三、安全
 
@@ -50,57 +50,48 @@
 | `invalid_domain` | 8 |
 | `ss_plugin_present` | 1 |
 
-- 丢弃未知字段：`{"x-toolall-mihomo": 29, "tls": 163, "servername": 20, "sni": 6, "auth": 8, "client-fingerprint": 1, "encryption": 144, "xhttp-opts": 26, "security": 11, "headerType": 7, "ech-opts": 9, "allowInsecure": 4, "fp": 4, "ech": 2, "insecure": 4, "http-opts": 6, "network": 3, "skip-cert-verify": 94, "sub_tag": 370, "alpn": 6, "country": 1, "delay": 1}`
-- 强制改写字段：`{"skip-cert-verify": 1719}`
+- 丢弃未知字段：`{"x-toolall-mihomo": 29, "tls": 164, "servername": 20, "sni": 5, "skip-cert-verify": 98, "auth": 5, "client-fingerprint": 1, "encryption": 145, "xhttp-opts": 33, "http-opts": 7, "alpn": 6, "security": 11, "headerType": 7, "ech-opts": 9, "allowInsecure": 4, "fp": 4, "ech": 2, "insecure": 4, "network": 3, "sub_tag": 370, "country": 1, "delay": 1}`
+- 强制改写字段：`{"skip-cert-verify": 1699}`
 
 ## 四、性能
 
 ### 延迟（实测）
 
-- 样本：42
-- 最小 / 中位 / 最大：84 / 301 / 1746 ms
+- 样本：0
+- 最小 / 中位 / 最大：None / None / None ms
 
 | 区间 | 数量 |
 |---|---|
-| <100ms | 2 |
-| 100-300ms | 19 |
-| 300-800ms | 15 |
-| >=800ms | 6 |
+| <100ms | 0 |
+| 100-300ms | 0 |
+| 300-800ms | 0 |
+| >=800ms | 0 |
 
 ### 下载速度（实测）
 
-- 样本：42
-- 最小 / 最大：3.65 / 10.8 Mbps
+- 样本：0
+- 最小 / 最大：None / None Mbps
 
 | 区间 | 数量 |
 |---|---|
 | <0.5 | 0 |
 | 0.5-2 | 0 |
-| 2-5 | 1 |
-| >=5 | 41 |
+| 2-5 | 0 |
+| >=5 | 0 |
 
 ## 五、协议分布
 
 | 协议 | 数量 |
 |---|---|
-| vless | 11 |
-| ss | 10 |
-| socks5 | 8 |
-| http | 6 |
-| vmess | 4 |
-| anytls | 2 |
-| hysteria2 | 1 |
 
 ## 六、订阅发布
 
 | 文件 | 节点数 | 状态 |
 |---|---|---|
-| `mobile.yaml` | 42 | ✅ |
-| `desktop.yaml` | 42 | ✅ |
-| `fast.yaml` | 21 | ✅ |
-| `stable.yaml` | 38 | ✅ |
-| `mobile-compat.yaml` | 28 | ✅ |
-| `desktop-compat.yaml` | 28 | ✅ |
+
+## 七、未测试项
+
+- 真实代理测试：被 --no-proxy-test 显式跳过
 
 ---
 

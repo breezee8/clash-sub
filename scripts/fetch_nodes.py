@@ -361,24 +361,19 @@ def main() -> int:
     # ---------- 四层代理测试 ----------
     untested: list[str] = []
     tests: list[dict] = []
+    analysis_only = False
     if skip_proxy:
-        print("[5/8] 已跳过代理测试（--no-proxy-test）")
+        print("[5/8] 已跳过代理测试（--no-proxy-test）→ 仅分析，不发布订阅")
         untested.append("真实代理测试：被 --no-proxy-test 显式跳过")
-        pool = accepted
+        pool = []
+        analysis_only = True
     else:
         bin_path = find_mihomo()
         if not bin_path:
-            print("[5/8] 未找到 mihomo，降级为仅 TCP 探测（报告标注未测试）")
+            print("[5/8] 未找到 mihomo → 无法做真实代理测试，仅分析，不发布订阅")
             untested.append("真实代理测试：未找到 mihomo 可执行文件")
-            probe_cfg = runtime.get("tcp_probe", {})
-            with ThreadPoolExecutor(
-                    max_workers=int(probe_cfg.get("max_workers", 50))) as ex:
-                oks = list(ex.map(
-                    lambda p: tcp_probe(p.get("server"), p.get("port"),
-                                        float(probe_cfg.get("timeout", 2.5))),
-                    accepted))
-            pool = [p for p, ok in zip(accepted, oks) if ok]
-            print(f"      TCP 可达 {len(pool)}/{len(accepted)}（非代理可用）")
+            pool = []
+            analysis_only = True
         else:
             print(f"[5/8] 真实代理测试中…（{os.path.basename(bin_path)}）")
             probe_cfg = runtime.get("proxy_test", {})
@@ -441,6 +436,26 @@ def main() -> int:
     print(f"[6/8] 评分完成：fast {tiers['fast']} / stable {tiers['stable']} / "
           f"pool {tiers['pool']}；历史跟踪 {hstats.get('tracked', 0)} 个")
 
+    # ---------- 仅分析模式：不发布订阅 ----------
+    if analysis_only:
+        report_ctx = {
+            "run_id": os.environ.get("GITHUB_RUN_ID", ""),
+            "commit": os.environ.get("GITHUB_SHA", "")[:8],
+            "duration_sec": round(time.time() - t_start, 1),
+            "candidates": len(raw_nodes), "parsed": parsed_total,
+            "deduped": len(raw_nodes), "security": sec_summary,
+            "sources": status, "tests": [], "scored": [],
+            "subscriptions": {}, "untested": untested,
+        }
+        data = reportgen.build(report_ctx)
+        md_path, js_path = reportgen.write(".", data)
+        print(f"[analysis] 报告已生成：{md_path} / {js_path}")
+        print("[analysis] 未做真实代理测试，订阅文件保持原样不动")
+        _write_status(status, {"ok": False, "reason": "analysis_only",
+                               "candidates": len(raw_nodes),
+                               "security_passed": len(accepted)})
+        return 0
+
     # ---------- 发布门槛 ----------
     min_nodes = int(publish.get("min_publish_nodes", 30))
     min_ratio = float(publish.get("min_retain_ratio", 0.5))
@@ -493,8 +508,9 @@ def main() -> int:
     }
     data = reportgen.build(report_ctx)
     md_path, js_path = reportgen.write(".", data)
+    # docs 只需要 JSON（index.html 读它），不写重复的 Markdown
     os.makedirs("docs", exist_ok=True)
-    reportgen.write("docs", data)
+    reportgen.write_json("docs", data)
     print(f"[8/8] 报告：{md_path} / {js_path} / docs/REPORT.json")
 
     _write_status(status, {

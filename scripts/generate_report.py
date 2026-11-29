@@ -225,6 +225,18 @@ def render_md(data: dict) -> str:
     return "\n".join(lines)
 
 
+def write_json(out_dir: str, data: dict) -> str:
+    """只写 REPORT.json（Pages 用）。"""
+    js_path = os.path.join(out_dir, "REPORT.json")
+    tmp = f"{js_path}.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(json.dumps(data, ensure_ascii=False, indent=1))
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, js_path)
+    return js_path
+
+
 def write(out_dir: str, data: dict) -> tuple[str, str]:
     md_path = os.path.join(out_dir, "REPORT.md")
     js_path = os.path.join(out_dir, "REPORT.json")
