@@ -1,0 +1,41 @@
+sources:
+- id: ruk1ng001
+  name: Ruk1ng001/freeSub
+  url: https://invalid.invalid/nope.yaml
+  enabled: true
+  format: clash
+  trust: medium
+  max_bytes: 4194304
+  timeout: 2
+  retries: 1
+  note: 每日更新，含节点质量标注
+- id: ermaozi
+  name: ermaozi/get_subscribe
+  url: https://invalid.invalid/nope.yaml
+  enabled: true
+  format: clash
+  trust: medium
+  max_bytes: 8388608
+  timeout: 2
+  retries: 1
+  note: 体量最大的源，节点多但质量参差
+- id: pawdroid
+  name: Pawdroid/Free-servers
+  url: https://invalid.invalid/nope.yaml
+  enabled: true
+  format: base64
+  trust: low
+  max_bytes: 2097152
+  timeout: 2
+  retries: 1
+  note: base64 分享链接格式，通常只有几条
+- id: aiboboxx
+  name: aiboboxx/clashfree
+  url: https://invalid.invalid/nope.yaml
+  enabled: false
+  format: clash
+  trust: low
+  max_bytes: 4194304
+  timeout: 2
+  retries: 1
+  note: 2026-11-29 审计实测 HTTP 404，已失效。保留记录便于后续复核

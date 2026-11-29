@@ -1,0 +1,38 @@
+{
+ "run_at": "2026-11-29T10:53:57Z",
+ "sources": {
+  "ruk1ng001": {
+   "name": "Ruk1ng001/freeSub",
+   "ok": false,
+   "error": "network_URLError",
+   "items": 0,
+   "bytes": 0,
+   "attempts": 1,
+   "checked_at": "2026-11-29T10:53:57Z"
+  },
+  "ermaozi": {
+   "name": "ermaozi/get_subscribe",
+   "ok": false,
+   "error": "network_URLError",
+   "items": 0,
+   "bytes": 0,
+   "attempts": 1,
+   "checked_at": "2026-11-29T10:53:57Z"
+  },
+  "pawdroid": {
+   "name": "Pawdroid/Free-servers",
+   "ok": false,
+   "error": "network_URLError",
+   "items": 0,
+   "bytes": 0,
+   "attempts": 1,
+   "checked_at": "2026-11-29T10:53:57Z"
+  }
+ },
+ "summary": {
+  "ok": false,
+  "reason": "below_min_publish",
+  "final": 0,
+  "min": 30
+ }
+}
