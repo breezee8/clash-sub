@@ -57,29 +57,35 @@ jobs:
       - name: Download mihomo + geodata
         if: steps.cache-mihomo.outputs.cache-hit != 'true'
         run: |
-          set -e
+          set -euo pipefail
           mkdir -p bin
           VER=1.19.24
-          curl -sSL -o /tmp/mihomo.zip             "https://github.com/MetaCubeX/mihomo/releases/download/v${VER}/mihomo-linux-amd64-compatible-v${VER}.gz" || true
-          if [ -f /tmp/mihomo.zip ]; then
-            gunzip -c /tmp/mihomo.zip > bin/mihomo || true
-          fi
-          if [ ! -s bin/mihomo ]; then
-            # 回退：用 zip 包
-            curl -sSL -o /tmp/mihomo.zip               "https://github.com/MetaCubeX/mihomo/releases/download/v${VER}/mihomo-linux-amd64-compatible-v${VER}.zip"
+          BASE="https://github.com/MetaCubeX/mihomo/releases/download/v${VER}"
+
+          # -f 让 404 直接失败，不再用 || true 把错误吞掉
+          if curl -fsSL -o /tmp/mihomo.gz "${BASE}/mihomo-linux-amd64-compatible-v${VER}.gz"; then
+            gunzip -c /tmp/mihomo.gz > bin/mihomo
+          else
+            curl -fsSL -o /tmp/mihomo.zip "${BASE}/mihomo-linux-amd64-compatible-v${VER}.zip"
             unzip -o /tmp/mihomo.zip -d bin
-            mv bin/mihomo-linux-amd64-compatible* bin/mihomo 2>/dev/null || true
+            mv bin/mihomo-linux-amd64-compatible* bin/mihomo
           fi
           chmod +x bin/mihomo
-          curl -sSL -o bin/geoip.metadb             "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.metadb"
-          curl -sSL -o bin/geosite.dat             "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat"
-          ./bin/mihomo -v || true
+          test -s bin/mihomo || { echo "mihomo 下载失败"; exit 1; }
+
+          curl -fsSL -o bin/geoip.metadb "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geoip.metadb"
+          curl -fsSL -o bin/geosite.dat "https://github.com/MetaCubeX/meta-rules-dat/releases/download/latest/geosite.dat"
+          ./bin/mihomo -v
 
       - name: Point MIHOMO_BIN
         run: echo "MIHOMO_BIN=${{ github.workspace }}/bin/mihomo" >> $GITHUB_ENV
 
-      - name: Validate config files
-        run: python -c "import yaml,sys; [yaml.safe_load(open(f,encoding='utf-8')) for f in ('config/sources.yaml','config/security.yaml','config/runtime.yaml')]; print('config ok')"
+      - name: Validate configuration
+        # 拼错的键名、越界的数字、泄露的私有源地址，在这一步就报错
+        run: python scripts/validate_configuration.py
+
+      - name: Run unit tests
+        run: python tests/run_all.py
 
       - name: Fetch and build
         id: build
@@ -89,11 +95,11 @@ jobs:
       - name: Validate generated subscriptions
         run: |
           python - <<'PY'
-          import glob, sys, yaml
+          import glob, os, sys, yaml
           required = ('mobile.yaml', 'desktop.yaml',
                       'mobile-compat.yaml', 'desktop-compat.yaml')
           for f in required:
-              if not __import__('os').path.exists(f):
+              if not os.path.exists(f):
                   sys.exit(f'missing required subscription: {f}')
           for f in sorted(glob.glob('*.yaml')):
               if f.startswith(('config', 'actions')):
@@ -118,7 +124,32 @@ jobs:
           print('all subscriptions validated')
           PY
 
+          # 用真实内核再校验一遍语法，比只看 YAML 严格
+          for f in mobile.yaml desktop.yaml mobile-compat.yaml desktop-compat.yaml fast.yaml stable.yaml; do
+            if [ -f "$f" ]; then
+              echo "mihomo -t $f"
+              ./bin/mihomo -t -f "$f" -d bin
+            fi
+          done
+
+      - name: Check publish result
+        # 防止「跑完了但一份都没写」被当成成功
+        run: |
+          python - <<'PY'
+          import json, sys
+          try:
+              d = json.load(open('data/sources_status.json', encoding='utf-8'))
+          except Exception as e:
+              sys.exit(f'无法读取运行状态: {e}')
+          s = d.get('summary') or {}
+          if not s.get('ok'):
+              sys.exit(f"本轮未发布：{s.get('reason')}")
+          print(f"本轮发布 {s.get('final')} 个节点，耗时 {s.get('duration_sec')}s")
+          PY
+
       - name: Upload run artifacts
+        # always()：失败时也要留下产物，否则无从排查
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: run-output
@@ -134,6 +165,7 @@ jobs:
             data/sources_status.json
             data/history.json
           retention-days: 7
+          if-no-files-found: warn
 
       - name: Commit and push (main only)
         # 只在 main 分支推送。其他分支（feature/*）走这条流程时只验证不提交，
@@ -145,7 +177,10 @@ jobs:
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
+          # 白名单提交：只提交订阅与报告，避免把临时文件、bin/ 之类带进去
+          git add mobile.yaml desktop.yaml mobile-compat.yaml desktop-compat.yaml \
+                  fast.yaml stable.yaml REPORT.md REPORT.json \
+                  data/sources_status.json data/history.json docs/REPORT.json
           if git diff --staged --quiet; then
             echo "no change"
             exit 0

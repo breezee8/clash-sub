@@ -19,10 +19,13 @@ benchmark:
   speed_worst_mbps: 0.5      # <= 此值速度项零分
 
 # 分级阈值
+# min_samples：至少测到几次真实请求才允许进该档，防止单次侥幸通过
 tiers:
   fast:
     min_score: 70
     max_latency_ms: 300
+    min_samples: 1
   stable:
     min_score: 55
     require_full_success: true
+    min_samples: 1

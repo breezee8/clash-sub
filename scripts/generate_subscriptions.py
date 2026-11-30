@@ -19,11 +19,84 @@ from typing import Callable
 
 import yaml
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TEMPLATE_PATH = os.path.join(ROOT, "config", "subscriptions.yaml")
+
 MIN_NODES = 10
 
+# 缺任何一份都不发布，保证所有订阅来自同一批次
+REQUIRED_SUBSCRIPTIONS = (
+    "mobile.yaml", "desktop.yaml",
+    "mobile-compat.yaml", "desktop-compat.yaml",
+)
 
-def _build_groups(all_names, private_names, public_names, split):
+DEFAULT_TEMPLATE = {
+    "client": {
+        "mixed_port": 7890,
+        "allow_lan": False,
+        "ipv6": False,
+        "log_level": "warning",
+        "mode": "rule",
+        "unified_delay": True,
+        "tcp_concurrent": True,
+    },
+    "dns": {
+        "enable": True,
+        "ipv6": False,
+        "enhanced-mode": "fake-ip",
+        "fake-ip-range": "198.18.0.1/16",
+        "default-nameserver": ["223.5.5.5", "119.29.29.29"],
+        "nameserver": ["https://dns.alidns.com/dns-query"],
+        "proxy-server-nameserver": ["https://dns.alidns.com/dns-query"],
+        "fake-ip-filter": ["*.lan", "*.local", "localhost"],
+    },
+    "mobile_tun": {
+        "enable": True, "stack": "mixed", "dns-hijack": ["any:53"],
+        "auto-route": True, "auto-detect-interface": True,
+    },
+    "groups": {
+        "test_url": "https://www.gstatic.com/generate_204",
+        "interval": 300,
+        "private_interval": 600,
+        "tolerance": 50,
+        "lazy": True,
+    },
+    "rules_prepend": [],
+}
+
+
+def load_template(path: str | None = None) -> dict:
+    """读客户端配置模板；文件缺失或损坏时用内置默认值，不影响发布。"""
+    tpl = {k: (dict(v) if isinstance(v, dict) else list(v) if isinstance(v, list) else v)
+           for k, v in DEFAULT_TEMPLATE.items()}
+    target = path or TEMPLATE_PATH
+    if not os.path.exists(target):
+        return tpl
+    try:
+        with open(target, encoding="utf-8-sig") as f:
+            data = yaml.safe_load(f) or {}
+    except Exception as e:  # noqa: BLE001
+        print(f"  [warn] subscriptions.yaml 读取失败（{type(e).__name__}），用默认模板")
+        return tpl
+    if not isinstance(data, dict):
+        return tpl
+    for k, v in data.items():
+        if isinstance(v, dict) and isinstance(tpl.get(k), dict):
+            tpl[k].update(v)
+        elif v is not None:
+            tpl[k] = v
+    return tpl
+
+
+def _build_groups(all_names, private_names, public_names, split, gcfg=None):
     """构造分组。有私有节点时额外输出「💎 我的机场」组。"""
+    g = gcfg or DEFAULT_TEMPLATE["groups"]
+    test_url = g.get("test_url") or "https://www.gstatic.com/generate_204"
+    interval = int(g.get("interval", 300))
+    priv_interval = int(g.get("private_interval", 600))
+    tolerance = int(g.get("tolerance", 50))
+    lazy = bool(g.get("lazy", True))
+
     auto_proxies = all_names
     select_list = ["♻️ 自动选择"]
 
@@ -33,9 +106,10 @@ def _build_groups(all_names, private_names, public_names, split):
         groups.append({
             "name": "💎 我的机场",
             "type": "url-test",
-            "url": "https://www.gstatic.com/generate_204",
-            "interval": 180,
-            "tolerance": 50,
+            "url": test_url,
+            "interval": priv_interval,
+            "tolerance": tolerance,
+            "lazy": lazy,
             "proxies": private_names,
         })
         if public_names:
@@ -43,9 +117,10 @@ def _build_groups(all_names, private_names, public_names, split):
             groups.append({
                 "name": "🆓 免费节点",
                 "type": "url-test",
-                "url": "https://www.gstatic.com/generate_204",
-                "interval": 300,
-                "tolerance": 50,
+                "url": test_url,
+                "interval": interval,
+                "tolerance": tolerance,
+                "lazy": lazy,
                 "proxies": public_names,
             })
         # 全量自动选择只放免费节点，避免私有节点被无谓消耗
@@ -55,8 +130,8 @@ def _build_groups(all_names, private_names, public_names, split):
     head = [
         {"name": "🚀 节点选择", "type": "select", "proxies": select_list},
         {"name": "♻️ 自动选择", "type": "url-test",
-         "url": "https://www.gstatic.com/generate_204",
-         "interval": 300, "tolerance": 50, "proxies": auto_proxies},
+         "url": test_url, "interval": interval, "tolerance": tolerance,
+         "lazy": lazy, "proxies": auto_proxies},
     ]
     tail = [
         {"name": "🎯 全球直连", "type": "select", "proxies": ["DIRECT", "🚀 节点选择"]},
@@ -68,13 +143,17 @@ def _build_groups(all_names, private_names, public_names, split):
 
 
 def build_config(nodes: list[dict], drop_tun: bool, *,
-                 name_prefix: str = "", split_by_source: bool = True) -> dict:
+                 name_prefix: str = "", split_by_source: bool = True,
+                 template: dict | None = None) -> dict:
     """生成配置。
 
     split_by_source=True 时会按私有/公开来源分成两个组：
         💎 我的机场  —— private=True 的节点
         🆓 免费节点  —— 其余节点
     节点名也带来源标记，一眼能分清。
+
+    端口、DNS、TUN、分组测速参数、自定义规则全部来自
+    config/subscriptions.yaml（template），不再写死在代码里。
     """
     named = []
     private_names = []
@@ -99,40 +178,39 @@ def build_config(nodes: list[dict], drop_tun: bool, *,
         named.append(c)
 
     names = [n["name"] for n in named]
+    tpl = template or load_template()
+    client = tpl.get("client") or {}
+    gcfg = tpl.get("groups") or {}
+
+    base_rules = [
+        "DOMAIN-SUFFIX,lan,🎯 全球直连",
+        "DOMAIN-SUFFIX,local,🎯 全球直连",
+        "IP-CIDR,127.0.0.0/8,🎯 全球直连,no-resolve",
+        "IP-CIDR,10.0.0.0/8,🎯 全球直连,no-resolve",
+        "IP-CIDR,172.16.0.0/12,🎯 全球直连,no-resolve",
+        "IP-CIDR,192.168.0.0/16,🎯 全球直连,no-resolve",
+        "DOMAIN-SUFFIX,cn,🎯 全球直连",
+        "GEOIP,CN,🎯 全球直连",
+        "MATCH,🐟 漏网之鱼",
+    ]
+
     cfg = {
-        "mixed-port": 7890,
-        "allow-lan": False,
-        "mode": "rule",
-        "log-level": "warning",
-        "ipv6": True,
-        "unified-delay": True,
-        "tcp-concurrent": True,
-        "dns": {
-            "enable": True,
-            "ipv6": False,
-            "enhanced-mode": "fake-ip",
-            "fake-ip-range": "198.18.0.1/16",
-            "default-nameserver": ["223.5.5.5", "119.29.29.29"],
-            "nameserver": ["https://doh.pub/dns-query", "https://dns.alidns.com/dns-query"],
-        },
+        "mixed-port": int(client.get("mixed_port", 7890)),
+        "allow-lan": bool(client.get("allow_lan", False)),
+        "mode": client.get("mode", "rule"),
+        "log-level": client.get("log_level", "warning"),
+        "ipv6": bool(client.get("ipv6", False)),
+        "unified-delay": bool(client.get("unified_delay", True)),
+        "tcp-concurrent": bool(client.get("tcp_concurrent", True)),
+        "dns": tpl.get("dns") or DEFAULT_TEMPLATE["dns"],
         "proxies": named,
         "proxy-groups": _build_groups(names, private_names, public_names,
-                                      split_by_source),
-        "rules": [
-            "DOMAIN-SUFFIX,lan,🎯 全球直连",
-            "DOMAIN-SUFFIX,local,🎯 全球直连",
-            "IP-CIDR,127.0.0.0/8,🎯 全球直连,no-resolve",
-            "IP-CIDR,10.0.0.0/8,🎯 全球直连,no-resolve",
-            "IP-CIDR,172.16.0.0/12,🎯 全球直连,no-resolve",
-            "IP-CIDR,192.168.0.0/16,🎯 全球直连,no-resolve",
-            "DOMAIN-SUFFIX,cn,🎯 全球直连",
-            "GEOIP,CN,🎯 全球直连",
-            "MATCH,🐟 漏网之鱼",
-        ],
+                                      split_by_source, gcfg),
+        # 自定义规则插在默认规则之前，方便覆盖
+        "rules": list(tpl.get("rules_prepend") or []) + base_rules,
     }
     if not drop_tun:
-        cfg["tun"] = {"enable": True, "stack": "mixed", "dns-hijack": ["any:53"],
-                      "auto-route": True, "auto-detect-interface": True}
+        cfg["tun"] = tpl.get("mobile_tun") or DEFAULT_TEMPLATE["mobile_tun"]
     return cfg
 
 
@@ -178,7 +256,8 @@ def _filter_protocols(nodes: list[dict], allowed: set[str]) -> list[dict]:
 
 def generate(scored: list[dict], out_dir: str = ".",
              on_progress: Callable[[str], None] | None = None,
-             compat_protocols: set[str] | None = None) -> dict:
+             compat_protocols: set[str] | None = None,
+             template: dict | None = None) -> dict:
     """按分级生成订阅。返回 {filename: {count, ok, error}}。
 
     mobile/desktop/fast/stable 使用全部已允许协议（hysteria2 / vless 等）。
@@ -186,6 +265,7 @@ def generate(scored: list[dict], out_dir: str = ".",
     """
     log = on_progress or (lambda m: None)
     compat = compat_protocols or COMPAT_PROTOCOLS
+    tpl = template or load_template()
 
     fast = [n for n in scored
             if n.get("tier") == "fast" and (n.get("latency_ms") or 99999) <= 300]
@@ -220,6 +300,8 @@ def generate(scored: list[dict], out_dir: str = ".",
 
     stamp = __import__("time").strftime("%Y-%m-%d %H:%M UTC", __import__("time").gmtime())
     built = {}
+    pending: list[tuple[str, str]] = []
+
     for fname, nodes, drop_tun, is_public in plans:
         if len(nodes) < MIN_NODES and is_public:
             built[fname] = {"count": len(nodes), "ok": False,
@@ -228,7 +310,8 @@ def generate(scored: list[dict], out_dir: str = ".",
             continue
         if not is_public and len(nodes) < 2:
             continue
-        cfg = build_config(nodes, drop_tun, split_by_source=not is_public)
+        cfg = build_config(nodes, drop_tun, split_by_source=not is_public,
+                           template=tpl)
         ok, why = validate_config(cfg)
         if not ok:
             built[fname] = {"count": len(nodes), "ok": False, "error": why}
@@ -236,10 +319,29 @@ def generate(scored: list[dict], out_dir: str = ".",
             continue
         head = (f"# 自动生成 | {fname} | 节点数 {len(nodes)} | "
                 f"更新时间 {stamp}\n")
-        _atomic_write(os.path.join(out_dir, fname),
-                      head + yaml.safe_dump(cfg, allow_unicode=True,
-                                            sort_keys=False, width=10**6))
+        pending.append((fname, head + yaml.safe_dump(
+            cfg, allow_unicode=True, sort_keys=False, width=10**6)))
         built[fname] = {"count": len(nodes), "ok": True, "error": ""}
-        log(f"  write {fname}: {len(nodes)} 节点")
+
+    # 整批事务：必需的 4 份缺任何一份，就一个文件都不写，保留上一版。
+    # 否则会出现「主订阅已更新、兼容版还是旧节点」的混搭状态，
+    # 用户按不同链接拿到不同批次的节点，很难排查。
+    missing = [f for f in REQUIRED_SUBSCRIPTIONS if not built.get(f, {}).get("ok")]
+    if missing:
+        for f in missing:
+            if f in built:
+                built[f]["error"] = built[f].get("error") or "not_generated"
+        log(f"  必需订阅缺失 {missing}，本轮不写入任何文件（保留上一版）")
+        for v in built.values():
+            v["published"] = False
+        return built
+
+    for fname, content in pending:
+        _atomic_write(os.path.join(out_dir, fname), content)
+        built[fname]["published"] = True
+        log(f"  write {fname}: {built[fname]['count']} 节点")
+
+    for fname, v in built.items():
+        v.setdefault("published", False)
 
     return built

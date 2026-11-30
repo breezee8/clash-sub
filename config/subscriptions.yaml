@@ -1,0 +1,47 @@
+# 客户端配置模板：改这里，再运行更新流程；不要手改根目录自动生成的 *.yaml。
+# 不提供远程控制端口，避免把无密码的管理接口暴露到网络。
+version: 1
+client:
+  mixed_port: 7890
+  allow_lan: false
+  ipv6: false
+  log_level: warning
+  mode: rule
+  unified_delay: true
+  tcp_concurrent: true
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+  nameserver:
+    - https://dns.alidns.com/dns-query
+  # 解析代理服务器本身的域名，避免 DNS 依赖代理造成循环。
+  proxy-server-nameserver:
+    - https://dns.alidns.com/dns-query
+  fake-ip-filter:
+    - '*.lan'
+    - '*.local'
+    - 'localhost'
+mobile_tun:
+  enable: true
+  stack: mixed
+  dns-hijack: ['any:53']
+  auto-route: true
+  auto-detect-interface: true
+groups:
+  test_url: https://www.gstatic.com/generate_204
+  interval: 300
+  private_interval: 600
+  tolerance: 50
+  lazy: true
+# 自定义规则在默认规则前插入；规则末尾的分组名称必须已经存在。
+# 示例：DOMAIN-SUFFIX,example.com,🎯 全球直连
+rules_prepend: []
+# 不够精选节点时保留该精选文件的上一版，报告会明确标记保留；不是拿全量冒充精选。
+publication:
+  min_optional_nodes: 10
+  min_private_nodes: 1

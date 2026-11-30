@@ -45,6 +45,10 @@ T_REQUEST = 10
 T_DOWNLOAD = 20
 T_TCP = 2.0
 
+# 只有这些协议是 TCP 传输，可以做端口预筛。
+# hysteria2 / tuic 走 UDP，TCP 连不上是正常的，预筛会把它们全部误杀。
+TCP_PROTOCOLS = {"ss", "vmess", "trojan", "vless", "http", "socks5", "anytls", "snell"}
+
 
 def find_mihomo(explicit: str | None = None) -> str | None:
     if explicit and os.path.isfile(explicit):
@@ -79,7 +83,10 @@ class MihomoHarness:
         cfg = {
             "mixed-port": self.port,
             "allow-lan": False,
-            "mode": "global",
+            # 必须是 rule 模式：只有 rule 模式下 MATCH,T 才会生效。
+            # 用 global 时流量走 GLOBAL 组，而这里只切了 T 组，
+            # 会导致 curl 实际走直连，把不可用节点误判为可用。
+            "mode": "rule",
             "log-level": "silent",
             "external-controller": f"127.0.0.1:{self.api_port}",
             "unified-delay": True,
@@ -146,11 +153,16 @@ class MihomoHarness:
             return None
 
     def _curl(self, url, timeout):
+        # --noproxy "" 必须显式给：环境里的 NO_PROXY/no_proxy 会让 curl
+        # 绕过 -x 指定的代理，测出来的就是直连速度。
         cmd = ["curl", "-sS", "-o", os.devnull, "-m", str(timeout), "--ssl-no-revoke",
+               "--noproxy", "",
                "-x", f"http://127.0.0.1:{self.port}",
                "-w", "%{http_code} %{time_total} %{size_download}", url]
         try:
             r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 5)
+            if r.returncode != 0:
+                return None, 0.0, 0
             parts = r.stdout.strip().split()
             if len(parts) >= 3:
                 return int(parts[0]), float(parts[1]), int(parts[2])
@@ -161,6 +173,7 @@ class MihomoHarness:
     def test_one(self, node, rounds=1, targets=None):
         t = targets or DEFAULT_TARGETS
         name = node["name"]
+        rounds = max(1, int(rounds))
         res = {
             "tcp_reachable": None, "handshake_ok": None, "proxy_request_ok": None,
             "latency_ms": None, "download_mbps": None, "success_rate": None,
@@ -169,16 +182,18 @@ class MihomoHarness:
             "failure_reason": "",
         }
 
-        # L1
-        try:
-            s = socket.create_connection((str(node["server"]), int(node["port"])),
-                                         timeout=T_TCP)
-            s.close()
-            res["tcp_reachable"] = True
-        except Exception as e:
-            res["tcp_reachable"] = False
-            res["failure_reason"] = f"tcp:{type(e).__name__}"
-            return res
+        # L1：只有 TCP 系协议才做端口探测。
+        # hysteria2 / tuic 是 UDP 协议，TCP 连不上是正常的，不能据此判死。
+        if node.get("type") in TCP_PROTOCOLS:
+            try:
+                s = socket.create_connection((str(node["server"]), int(node["port"])),
+                                             timeout=T_TCP)
+                s.close()
+                res["tcp_reachable"] = True
+            except Exception as e:
+                res["tcp_reachable"] = False
+                res["failure_reason"] = f"tcp:{type(e).__name__}"
+                return res
 
         if not self._select(name):
             res["failure_reason"] = "select_failed"
@@ -186,7 +201,7 @@ class MihomoHarness:
 
         # L2
         lats = []
-        for _ in range(max(1, rounds)):
+        for _ in range(rounds):
             ms = self._delay(name, t["probe_url"])
             if ms is not None:
                 lats.append(ms)
@@ -196,38 +211,46 @@ class MihomoHarness:
             return res
         res["latency_ms"] = int(sum(lats) / len(lats))
 
-        # L3
-        code, secs, size = self._curl(t["probe_url"], T_REQUEST)
-        ok = code is not None and 200 <= code < 400
-        res["proxy_request_ok"] = ok
-        if not ok:
-            res["failure_reason"] = f"proxy_http:{code}"
+        # L3：真跑 rounds 次请求，成功率按真实结果算，不拿下载结果顶替
+        expected = int(t.get("expected_status", 204))
+        ok_count = 0
+        last_code = None
+        for _ in range(rounds):
+            code, _secs, _size = self._curl(t["probe_url"], T_REQUEST)
+            last_code = code
+            if code is not None and code == expected:
+                ok_count += 1
+        res["sample_count"] = rounds
+        res["success_rate"] = round(ok_count / rounds, 3)
+        res["proxy_request_ok"] = ok_count > 0
+        if ok_count == 0:
+            res["failure_reason"] = f"proxy_http:{last_code}"
             return res
 
-        # L4：依次尝试候选目标
+        # L4：下载测速，失败只影响速度分，不篡改成功率
         urls = t.get("download_urls") or ([t["download_url"]] if t.get("download_url") else [])
-        got_speed = False
-        last_code = None
+        dl_code = None
         for url in urls:
             dcode, dsecs, dsize = self._curl(url, T_DOWNLOAD)
-            last_code = dcode
-            if dcode and 200 <= dcode < 400 and dsecs > 0.03 and dsize > 1024:
+            dl_code = dcode
+            if dcode and 200 <= dcode < 300 and dsecs > 0.03 and dsize > 1024:
                 res["download_mbps"] = round((dsize * 8) / dsecs / 1_000_000, 2)
-                got_speed = True
                 break
-        if got_speed:
-            res["sample_count"] = len(lats) + 1
-            res["success_rate"] = 1.0
-        else:
-            res["failure_reason"] = f"download:{last_code}"
-            res["sample_count"] = len(lats)
-            res["success_rate"] = 0.5
+        if res["download_mbps"] is None and dl_code is not None:
+            res["failure_reason"] = f"download:{dl_code}"
         return res
 
 
 def _prefilter_tcp(nodes, workers=50):
-    """先快速筛掉端口不通的，减少代理测试量。"""
+    """只对 TCP 系协议做端口预筛，UDP 协议原样放行到 L2。
+
+    以前对所有节点做 TCP 探测，hysteria2/tuic 会被全部判死，
+    等于把可用的 UDP 节点系统性丢弃。
+    """
     from concurrent.futures import ThreadPoolExecutor
+
+    tcp_nodes = [n for n in nodes if n.get("type") in TCP_PROTOCOLS]
+    udp_nodes = [n for n in nodes if n.get("type") not in TCP_PROTOCOLS]
 
     def probe(n):
         try:
@@ -237,10 +260,14 @@ def _prefilter_tcp(nodes, workers=50):
         except Exception:
             return False
 
-    with ThreadPoolExecutor(max_workers=workers) as ex:
-        oks = list(ex.map(probe, nodes))
-    alive = [n for n, ok in zip(nodes, oks) if ok]
-    return alive, len(nodes) - len(alive)
+    if tcp_nodes:
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            oks = list(ex.map(probe, tcp_nodes))
+        alive = [n for n, ok in zip(tcp_nodes, oks) if ok]
+        dead = len(tcp_nodes) - len(alive)
+    else:
+        alive, dead = [], 0
+    return alive + udp_nodes, dead
 
 
 def test_batch(nodes, binary=None, rounds=1, concurrency=6, max_nodes=None):

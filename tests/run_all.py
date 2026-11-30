@@ -6,8 +6,9 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, '..', 'scripts'))
 
 import test_security
+import test_pipeline
 
-MODULES = [test_security]
+MODULES = [test_security, test_pipeline]
 
 total = passed = 0
 failures = []

@@ -34,7 +34,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from security_check import load_security_config, sanitize_batch          # noqa: E402
 from fingerprint import node_fingerprint                                  # noqa: E402
 from test_nodes import test_batch, find_mihomo                            # noqa: E402
-from score_nodes import score_batch, load_weights                         # noqa: E402
+from score_nodes import score_batch, load_score_config                          # noqa: E402
 import history as hist_mod                                               # noqa: E402
 import generate_subscriptions as subgen                                  # noqa: E402
 import generate_report as reportgen                                      # noqa: E402
@@ -275,6 +275,30 @@ def atomic_write(path: str, content: str) -> None:
     os.replace(tmp, path)
 
 
+def ensure_unique_names(nodes: list[dict], max_len: int = 60) -> int:
+    """保证节点名唯一。
+
+    mihomo 里节点名是主键：重名会让分组引用串号，
+    也会让 {name: result} 的测速结果互相覆盖——
+    一个失败的节点可能借到另一个同名节点的成功结果，从而被误发布。
+    """
+    used: set[str] = set()
+    renamed = 0
+    for n in nodes:
+        base = str(n.get("name") or f"{n.get('type')}-{n.get('server')}-{n.get('port')}")
+        name = base
+        i = 1
+        while name in used:
+            i += 1
+            suffix = f"#{i}"
+            name = base[: max(1, max_len - len(suffix))] + suffix
+        if name != base:
+            n["name"] = name
+            renamed += 1
+        used.add(name)
+    return renamed
+
+
 def _prev_run_had_proxy_test() -> bool:
     """上一次运行是否包含真实代理测试（读 data/sources_status.json）。"""
     try:
@@ -393,6 +417,11 @@ def main() -> int:
     if sec_stats.rewritten_fields:
         print(f"      强制改写字段: {sec_stats.rewritten_fields}")
 
+    # 节点名去重：必须在测速之前，否则结果会按名字互相覆盖
+    renamed = ensure_unique_names(accepted)
+    if renamed:
+        print(f"      重名节点改名 {renamed} 个（避免测速结果串号）")
+
     # ---------- 指纹 ----------
     for p in accepted:
         p["_fp"] = node_fingerprint(p)
@@ -440,7 +469,7 @@ def main() -> int:
     # ---------- 评分 + 历史 ----------
     hist_path = runtime.get("paths", {}).get("history_file", "data/history.json")
     history = hist_mod.load(hist_path)
-    weights = load_weights(DEFAULT_WEIGHTS)
+    score_cfg = load_score_config(DEFAULT_WEIGHTS)
 
     tmap = {t["name"]: t for t in tests}
     enriched = []
@@ -457,7 +486,7 @@ def main() -> int:
         t["_node"] = p
         enriched.append(t)
 
-    scored_tests = score_batch(enriched, history.get("nodes", {}), weights)
+    scored_tests = score_batch(enriched, history.get("nodes", {}), config=score_cfg)
     scored = []
     for st in scored_tests:
         node = st.pop("_node")
@@ -465,12 +494,22 @@ def main() -> int:
         merged.update(st)
         scored.append(merged)
 
-    hist_mod.update(history, [
-        {"fingerprint": s.get("fingerprint"), "type": s.get("type"),
-         "server": s.get("server"), "proxy_request_ok": s.get("proxy_request_ok"),
-         "latency_ms": s.get("latency_ms"), "download_mbps": s.get("download_mbps")}
-        for s in scored_tests
-    ], ttl_days=int(runtime.get("retention", {}).get("history_days", 30)))
+    # 历史要记录「所有被测试过的节点」，包括失败的。
+    # 只喂成功节点的话 online_rate 永远接近 1，历史分就失去区分度了。
+    node_by_name = {p.get("name"): p for p in accepted}
+    hist_results = []
+    for t in tests:
+        node = node_by_name.get(t.get("name")) or {}
+        hist_results.append({
+            "fingerprint": node.get("_fp"),
+            "type": node.get("type"),
+            "server": node.get("server"),
+            "proxy_request_ok": t.get("proxy_request_ok"),
+            "latency_ms": t.get("latency_ms"),
+            "download_mbps": t.get("download_mbps"),
+        })
+    hist_mod.update(history, hist_results,
+                    ttl_days=int(runtime.get("retention", {}).get("history_days", 30)))
     hist_mod.save(hist_path, history)
     hstats = hist_mod.stats(history)
 
@@ -528,10 +567,10 @@ def main() -> int:
                  ["ss", "vmess", "trojan", "socks5", "http"])
     subs = subgen.generate(scored, out_dir=".", on_progress=lambda m: print(m),
                            compat_protocols=compat)
-    ok_subs = [k for k, v in subs.items() if v.get("ok")]
+    ok_subs = [k for k, v in subs.items() if v.get("ok") and v.get("published")]
     if not ok_subs:
-        print("[FAIL] 全部订阅生成失败，保留旧文件")
-        _write_status(status, {"ok": False, "reason": "all_subscriptions_failed",
+        print("[FAIL] 本轮没有任何订阅真正写入（事务未提交），保留旧文件")
+        _write_status(status, {"ok": False, "reason": "publish_not_committed",
                                "detail": subs})
         return 1
     print(f"[7/8] 订阅生成：{', '.join(ok_subs)}")

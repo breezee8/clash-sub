@@ -27,6 +27,7 @@
 """
 from __future__ import annotations
 
+import calendar
 import json
 import os
 import time
@@ -92,15 +93,19 @@ def update(history: dict, results: list[dict], ttl_days: int = DEFAULT_TTL_DAYS)
 
         e["last_seen"] = now
         e["seen_count"] = int(e.get("seen_count", 0)) + 1
-        e["tests"] = int(e.get("tests", 0)) + 1
 
-        online = r.get("proxy_request_ok") is True
-        if online:
-            e["online_count"] = int(e.get("online_count", 0)) + 1
-            e["last_online"] = now
-        # online_rate 用 online_count / tests 计算，避免分母含未测轮次
-        tests = max(1, int(e.get("tests", 1)))
-        e["online_rate"] = round(int(e.get("online_count", 0)) / tests, 3)
+        # None = 本轮没测到（未测/跳过），不能当成失败，
+        # 否则一次没测到就会永久拉低这个节点的在线率。
+        online = r.get("proxy_request_ok")
+        if online is not None:
+            e["tests"] = int(e.get("tests", 0)) + 1
+            if online:
+                e["online_count"] = int(e.get("online_count", 0)) + 1
+                e["last_online"] = now
+
+        tests = int(e.get("tests", 0))
+        e["online_rate"] = (round(int(e.get("online_count", 0)) / tests, 3)
+                            if tests else None)
 
         if r.get("latency_ms") is not None:
             e["last_latency_ms"] = r["latency_ms"]
@@ -121,7 +126,8 @@ def _prune(nodes: dict, ttl_days: int) -> dict:
     for fp, e in nodes.items():
         ts = e.get("last_seen") or e.get("first_seen") or ""
         try:
-            t = time.mktime(time.strptime(ts, "%Y-%m-%dT%H:%M:%SZ"))
+            # 时间戳是 UTC，必须用 timegm；用 mktime 会按本地时区算，差 8 小时
+            t = calendar.timegm(time.strptime(ts, "%Y-%m-%dT%H:%M:%SZ"))
         except Exception:
             out[fp] = e
             continue
