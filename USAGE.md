@@ -357,7 +357,22 @@ curl --noproxy "" -x http://127.0.0.1:7890 -o /dev/null -w "%{http_code}\n" \
 # 期望 204
 ```
 
-> `--noproxy ""` 不能省。环境里设了 `NO_PROXY` 时，curl 会绕过 `-x`，你测出来的是**直连**速度，看着"全都能用"，实际全是假的。
+> **必须禁用 `NO_PROXY`**。环境里设了 `NO_PROXY` 时，curl 会绕过 `-x`，你测出来的是**直连**速度，看着"全都能用"，实际全是假的。
+>
+> 写法按 shell 区分：
+>
+> ```bash
+> # bash / Git Bash
+> curl --noproxy "" -x http://127.0.0.1:7890 ...
+> ```
+>
+> ```powershell
+> # PowerShell：必须等号形式
+> curl.exe --noproxy=* -x http://127.0.0.1:7890 ...
+> ```
+>
+> PowerShell 5.1 传原生程序时会把 `--noproxy ""` 的空参数搞丢，导致 curl 收到错乱参数，
+> 输出一次 400 加一次 204。脚本内部用 `subprocess` 传 list 不受影响，只有手敲要注意。
 
 ### 生成的配置导入报错
 
