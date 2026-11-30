@@ -362,17 +362,27 @@ curl --noproxy "" -x http://127.0.0.1:7890 -o /dev/null -w "%{http_code}\n" \
 > 写法按 shell 区分：
 >
 > ```bash
-> # bash / Git Bash
+> # bash / Git Bash：空格形式传空字符串
 > curl --noproxy "" -x http://127.0.0.1:7890 ...
 > ```
 >
 > ```powershell
-> # PowerShell：必须等号形式
-> curl.exe --noproxy=* -x http://127.0.0.1:7890 ...
+> # PowerShell：等号形式（PS 5.1 会吞掉空格形式的空参数）
+> curl.exe --noproxy= -x http://127.0.0.1:7890 ...
 > ```
 >
-> PowerShell 5.1 传原生程序时会把 `--noproxy ""` 的空参数搞丢，导致 curl 收到错乱参数，
-> 输出一次 400 加一次 204。脚本内部用 `subprocess` 传 list 不受影响，只有手敲要注意。
+> **别写 `--noproxy "*"`。** `*` 表示"所有主机都是例外"，等于**全部直连**，
+> 和目的正好相反。而且 `gstatic.com/generate_204` 国内能直连、返回 204，
+> 看起来像"代理通了"，其实测的是本地宽带。
+>
+> 判断代理是否真生效，看**出口 IP**：
+>
+> ```bash
+> curl -s --noproxy "" -x http://127.0.0.1:7890 https://api.ipify.org
+> # 返回节点 IP 才对
+> ```
+>
+> 脚本内部用 `subprocess` 传 list，参数精确传递，`--noproxy ""` 是安全的，不受 shell 影响。
 
 ### 生成的配置导入报错
 
