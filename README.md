@@ -19,6 +19,7 @@
 | 看怎么导入 | [导入步骤](#-导入步骤) |
 | 搞懂它怎么工作 | [工作原理](#-工作原理) |
 | 维护这个仓库 | [日常维护](#-日常维护) |
+| 调后端脚本 | [USAGE.md](USAGE.md) |
 | 改配置 | [配置手册](#-配置手册) |
 | 出问题了 | [故障排查](#-故障排查) |
 
@@ -218,6 +219,8 @@ python tests/run_all.py                     # 跑单元测试
 python scripts/fetch_nodes.py               # 完整流程（需要 mihomo）
 python scripts/fetch_nodes.py --no-proxy-test   # 只抓取分析，不发布
 ```
+
+每个脚本的参数、环境变量、单独调用方式 → **[后端调用手册 USAGE.md](USAGE.md)**
 
 ### 回滚
 
