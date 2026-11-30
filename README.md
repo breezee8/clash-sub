@@ -138,14 +138,14 @@ flowchart TD
 
 ```mermaid
 flowchart LR
-    L1["1️⃣ 端口能连<br/><small>TCP 握手</small>"] --> L2["2️⃣ 协议握手<br/><small>认证通过</small>"]
-    L2 --> L3["3️⃣ 真的能上网<br/><small>访问 gstatic 204</small>"]
-    L3 --> L4["4️⃣ 下载测速<br/><small>实测 Mbps</small>"]
-    L4 --> OK(["✅ 发布"])
+    L1["L1 端口能连<br/>TCP 握手"] --> L2["L2 协议握手<br/>认证通过"]
+    L2 --> L3["L3 真的能上网<br/>访问 gstatic 204"]
+    L3 --> L4["L4 下载测速<br/>实测 Mbps"]
+    L4 --> OK(["发布"])
 
-    L1 -.->|"✗"| X(["淘汰"])
-    L2 -.->|"✗"| X
-    L3 -.->|"✗"| X
+    L1 -.-> X(["淘汰"])
+    L2 -.-> X
+    L3 -.-> X
 
     style L3 fill:#d4edda,stroke:#28a745
     style OK fill:#d4edda,stroke:#28a745
