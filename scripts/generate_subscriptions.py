@@ -22,7 +22,9 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEMPLATE_PATH = os.path.join(ROOT, "config", "subscriptions.yaml")
 
+# 兜底门槛；真实门槛读 config/subscriptions.yaml → publication
 MIN_NODES = 10
+MIN_PRIVATE_NODES = 1
 
 # 缺任何一份都不发布，保证所有订阅来自同一批次
 REQUIRED_SUBSCRIPTIONS = (
@@ -60,6 +62,10 @@ DEFAULT_TEMPLATE = {
         "private_interval": 600,
         "tolerance": 50,
         "lazy": True,
+    },
+    "publication": {
+        "min_optional_nodes": MIN_NODES,
+        "min_private_nodes": MIN_PRIVATE_NODES,
     },
     "rules_prepend": [],
 }
@@ -214,9 +220,14 @@ def build_config(nodes: list[dict], drop_tun: bool, *,
     return cfg
 
 
-def validate_config(cfg: dict) -> tuple[bool, str]:
+def validate_config(cfg: dict, min_nodes: int = MIN_NODES) -> tuple[bool, str]:
+    """结构校验。
+
+    min_nodes 要按订阅类型区分：公开订阅门槛高，私有订阅只给自己用，
+    2 个节点也该允许生成——以前一律按 10 个卡，私有订阅永远出不来。
+    """
     proxies = cfg.get("proxies") or []
-    if len(proxies) < MIN_NODES:
+    if len(proxies) < min_nodes:
         return False, f"only_{len(proxies)}_nodes"
     names = [p.get("name") for p in proxies]
     if len(set(names)) != len(names):
@@ -254,6 +265,19 @@ def _filter_protocols(nodes: list[dict], allowed: set[str]) -> list[dict]:
     return [n for n in nodes if n.get("type") in allowed]
 
 
+def _full_success(node: dict) -> bool:
+    """是否 100% 探针成功。
+
+    stable.yaml 的承诺是「成功率 100%」，所以这里按成功率卡，
+    而不是按 tier 卡：fast 档里也有成功率 100% 的节点，
+    它们同样该进稳定线。
+    """
+    rate = node.get("success_rate")
+    if rate is None:
+        return False
+    return float(rate) >= 0.999
+
+
 def generate(scored: list[dict], out_dir: str = ".",
              on_progress: Callable[[str], None] | None = None,
              compat_protocols: set[str] | None = None,
@@ -267,9 +291,15 @@ def generate(scored: list[dict], out_dir: str = ".",
     compat = compat_protocols or COMPAT_PROTOCOLS
     tpl = template or load_template()
 
+    pub_cfg = tpl.get("publication") or {}
+    min_public = int(pub_cfg.get("min_optional_nodes", MIN_NODES))
+    min_private = int(pub_cfg.get("min_private_nodes", MIN_PRIVATE_NODES))
+
     fast = [n for n in scored
             if n.get("tier") == "fast" and (n.get("latency_ms") or 99999) <= 300]
-    stable = [n for n in scored if n.get("tier") in ("fast", "stable")]
+    # 稳定线：评分达标 + 成功率 100%，两个条件缺一不可
+    stable = [n for n in scored
+              if n.get("tier") in ("fast", "stable") and _full_success(n)]
     allnodes = scored
     compat_nodes = _filter_protocols(allnodes, compat)
 
@@ -303,16 +333,15 @@ def generate(scored: list[dict], out_dir: str = ".",
     pending: list[tuple[str, str]] = []
 
     for fname, nodes, drop_tun, is_public in plans:
-        if len(nodes) < MIN_NODES and is_public:
+        need = min_public if is_public else min_private
+        if len(nodes) < need:
             built[fname] = {"count": len(nodes), "ok": False,
-                            "error": f"insufficient_nodes({len(nodes)}<{MIN_NODES})"}
-            log(f"  skip {fname}: 节点不足 ({len(nodes)})")
-            continue
-        if not is_public and len(nodes) < 2:
+                            "error": f"insufficient_nodes({len(nodes)}<{need})"}
+            log(f"  skip {fname}: 节点不足 ({len(nodes)} < {need})")
             continue
         cfg = build_config(nodes, drop_tun, split_by_source=not is_public,
                            template=tpl)
-        ok, why = validate_config(cfg)
+        ok, why = validate_config(cfg, min_nodes=need)
         if not ok:
             built[fname] = {"count": len(nodes), "ok": False, "error": why}
             log(f"  fail {fname}: {why}")

@@ -1,0 +1,21 @@
+# 统一换行，避免 Windows 用户改一行配置就产生整文件 diff
+* text=auto eol=lf
+
+# 生成的订阅必须保持 LF：换行变化会让 CDN 缓存和 mihomo -t 产生无意义差异
+*.yaml text eol=lf
+*.yml  text eol=lf
+
+*.py   text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+
+# Windows 批处理/脚本用 CRLF
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# 二进制
+*.png  binary
+*.ico  binary
+*.gz   binary
+*.zip  binary

@@ -93,28 +93,46 @@ jobs:
         continue-on-error: false
 
       - name: Validate generated subscriptions
+        # 门槛与生成器同源：读 config/subscriptions.yaml 的 publication，
+        # 不再在 workflow 里另写一个 15，避免「生成器放行、CI 判死」的假失败。
         run: |
           python - <<'PY'
-          import glob, os, sys, yaml
-          required = ('mobile.yaml', 'desktop.yaml',
+          import os, sys, yaml
+
+          REQUIRED = ('mobile.yaml', 'desktop.yaml',
                       'mobile-compat.yaml', 'desktop-compat.yaml')
-          for f in required:
+          OPTIONAL = ('fast.yaml', 'stable.yaml')
+
+          pub = {}
+          try:
+              cfg = yaml.safe_load(open('config/subscriptions.yaml', encoding='utf-8')) or {}
+              pub = cfg.get('publication') or {}
+          except Exception as e:
+              print(f'[warn] 读不到 publication 配置，用默认门槛: {e}')
+          min_nodes = int(pub.get('min_optional_nodes', 10))
+
+          for f in REQUIRED:
               if not os.path.exists(f):
                   sys.exit(f'missing required subscription: {f}')
-          for f in sorted(glob.glob('*.yaml')):
-              if f.startswith(('config', 'actions')):
+
+          for f in REQUIRED + OPTIONAL:
+              if not os.path.exists(f):
+                  # 可选订阅允许缺失：节点不够时生成器会主动跳过，
+                  # 这是设计好的降级，不该让整轮 CI 失败。
+                  print(f'{f}: 未生成（可选，跳过）')
                   continue
-              d = yaml.safe_load(open(f, encoding='utf-8'))
-              n = len(d.get('proxies') or [])
+              d = yaml.safe_load(open(f, encoding='utf-8')) or {}
+              proxies = d.get('proxies') or []
+              n = len(proxies)
               print(f'{f}: {n} nodes')
-              if n < 15:
-                  sys.exit(f'{f} only {n} nodes, below publish threshold')
-              bad = [p['name'] for p in d['proxies']
+              if n < min_nodes:
+                  sys.exit(f'{f} only {n} nodes, below publish threshold {min_nodes}')
+              bad = [p['name'] for p in proxies
                      if p.get('skip-cert-verify') is True]
               if bad:
                   sys.exit(f'{f}: skip-cert-verify:true in {len(bad)} nodes')
               # 分组引用完整性
-              names = {p['name'] for p in d['proxies']}
+              names = {p['name'] for p in proxies}
               groups = {g['name'] for g in d.get('proxy-groups') or []}
               for g in d.get('proxy-groups') or []:
                   for t in g['proxies']:
