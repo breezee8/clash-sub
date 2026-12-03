@@ -196,6 +196,12 @@ def build_config(nodes: list[dict], drop_tun: bool, *,
         "IP-CIDR,172.16.0.0/12,🎯 全球直连,no-resolve",
         "IP-CIDR,192.168.0.0/16,🎯 全球直连,no-resolve",
         "DOMAIN-SUFFIX,cn,🎯 全球直连",
+        # 按域名判国内，不依赖解析。
+        # 只有 GEOIP,CN 不够：fake-ip 模式下域名做 GEOIP 判定时拿不到真实 IP，
+        # 判定落空后除 .cn 以外的国内站点（douyin.com、bdurl.net、zjcdn.com…）
+        # 会一路掉到 MATCH，被送进代理，表现为「开了代理国内网站变慢」。
+        # 实测依据：/connections 里这些域名全是 rule=Match、chains 带节点名。
+        "GEOSITE,cn,🎯 全球直连",
         "GEOIP,CN,🎯 全球直连",
         "MATCH,🐟 漏网之鱼",
     ]

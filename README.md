@@ -161,6 +161,19 @@ flowchart LR
 
 **关键点：** 很多免费订阅把「端口能连」的全发出来，实际可用率很低。这里只发**真正跑通第 3 层**的。四层是分开统计的，`latency_ms` 有值不代表能用。
 
+### 分流怎么走
+
+| 规则 | 目标 | 说明 |
+|---|---|---|
+| `DOMAIN-SUFFIX,lan` / `local` | 直连 | 局域网域名 |
+| `IP-CIDR` 私网段 | 直连 | 带 `no-resolve`，不触发解析 |
+| `DOMAIN-SUFFIX,cn` | 直连 | 只覆盖 `.cn` 顶级域 |
+| `GEOSITE,cn` | 直连 | **按域名判国内，不依赖解析** |
+| `GEOIP,CN` | 直连 | 按 IP 兜底，覆盖直接连 IP 的流量 |
+| `MATCH` | 🐟 漏网之鱼 | 其余全部，默认走代理 |
+
+`GEOSITE,cn` 这条是必需的。只留 `GEOIP,CN` 的话，fake-ip 模式下域名判定拿不到真实 IP，除 `.cn` 以外的国内站点（`douyin.com`、`bdurl.net` 这类）会一路掉到 `MATCH` 被送进代理，表现就是「开了代理国内网站反而变慢」。
+
 ### 评分怎么算
 
 ```mermaid
@@ -271,7 +284,7 @@ $env:MIHOMO_BIN = "$PWD\bin\mihomo-windows-amd64-compatible.exe"
 
 > ⚠️ **不要命名成 `bin/mihomo.exe`** —— 代码不认这个名字。放错的后果不是报错，而是「未找到 mihomo → 仅分析不发布」，你会误以为今天节点质量差。
 >
-> 跑 `mihomo -t` 校验生成的订阅还需要 `geoip.metadb` / `geosite.dat`，一起放进 `bin/`。
+> 跑 `mihomo -t` 校验生成的订阅、以及客户端实际运行时，都需要 `geoip.metadb` 和 `geosite.dat`——订阅里有 `GEOSITE,cn` 规则，缺 `geosite.dat` 会导致整份配置加载失败。两个文件一起放进 `bin/`。
 
 </details>
 
@@ -427,7 +440,7 @@ https://purge.jsdelivr.net/gh/breezee8/clash-sub@main/mobile.yaml
 ❌ 在 http:// 网站输入密码（明文传输）
 ```
 
-日常刷网页、看视频、查资料没问题。国内网站（百度、淘宝、B站、微信）走 `GEOIP,CN` 直连，不经过节点。
+日常刷网页、看视频、查资料没问题。国内网站（百度、淘宝、B站、微信）走 `GEOSITE,cn` / `GEOIP,CN` 直连，不经过节点。
 
 ---
 

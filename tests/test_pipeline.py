@@ -139,3 +139,24 @@ def test_score_config_loads_all_sections():
     assert set(cfg) == {"weights", "benchmark", "tiers"}
     assert "latency_best_ms" in cfg["benchmark"]
     assert "min_score" in cfg["tiers"]["fast"]
+
+
+def test_cn_traffic_matched_by_domain_before_match():
+    """国内流量必须在 MATCH 之前被域名规则拦住，否则会掉进代理。
+
+    fake-ip 模式下 GEOIP,CN 对域名判定会落空，只有 GEOSITE,cn 能兜住
+    除 .cn 以外的国内站点（douyin.com、bdurl.net 之类）。
+    实测：缺这条规则时 /connections 里这些域名全是 rule=Match、chains 带节点名。
+    """
+    nodes = [_node(i) for i in range(12)]
+    rules = subgen.build_config(nodes, True)["rules"]
+
+    cn_domain = "GEOSITE,cn,🎯 全球直连"
+    cn_ip = "GEOIP,CN,🎯 全球直连"
+
+    assert cn_domain in rules, rules
+    assert cn_ip in rules, rules
+    assert rules.index(cn_domain) < rules.index(cn_ip), rules
+    assert rules[-1].startswith("MATCH,"), rules
+    # 内网直连规则必须仍然排在最前面
+    assert rules[0].startswith("DOMAIN-SUFFIX,lan"), rules
