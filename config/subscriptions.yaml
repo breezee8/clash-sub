@@ -17,15 +17,29 @@ dns:
   default-nameserver:
     - 223.5.5.5
     - 119.29.29.29
+  # 纯 UDP 解析放前面：DoH 首次使用要先做一次 TLS 握手，握手本身又要解析域名，
+  # 冷启动/网络抖动时容易出现 "dns resolve failed: context deadline exceeded"，
+  # 表现为「规则判定对了但连接建不起来」。DoH 留一条兜底（防污染）。
   nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
     - https://dns.alidns.com/dns-query
   # 解析代理服务器本身的域名，避免 DNS 依赖代理造成循环。
   proxy-server-nameserver:
-    - https://dns.alidns.com/dns-query
+    - 223.5.5.5
+    - 119.29.29.29
+  # 国内域名固定走国内 DNS，不必绕 DoH
+  nameserver-policy:
+    'geosite:cn':
+      - 223.5.5.5
+      - 119.29.29.29
   fake-ip-filter:
     - '*.lan'
     - '*.local'
     - 'localhost'
+    # 证书校验/OCSP 回源，fake-ip 会让证书校验链拿不到真实 IP
+    - '*.lencr.org'
+    - 'lencr.org'
 mobile_tun:
   enable: true
   stack: mixed

@@ -48,9 +48,11 @@ DEFAULT_TEMPLATE = {
         "enhanced-mode": "fake-ip",
         "fake-ip-range": "198.18.0.1/16",
         "default-nameserver": ["223.5.5.5", "119.29.29.29"],
-        "nameserver": ["https://dns.alidns.com/dns-query"],
-        "proxy-server-nameserver": ["https://dns.alidns.com/dns-query"],
-        "fake-ip-filter": ["*.lan", "*.local", "localhost"],
+        # 纯 UDP 放前面：DoH 冷启动要先 TLS 握手，容易 "dns resolve failed" 超时
+        "nameserver": ["223.5.5.5", "119.29.29.29", "https://dns.alidns.com/dns-query"],
+        "proxy-server-nameserver": ["223.5.5.5", "119.29.29.29"],
+        "nameserver-policy": {"geosite:cn": ["223.5.5.5", "119.29.29.29"]},
+        "fake-ip-filter": ["*.lan", "*.local", "localhost", "*.lencr.org", "lencr.org"],
     },
     "mobile_tun": {
         "enable": True, "stack": "mixed", "dns-hijack": ["any:53"],

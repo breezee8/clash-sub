@@ -174,6 +174,47 @@ flowchart LR
 
 `GEOSITE,cn` 这条是必需的。只留 `GEOIP,CN` 的话，fake-ip 模式下域名判定拿不到真实 IP，除 `.cn` 以外的国内站点（`douyin.com`、`bdurl.net` 这类）会一路掉到 `MATCH` 被送进代理，表现就是「开了代理国内网站反而变慢」。
 
+### DNS 怎么配
+
+订阅里的 DNS 段是「UDP 优先 + DoH 兜底」：
+
+```yaml
+dns:
+  enhanced-mode: fake-ip
+  default-nameserver: [223.5.5.5, 119.29.29.29]      # 只用来解析下面 DoH 的域名
+  nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
+    - https://dns.alidns.com/dns-query               # 兜底，防污染
+  proxy-server-nameserver: [223.5.5.5, 119.29.29.29]
+  nameserver-policy:
+    'geosite:cn': [223.5.5.5, 119.29.29.29]          # 国内域名不绕 DoH
+  fake-ip-filter:
+    - '*.lan'
+    - '*.local'
+    - 'localhost'
+    - '*.lencr.org'                                  # 证书校验/OCSP 回源
+```
+
+**为什么纯 UDP 放前面。** 只用 DoH 时，第一次解析要先跟 `dns.alidns.com:443` 做一次 TLS 握手，而这个握手本身又得先解析域名，冷启动或网络抖动时很容易出现：
+
+```
+[TCP] dial 🎯 全球直连 (match GeoSite/cn) --> www.douyin.com:443
+      error: dns resolve failed: context deadline exceeded
+```
+
+日志上规则明明判对了（`match GeoSite/cn`），但连接建不起来——这种「判定对、连不上」比走错代理更难查。纯 UDP 一发一回，没有握手环节；DoH 留在最后当兜底。
+
+**为什么 `lencr.org` 要进 `fake-ip-filter`。** 这是 Let's Encrypt 的 OCSP/证书链回源域名。fake-ip 会把它映射到 `198.18.x.x`，证书校验时拿不到真实 IP，表现为部分站点偶发证书错误。这类基础设施域名不适合 fake-ip。
+
+### 客户端侧的两个坑
+
+订阅配置对，客户端仍可能不生效，这两个是实测踩到的：
+
+1. **「🎯 全球直连」组被手动切成节点**。规则判到直连、链路却挂着节点名，等于没直连。这个组是 `Selector`，`store-selected` 会记住手动选择，换订阅也不会重置。
+2. **`GEOSITE` 规则生效但 `geosite.dat` 缺失**。配置直接加载失败，内核起不来——不是静默降级，是硬报错。
+
+
 ### 评分怎么算
 
 ```mermaid
@@ -454,6 +495,8 @@ https://purge.jsdelivr.net/gh/breezee8/clash-sub@main/mobile.yaml
 ```
 
 日常刷网页、看视频、查资料没问题。国内网站（百度、淘宝、B站、微信）走 `GEOSITE,cn` / `GEOIP,CN` 直连，不经过节点。
+
+实测（19 个国内站点，走代理端口发起）：抖音 179ms、B站 76ms、淘宝 106ms，链路末跳全部是 `DIRECT <- 🎯 全球直连`。走代理的只剩 `status.rapidssl.com`、`subca.ocsp-certum.com` 这类国外证书回源域名，属于预期。
 
 ---
 
