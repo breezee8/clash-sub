@@ -324,7 +324,7 @@ cd clash-sub
 pip install -r requirements.txt              # 只有 PyYAML
 
 python scripts/validate_configuration.py    # 离线自检，改完配置先跑这个
-python tests/run_all.py                     # 22 个用例，不联网
+python tests/run_all.py                     # 26 个用例，不联网
 
 python scripts/fetch_nodes.py               # 完整流程（需要 mihomo）
 python scripts/fetch_nodes.py --no-proxy-test   # 只抓取分析，不发布
@@ -590,9 +590,10 @@ clash-sub/
 │   ├── merge_private.py        公开节点 + 本机私有节点合并
 │   ├── build_warp_sub.py       本地注入 WARP 私钥，生成 warp 版订阅
 │   └── ...                     抓取/安全/测速/评分/生成/报告
-├── tests/                    ✅ 22 个用例（离线）
+├── tests/                    ✅ 26 个用例（离线）
 │   ├── test_security.py
 │   ├── test_pipeline.py
+│   ├── test_warp_sub.py        WARP 注入的规则顺序与分组闭合
 │   └── run_all.py
 ├── docs/
 │   ├── index.html              监控页（读 REPORT.json）
