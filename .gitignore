@@ -7,3 +7,10 @@ live.yaml
 .env.private
 # 私有订阅（含自购机场节点，绝不能上传）
 private-*.yaml
+
+# WARP 凭证与订阅（含注册私钥，绝不能上传）
+warp.json
+
+# Cloudflare Pages 部署产物（warp yaml 含私钥、.wrangler 含账号缓存）
+deploy-pages/*.yaml
+deploy-pages/.wrangler/

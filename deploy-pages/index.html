@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clash 订阅</title>
+<style>
+:root{--bg:#0b0c0f;--card:#15171c;--line:#23262e;--fg:#e6e8ee;--dim:#8b90a0;--accent:#4e9bff;--ok:#3ecf8e}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:var(--bg);color:var(--fg);
+  font:15px/1.6 -apple-system,system-ui,sans-serif;max-width:520px;margin:0 auto}
+h1{font-size:19px;margin:0 0 4px}
+.desc{color:var(--dim);font-size:13px;margin-bottom:20px}
+a.card{display:block;background:var(--card);border:1px solid var(--line);
+  border-radius:13px;padding:15px;margin-bottom:11px;color:inherit;text-decoration:none}
+a.card:active{opacity:.7}
+.title{font-size:15px;font-weight:600;margin-bottom:3px}
+.meta{font-size:12px;color:var(--dim)}
+.tag{display:inline-block;padding:1px 7px;border-radius:5px;font-size:11px;
+  background:rgba(78,155,255,.15);color:var(--accent);margin-left:6px;font-weight:600}
+.tag.g{background:rgba(62,207,142,.15);color:var(--ok)}
+h2{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;
+  margin:22px 0 10px;font-weight:600}
+.note{color:var(--dim);font-size:12px;line-height:1.7;margin-top:22px;
+  padding-top:16px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<h1>Clash 订阅</h1>
+<div class="desc">点开复制链接，粘到 Clash 客户端的订阅栏。</div>
+
+<a class="card" href="mobile-console.html">
+  <div class="title">📱 手机控制台<span class="tag g">推荐</span></div>
+  <div class="meta">在浏览器里切节点、测速、看状态。需先导入下面的订阅。</div>
+</a>
+
+<h2>含 WARP</h2>
+
+<a class="card" href="mobile-warp.yaml">
+  <div class="title">mobile-warp.yaml<span class="tag">35 节点</span></div>
+  <div class="meta">含 Cloudflare WARP，AI 域名自动走 WARP。手机用这个。</div>
+</a>
+
+<a class="card" href="desktop-warp.yaml">
+  <div class="title">desktop-warp.yaml</div>
+  <div class="meta">电脑版，无 TUN。</div>
+</a>
+
+<h2>纯免费节点</h2>
+
+<a class="card" href="mobile.yaml">
+  <div class="title">mobile.yaml</div>
+  <div class="meta">34 个实测可用节点，来自公开源。</div>
+</a>
+
+<a class="card" href="mobile-compat.yaml">
+  <div class="title">mobile-compat.yaml</div>
+  <div class="meta">老客户端用（Shadowrocket、Clash for Windows）。</div>
+</a>
+
+<div class="note">
+  <b>导入方法</b><br>
+  Clash Meta：配置 → + → 从 URL 导入 → 粘贴<br><br>
+  <b>控制台怎么用</b><br>
+  导入 mobile-warp.yaml 后，打开本页顶部的「手机控制台」，<br>
+  会自动连上手机里的 Clash（127.0.0.1:9090）。
+</div>
+
+</body>
+</html>

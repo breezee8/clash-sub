@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0f">
+<title>Clash 手机控制台</title>
+<style>
+  :root{
+    --bg:#0b0c0f; --card:#15171c; --line:#23262e; --fg:#e6e8ee;
+    --dim:#8b90a0; --accent:#4e9bff; --ok:#3ecf8e; --warn:#f0b429; --bad:#f0625d;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;padding:14px;background:var(--bg);color:var(--fg);
+    font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+    padding-bottom:calc(14px + env(safe-area-inset-bottom));
+  }
+  header{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+  h1{font-size:17px;margin:0;font-weight:650;letter-spacing:-.01em}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--bad);flex:none}
+  .dot.on{background:var(--ok);box-shadow:0 0 8px rgba(62,207,142,.6)}
+  .sub{color:var(--dim);font-size:12px;margin-left:auto}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  .card h2{font-size:12px;margin:0 0 10px;color:var(--dim);font-weight:600;
+    text-transform:uppercase;letter-spacing:.06em}
+
+  .group{display:flex;justify-content:space-between;align-items:center;
+    padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .group:last-child{border-bottom:0}
+  .group:active{opacity:.6}
+  .gn{font-size:14px;font-weight:500}
+  .gv{font-size:12px;color:var(--dim);text-align:right;max-width:55%;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  .btn{display:block;width:100%;padding:13px;margin-top:10px;border:0;border-radius:11px;
+    background:var(--accent);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+  .btn:active{opacity:.75}
+  .btn.ghost{background:var(--line);color:var(--fg)}
+  .btn:disabled{opacity:.4}
+
+  .list{max-height:46vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .item{display:flex;justify-content:space-between;align-items:center;
+    padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+  .item:last-child{border-bottom:0}
+  .item:active{background:rgba(78,155,255,.08)}
+  .item.cur{color:var(--accent)}
+  .iname{font-size:13px;overflow:hidden;text-overflow:ellipsis;
+    white-space:nowrap;flex:1;margin-right:10px}
+  .ms{font-size:12px;color:var(--dim);flex:none;min-width:52px;text-align:right}
+  .ms.fast{color:var(--ok)}
+  .ms.slow{color:var(--warn)}
+  .ms.dead{color:var(--bad)}
+
+  .empty{color:var(--dim);font-size:13px;padding:12px 0;text-align:center}
+  .err{background:rgba(240,98,93,.12);border:1px solid rgba(240,98,93,.3);
+    color:var(--bad);padding:12px;border-radius:11px;font-size:13px;margin-bottom:12px}
+  .tip{color:var(--dim);font-size:11px;margin-top:8px;line-height:1.6}
+  .back{background:none;border:0;color:var(--accent);font-size:14px;
+    padding:0;margin-bottom:10px;cursor:pointer}
+  .row{display:flex;gap:8px}
+  .row .btn{margin-top:0}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="dot" id="dot"></div>
+  <h1>Clash 控制台</h1>
+  <span class="sub" id="ver">连接中…</span>
+</header>
+
+<div id="err" class="err" style="display:none"></div>
+<div id="main"></div>
+
+<script>
+const API = 'http://127.0.0.1:9090';
+const NODE_TYPES = ['Shadowsocks','VMess','VLESS','Trojan','Socks5','Http',
+                    'Hysteria2','AnyTLS','Masque','Snell','Tuic','Hysteria'];
+const GROUP_TYPES = ['Selector','URLTest','Fallback','LoadBalance'];
+
+const $ = id => document.getElementById(id);
+let state = { view: 'root', group: null, delays: {} };
+
+function showErr(msg) {
+  const e = $('err');
+  e.textContent = msg;
+  e.style.display = 'block';
+  setTimeout(() => e.style.display = 'none', 6000);
+}
+
+async function api(path, method = 'GET', body = null) {
+  const opt = { method, headers: {} };
+  if (body) {
+    opt.headers['Content-Type'] = 'application/json';
+    opt.body = JSON.stringify(body);
+  }
+  const r = await fetch(API + path, opt);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const t = await r.text();
+  return t ? JSON.parse(t) : null;
+}
+
+async function load() {
+  try {
+    const v = await api('/version');
+    $('dot').classList.add('on');
+    $('ver').textContent = v.version || 'ok';
+    const p = await api('/proxies');
+    render(p.proxies);
+  } catch (e) {
+    $('dot').classList.remove('on');
+    $('ver').textContent = '未连接';
+    $('main').innerHTML = `
+      <div class="card">
+        <h2>连不上 Clash</h2>
+        <div class="empty">
+          请确认：<br>1. Clash 已经开启<br>2. 订阅里有 <code>external-controller: 127.0.0.1:9090</code><br>3. 当前页面是通过 https 打开的
+        </div>
+        <button class="btn" onclick="load()">重试</button>
+      </div>`;
+  }
+}
+
+function render(proxies) {
+  if (state.view === 'group') return renderGroup(proxies);
+  renderRoot(proxies);
+}
+
+function renderRoot(proxies) {
+  const groups = [];
+  for (const [name, v] of Object.entries(proxies)) {
+    if (GROUP_TYPES.includes(v.type) && name !== 'GLOBAL') {
+      groups.push({ name, now: v.now, type: v.type, count: (v.all || []).length });
+    }
+  }
+  const nodes = Object.entries(proxies).filter(([, v]) => NODE_TYPES.includes(v.type));
+
+  let h = `<div class="card"><h2>分组</h2>`;
+  for (const g of groups) {
+    h += `<div class="group" onclick="openGroup('${esc(g.name)}')">
+      <span class="gn">${g.name}</span>
+      <span class="gv">${esc(g.now || '-')}</span>
+    </div>`;
+  }
+  h += `</div>`;
+
+  const emoji = nodes.filter(([n]) => n.startsWith('💎')).length;
+  const free = nodes.filter(([n]) => /^\d/.test(n)).length;
+  const warp = nodes.filter(([n]) => n.startsWith('☁️')).length;
+
+  h += `<div class="card"><h2>节点</h2>
+    <div class="group"><span class="gn">💎 私有</span><span class="gv">${emoji} 个</span></div>
+    <div class="group"><span class="gn">🆓 免费</span><span class="gv">${free} 个</span></div>
+    <div class="group"><span class="gn">☁️ WARP</span><span class="gv">${warp} 个</span></div>
+  </div>`;
+
+  h += `<div class="card">
+    <button class="btn" onclick="testAll()">测试全部延迟</button>
+    <button class="btn ghost" onclick="load()">刷新状态</button>
+    <div class="tip">共 ${nodes.length} 个节点。点分组可以切换。</div>
+  </div>`;
+
+  $('main').innerHTML = h;
+}
+
+function renderGroup(proxies) {
+  const g = proxies[state.group];
+  if (!g) { state.view = 'root'; return load(); }
+  const all = g.all || [];
+
+  let h = `<button class="back" onclick="back()">← 返回</button>
+    <div class="card"><h2>${state.group}</h2><div class="list">`;
+  for (const n of all) {
+    const cur = n === g.now ? ' cur' : '';
+    const d = state.delays[n];
+    let msCls = '', msTxt = '';
+    if (d === null) { msCls = 'dead'; msTxt = '超时'; }
+    else if (d !== undefined) {
+      msTxt = d + 'ms';
+      msCls = d < 300 ? 'fast' : (d < 800 ? 'slow' : '');
+    }
+    h += `<div class="item${cur}" onclick="pick('${esc(state.group)}','${esc(n)}')">
+      <span class="iname">${cur ? '● ' : ''}${esc(n)}</span>
+      <span class="ms ${msCls}">${msTxt}</span>
+    </div>`;
+  }
+  h += `</div>
+    <button class="btn" onclick="testGroup()">测试本组延迟</button>
+  </div>`;
+  $('main').innerHTML = h;
+}
+
+function esc(s) {
+  return String(s).replace(/'/g, "\\'").replace(/</g, '&lt;').replace(/"/g, '&quot;');
+}
+
+function openGroup(name) {
+  state.view = 'group';
+  state.group = name;
+  load();
+}
+
+function back() {
+  state.view = 'root';
+  state.group = null;
+  load();
+}
+
+async function pick(group, node) {
+  try {
+    await api('/proxies/' + encodeURIComponent(group), 'PUT', { name: node });
+    state.view = 'root';
+    setTimeout(load, 300);
+  } catch (e) {
+    showErr('切换失败: ' + e.message);
+  }
+}
+
+async function testGroup() {
+  const p = await api('/proxies');
+  const g = p.proxies[state.group];
+  if (!g) return;
+  const all = g.all || [];
+  showErr(`正在测试 ${all.length} 个节点…`);
+  for (const n of all) {
+    try {
+      const d = await api('/proxies/' + encodeURIComponent(n) +
+        '/delay?url=' + encodeURIComponent('https://www.gstatic.com/generate_204') +
+        '&timeout=4000');
+      state.delays[n] = d && d.delay ? d.delay : null;
+    } catch { state.delays[n] = null; }
+    renderGroup(p.proxies);
+  }
+  showErr('测试完成');
+}
+
+async function testAll() {
+  const p = await api('/proxies');
+  const nodes = Object.entries(p.proxies)
+    .filter(([, v]) => NODE_TYPES.includes(v.type))
+    .map(([n]) => n);
+  showErr(`正在测试 ${nodes.length} 个节点，请稍候…`);
+  let done = 0;
+  for (const n of nodes) {
+    try {
+      const d = await api('/proxies/' + encodeURIComponent(n) +
+        '/delay?url=' + encodeURIComponent('https://www.gstatic.com/generate_204') +
+        '&timeout=4000');
+      state.delays[n] = d && d.delay ? d.delay : null;
+    } catch { state.delays[n] = null; }
+    done++;
+    if (done % 5 === 0) showErr(`测试中 ${done}/${nodes.length}…`);
+  }
+  const alive = Object.values(state.delays).filter(x => x !== null).length;
+  showErr(`完成：${alive}/${nodes.length} 可用`);
+  load();
+}
+
+load();
+setInterval(() => { if (state.view === 'root') load(); }, 30000);
+</script>
+</body>
+</html>
