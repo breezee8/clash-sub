@@ -147,7 +147,18 @@ def _build_groups(all_names, private_names, public_names, split, gcfg=None):
         {"name": "🐟 漏网之鱼", "type": "select",
          "proxies": ["🚀 节点选择", "♻️ 自动选择", "DIRECT"]},
     ]
-    return head + groups + tail
+    # AI 分组必须由本函数生成：规则里引用了「🤖 AI 专用」，分组缺失会导致
+    # mihomo 整份配置拒绝加载（proxy group: '🤖 AI 专用' not found）。
+    # 以前靠客户端脚本 build.py 注入，公开订阅的下载者没有那个脚本，规则一引用就悬空。
+    # 用 fallback 而不是 url-test：AI 服务对出口 IP 敏感，能连上的就别换。
+    ai_group = {
+        "name": "🤖 AI 专用",
+        "type": "fallback",
+        "url": test_url,
+        "interval": 180,
+        "proxies": ["♻️ 自动选择", "🚀 节点选择", "DIRECT"],
+    }
+    return head + groups + tail + [ai_group]
 
 
 def build_config(nodes: list[dict], drop_tun: bool, *,
@@ -204,9 +215,27 @@ def build_config(nodes: list[dict], drop_tun: bool, *,
         # 会一路掉到 MATCH，被送进代理，表现为「开了代理国内网站变慢」。
         # 实测依据：/connections 里这些域名全是 rule=Match、chains 带节点名。
         "GEOSITE,cn,🎯 全球直连",
-        "GEOIP,CN,🎯 全球直连",
-        "MATCH,🐟 漏网之鱼",
     ]
+
+    # 业务规则（AI 等）排在 GEOIP,CN 之前。
+    # 原因：GEOIP 是「按解析结果判」，而 AI 服务常被国内 DNS 解析到国内 IP
+    # （实测 chatgpt.com -> 59.24.3.173、www.bing.com -> 202.89.233.x），
+    # 一旦 GEOIP,CN 在前，这些境外服务会被判成直连而连不上。
+    # 域名级规则不依赖解析，必须优先。
+    ai_rules = [
+        "DOMAIN-SUFFIX,openai.com,🤖 AI 专用",
+        "DOMAIN-SUFFIX,chatgpt.com,🤖 AI 专用",
+        "DOMAIN-SUFFIX,oaistatic.com,🤖 AI 专用",
+        "DOMAIN-SUFFIX,oaiusercontent.com,🤖 AI 专用",
+        "DOMAIN-SUFFIX,anthropic.com,🤖 AI 专用",
+        "DOMAIN-SUFFIX,gemini.google.com,🤖 AI 专用",
+        "DOMAIN-SUFFIX,bard.google.com,🤖 AI 专用",
+        "DOMAIN-SUFFIX,perplexity.ai,🤖 AI 专用",
+        "DOMAIN-SUFFIX,copilot.microsoft.com,🤖 AI 专用",
+    ]
+
+    # GEOIP,CN 放最后一道直连判定，只兜「直接连 IP、域名判不出来」的流量
+    base_rules += ai_rules + ["GEOIP,CN,🎯 全球直连", "MATCH,🐟 漏网之鱼"]
 
     cfg = {
         "mixed-port": int(client.get("mixed_port", 7890)),

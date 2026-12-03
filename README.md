@@ -163,16 +163,34 @@ flowchart LR
 
 ### 分流怎么走
 
-| 规则 | 目标 | 说明 |
-|---|---|---|
-| `DOMAIN-SUFFIX,lan` / `local` | 直连 | 局域网域名 |
-| `IP-CIDR` 私网段 | 直连 | 带 `no-resolve`，不触发解析 |
-| `DOMAIN-SUFFIX,cn` | 直连 | 只覆盖 `.cn` 顶级域 |
-| `GEOSITE,cn` | 直连 | **按域名判国内，不依赖解析** |
-| `GEOIP,CN` | 直连 | 按 IP 兜底，覆盖直接连 IP 的流量 |
-| `MATCH` | 🐟 漏网之鱼 | 其余全部，默认走代理 |
+**一句话：国内资源一律直连，境外资源一律走代理，判定顺序决定谁先说话。**
 
-`GEOSITE,cn` 这条是必需的。只留 `GEOIP,CN` 的话，fake-ip 模式下域名判定拿不到真实 IP，除 `.cn` 以外的国内站点（`douyin.com`、`bdurl.net` 这类）会一路掉到 `MATCH` 被送进代理，表现就是「开了代理国内网站反而变慢」。
+| # | 规则 | 目标 | 说明 |
+|---|---|---|---|
+| 1~2 | `DOMAIN-SUFFIX,lan` / `local` | 直连 | 局域网域名 |
+| 3~6 | `IP-CIDR` 私网段 | 直连 | 带 `no-resolve`，不触发解析 |
+| 7 | `DOMAIN-SUFFIX,cn` | 直连 | 覆盖 `.cn` 顶级域 |
+| 8 | `GEOSITE,cn` | 直连 | **按域名判国内，不依赖解析**（11 万条记录） |
+| 9~17 | `DOMAIN-SUFFIX,<AI 域名>` | 🤖 AI 专用 | 境外业务规则，**必须早于 `GEOIP`** |
+| 18 | `GEOIP,CN` | 直连 | 按 IP 兜底，只兜「直接连 IP」的流量 |
+| 19 | `MATCH` | 🐟 漏网之鱼 | 其余全部，走代理 |
+
+三条顺序约束，缺一个就会出错：
+
+**① `GEOSITE,cn` 必须早于 `MATCH`。** 只留 `GEOIP,CN` 的话，fake-ip 模式下域名判定拿不到真实 IP，除 `.cn` 以外的国内站点（`douyin.com`、`bdurl.net`、`zjcdn.com` 这类）会一路掉到 `MATCH` 被送进代理，表现就是「开了代理国内网站反而变慢」。
+
+**② 境外域名规则必须早于 `GEOIP,CN`。** 这条不直观但很重要：国内 DNS 会把境外服务解析到国内 IP——
+
+```
+chatgpt.com   -> 59.24.3.173
+www.bing.com  -> 202.89.233.100 / 202.89.233.101
+```
+
+`GEOIP,CN` 在前的话，这些服务命中 `GeoIP/cn` 就被送去直连，结果是「规则看着对，网站打不开」。实测修复前 `www.anthropic.com` 正是这个症状，日志里是 `dial 🎯 全球直连 (match GeoIP/cn) --> www.anthropic.com:443 error: context deadline exceeded`。域名级规则不依赖解析，必须优先。
+
+**③ 规则引用的分组必须由生成器自己建。** mihomo 遇到悬空引用会**整份配置拒绝加载**（`proxy group: '🤖 AI 专用' not found`），不是静默降级。`🤖 AI 专用` 这个组由 `build_config()` 直接生成，不依赖任何客户端脚本——否则公开订阅的下载者拿到规则却缺分组，内核起不来。
+
+`tests/test_pipeline.py` 里三条都有对应用例守着（`test_cn_traffic_matched_by_domain_before_match`、`test_overseas_domain_rules_precede_geoip`、`test_every_rule_target_group_exists`）。
 
 ### DNS 怎么配
 
@@ -303,7 +321,7 @@ cd clash-sub
 pip install -r requirements.txt              # 只有 PyYAML
 
 python scripts/validate_configuration.py    # 离线自检，改完配置先跑这个
-python tests/run_all.py                     # 19 个用例，不联网
+python tests/run_all.py                     # 22 个用例，不联网
 
 python scripts/fetch_nodes.py               # 完整流程（需要 mihomo）
 python scripts/fetch_nodes.py --no-proxy-test   # 只抓取分析，不发布
@@ -496,7 +514,14 @@ https://purge.jsdelivr.net/gh/breezee8/clash-sub@main/mobile.yaml
 
 日常刷网页、看视频、查资料没问题。国内网站（百度、淘宝、B站、微信）走 `GEOSITE,cn` / `GEOIP,CN` 直连，不经过节点。
 
-实测（19 个国内站点，走代理端口发起）：抖音 179ms、B站 76ms、淘宝 106ms，链路末跳全部是 `DIRECT <- 🎯 全球直连`。走代理的只剩 `status.rapidssl.com`、`subca.ocsp-certum.com` 这类国外证书回源域名，属于预期。
+**实测（2026-12-03，从代理端口发起，模拟浏览器走系统代理）：**
+
+| 类别 | 样本 | 结果 |
+|---|---|---|
+| 国内资源 | 29 个（门户/电商/视频/社交/政务/云/CDN） | **28 直连**，末跳 `DIRECT <- 🎯 全球直连` |
+| 境外资源 | 16 个（Google/YouTube/X/GitHub/AI/Telegram…） | **16 走代理**，0 误判直连 |
+
+国内耗时：抖音 85ms、B站 62ms、淘宝 32ms。走代理的只有 `status.rapidssl.com`、`ocsp.digicert.com` 这类**国外**证书吊销查询服务——它们不是国内资源，走代理正确。
 
 ---
 
@@ -519,7 +544,7 @@ clash-sub/
 │   ├── validate_configuration.py  配置校验
 │   ├── merge_private.py        公开节点 + 本机私有节点合并
 │   └── ...                     抓取/安全/测速/评分/生成/报告
-├── tests/                    ✅ 19 个用例（离线）
+├── tests/                    ✅ 22 个用例（离线）
 │   ├── test_security.py
 │   ├── test_pipeline.py
 │   └── run_all.py

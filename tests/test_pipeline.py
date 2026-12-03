@@ -160,3 +160,64 @@ def test_cn_traffic_matched_by_domain_before_match():
     assert rules[-1].startswith("MATCH,"), rules
     # 内网直连规则必须仍然排在最前面
     assert rules[0].startswith("DOMAIN-SUFFIX,lan"), rules
+
+
+def test_overseas_domain_rules_precede_geoip():
+    """境外业务规则必须排在 GEOIP,CN 之前，否则会被误判成直连。
+
+    实测：国内 DNS 会把境外服务解析到国内 IP——
+        chatgpt.com   -> 59.24.3.173
+        www.bing.com  -> 202.89.233.x
+    如果 GEOIP,CN 在前，这些服务命中 GeoIP/cn 就被送去直连，直接连不上。
+    域名级规则不依赖解析，必须优先于 GEOIP。
+    """
+    nodes = [_node(i) for i in range(12)]
+    rules = subgen.build_config(nodes, True)["rules"]
+
+    geoip_idx = rules.index("GEOIP,CN,🎯 全球直连")
+    for prefix in ("openai.com", "chatgpt.com", "anthropic.com", "perplexity.ai"):
+        rule = f"DOMAIN-SUFFIX,{prefix},🤖 AI 专用"
+        assert rule in rules, (rule, rules)
+        assert rules.index(rule) < geoip_idx, (
+            f"{rule} 排在 GEOIP,CN 之后，境外服务会被判成直连")
+    # 国内域名规则仍要先于境外规则，避免 AI 规则误吞国内流量
+    assert rules.index("GEOSITE,cn,🎯 全球直连") < rules.index(
+        "DOMAIN-SUFFIX,openai.com,🤖 AI 专用"), rules
+
+
+def test_every_rule_target_group_exists():
+    """规则指向的分组必须真实存在。
+
+    实测：mihomo 遇到悬空引用会整份配置拒绝加载——
+        rules[8] [DOMAIN-SUFFIX,openai.com,🤖 AI 专用]
+        error: proxy [🤖 AI 专用] not found
+    这不是静默降级，是内核起不来。AI 分组以前靠客户端脚本注入，
+    公开订阅的下载者没有那个脚本，所以必须由 build_config 自己生成。
+    """
+    nodes = [_node(i) for i in range(12)]
+    cfg = subgen.build_config(nodes, True)
+    groupnames = {g["name"] for g in cfg["proxy-groups"]}
+    nodenames = {p["name"] for p in cfg["proxies"]}
+    builtin = {"DIRECT", "REJECT", "REJECT-DROP", "PASS", "COMPATIBLE"}
+
+    for rule in cfg["rules"]:
+        parts = rule.split(",")
+        if parts[0] == "MATCH":
+            target = parts[1]
+        elif len(parts) >= 3:
+            target = parts[2]
+        else:
+            continue
+        assert target in groupnames | nodenames | builtin, (
+            f"规则 {rule} 指向不存在的分组/节点 {target}；"
+            f"现有分组 {sorted(groupnames)}")
+
+    # 有私有节点时也一样
+    priv = [dict(_node(i), _private=True) for i in range(12)]
+    cfg2 = subgen.build_config(priv, True)
+    groupnames2 = {g["name"] for g in cfg2["proxy-groups"]}
+    for rule in cfg2["rules"]:
+        parts = rule.split(",")
+        if parts[0] == "MATCH" or len(parts) >= 3:
+            target = parts[1] if parts[0] == "MATCH" else parts[2]
+            assert target in groupnames2 | nodenames | builtin, (rule, target)
