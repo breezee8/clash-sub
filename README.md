@@ -20,6 +20,7 @@
 | 搞懂它怎么工作 | [工作原理](#-工作原理) |
 | 看现在跑成什么样 | [运行数据](#-运行数据) |
 | 维护这个仓库 | [日常维护](#-日常维护) |
+| 加 WARP 兜底 | [自己生成含 WARP 的订阅](#可选自己生成一份含-warp-的订阅) |
 | 调后端脚本 | [USAGE.md](USAGE.md) |
 | 改配置 | [配置手册](#-配置手册) |
 | 出问题了 | [故障排查](#-故障排查) |
@@ -268,18 +269,20 @@ pie title 综合得分权重
 
 ## 📊 运行数据
 
-每轮结束后写进 [REPORT.md](REPORT.md) 和 [docs/index.html](docs/index.html)（可挂 Pages 当监控页）。最近一轮（2026-12-03 16:08 北京时间）：
+每轮结束后写进 [REPORT.md](REPORT.md) 和 [docs/index.html](docs/index.html)（可挂 Pages 当监控页）。最近一轮（2026-12-03 21:52 北京时间 / UTC 13:52）：
 
 | 阶段 | 数量 | 占候选 |
 |---|---|---|
-| 候选（9 个源） | 3185 | 100% |
-| 安全通过 | 3011 | 95% |
-| TCP 可达 | 696 | 22% |
-| 协议握手成功 | 139 | 4.4% |
-| 代理真的能上网 | 139 | 4.4% |
-| 测速成功 | 138 | 4.3% |
+| 候选（9 个源） | 3058 | 100% |
+| 安全通过 | 2878 | 94% |
+| TCP 可达 | 694 | 23% |
+| 协议握手成功 | 136 | 4.4% |
+| 代理真的能上网 | 135 | 4.4% |
+| 测速成功 | 133 | 4.3% |
 
-延迟中位数 131ms（最小 18ms，最大 2236ms），协议分布 vmess 20 / ss 67 / vless 33 / trojan 1 / socks5 15 / http 3。
+延迟中位数 118ms（最小 3ms，最大 967ms），协议分布 ss 68 / vless 31 / vmess 17 / socks5 11 / http 6 / anytls 2。安全层这一轮拒收 180 个：DNS 解析不到 115、SNI 直接写 IP 35、协议不在白名单 17、指向环回地址 10、域名非法 3。
+
+数字每轮都在变，以 [REPORT.md](REPORT.md) 为准。
 
 **更新节奏**：`cron: 0 */6 * * *`（UTC），对应北京时间 08:00 / 14:00 / 20:00 / 02:00。GitHub 免费 runner 有排队延迟，实际提交时间通常比整点晚 1~2 小时，属于正常现象。
 
@@ -384,6 +387,47 @@ python scripts/merge_private.py             # 默认读 desktop.yaml，写 priva
 ```
 
 输出是「公开 + 私有」两份节点、分组结构不变（`💎 我的机场` / `🆓 免费节点` / `🚀 节点选择`），原文件自动备份为 `.bak-时间戳`，写盘前用 `validate_config` 校验。之后让客户端重新加载即可（ClashTool 用户：`clash update`）。
+
+### 可选：自己生成一份含 WARP 的订阅
+
+仓库里发布的 `.yaml` 都不含 Cloudflare WARP —— WARP 节点必须写注册私钥，私钥不能进公开仓库。想要「节点全挂时 WARP 兜底」的话，在本地自己生成：
+
+**1. 准备 `warp.json`**
+
+用 `wgcf` 或 `warp-cli` 注册一个 WARP 账号并导出，字段需要 `private_key`、`endpoint_pub_key`、`endpoint_v4`、`ipv4`、`ipv6`。放在仓库根目录（已在 `.gitignore` 里），或者设置环境变量 `WARP_JSON` 指向它：
+
+```bash
+export WARP_JSON=/path/to/warp.json     # Windows: $env:WARP_JSON="D:\path\warp.json"
+```
+
+**2. 保证仓库根有最新的公开订阅**
+
+脚本读的是根目录的 `mobile.yaml` / `desktop.yaml`，先 `git pull`，或本地跑一遍完整流水线（见上一节）。
+
+**3. 生成**
+
+```bash
+python scripts/build_warp_sub.py
+```
+
+产物在 `deploy-pages/`：
+
+| 文件 | 用途 |
+|---|---|
+| `mobile-warp.yaml` | 手机（含 TUN） |
+| `desktop-warp.yaml` | 电脑（不开 TUN） |
+
+脚本做的事：插一个 `☁️ WARP` 节点（`masque` 协议）、建一个 `☁️ WARP 专用` 分组并加进 `🚀 节点选择`、给 `🤖 AI 专用` 组补 WARP 兜底，以及把 AI 域名规则插到 `GEOIP,CN` **之前**（老订阅里没有这些规则时才补）。
+
+**4. 部署**
+
+`deploy-pages/` 整个目录推到 Cloudflare Pages，手机订阅地址即 `https://<你的域名>/mobile-warp.yaml`：
+
+```bash
+npx wrangler pages deploy deploy-pages --project-name=<项目名>
+```
+
+`deploy-pages/*.yaml`（含私钥）和 `deploy-pages/.wrangler/`（含 Cloudflare 账号缓存）都在 `.gitignore` 里；只有 `index.html`、`mobile-console.html` 这类页面源码会进仓库。
 
 ### 回滚
 
@@ -492,6 +536,7 @@ https://purge.jsdelivr.net/gh/breezee8/clash-sub@main/mobile.yaml
 | 拦截内网地址 | 环回、私网、保留地址、CGNAT 全部拒绝 |
 | 字段白名单 | 只保留已知字段，`x-toolall-mihomo` 之类透传字段一律丢弃 |
 | 不泄露凭证 | 报告和历史里只有脱敏指纹，没有密码/UUID |
+| 私钥不进仓库 | WARP 私钥（`warp.json`、`deploy-pages/*-warp.yaml`）与 Cloudflare 账号缓存都在 `.gitignore` 里 |
 
 ### ⚠️ 做不到
 
@@ -539,10 +584,11 @@ clash-sub/
 │   ├── runtime.yaml            并发/超时/去重/保留期
 │   ├── score.yaml              评分权重与分级阈值
 │   └── subscriptions.yaml      客户端模板与 publication 门槛
-├── scripts/                  🔧 11 个模块
+├── scripts/                  🔧 12 个模块
 │   ├── fetch_nodes.py          主流程（8 阶段）
 │   ├── validate_configuration.py  配置校验
 │   ├── merge_private.py        公开节点 + 本机私有节点合并
+│   ├── build_warp_sub.py       本地注入 WARP 私钥，生成 warp 版订阅
 │   └── ...                     抓取/安全/测速/评分/生成/报告
 ├── tests/                    ✅ 22 个用例（离线）
 │   ├── test_security.py
@@ -552,12 +598,15 @@ clash-sub/
 │   ├── index.html              监控页（读 REPORT.json）
 │   ├── REPORT.json             页面数据（每轮生成）
 │   └── 手机局域网连mihomo面板-大白话版.md
+├── deploy-pages/             ☁️ warp 订阅的 Pages 目录（yaml 与 .wrangler 不入库）
+│   ├── index.html              订阅导航页
+│   └── mobile-console.html     手机控制台页
 ├── data/                     来源健康与节点历史（每轮生成）
 ├── .github/workflows/update-nodes.yml   定时任务
 └── *.yaml                    📦 6 份订阅（自动生成，别手改）
 ```
 
-`private-*.yaml`、`.env.private`、`bin/`、`live.yaml` 都在 `.gitignore` 里，不会上传。
+`private-*.yaml`、`.env.private`、`warp.json`、`bin/`、`live.yaml`、`deploy-pages/*.yaml`、`deploy-pages/.wrangler/` 都在 `.gitignore` 里，不会上传——它们要么含自购机场节点，要么含 WARP 注册私钥，要么含 Cloudflare 账号缓存。
 
 ---
 
