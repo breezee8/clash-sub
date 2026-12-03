@@ -421,7 +421,13 @@ python scripts/build_warp_sub.py
 
 **4. 部署**
 
-`deploy-pages/` 整个目录推到 Cloudflare Pages，手机订阅地址即 `https://<你的域名>/mobile-warp.yaml`：
+`deploy-pages/` 里除了 warp 版，通常还放一份公开订阅的副本（`index.html` 会链到 `mobile.yaml`、`mobile-compat.yaml`）。**这两份也要跟着 `git pull` 更新**，否则页面上拿到的还是上一轮的旧规则——那是「代码改了但订阅没变」最常见的来源：
+
+```bash
+cp mobile.yaml mobile-compat.yaml desktop.yaml desktop-compat.yaml deploy-pages/
+```
+
+然后整个目录推到 Cloudflare Pages，手机订阅地址即 `https://<你的域名>/mobile-warp.yaml`：
 
 ```bash
 npx wrangler pages deploy deploy-pages --project-name=<项目名>
