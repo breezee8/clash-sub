@@ -258,6 +258,26 @@ python scripts/merge_private.py              # 默认 desktop.yaml -> private-de
 
 合并完让客户端重新加载即可（ClashTool 用户：`clash update`）。
 
+### 8. 生成含 WARP 的订阅（本地）
+
+公开订阅里不能有 WARP 节点——它必须写注册私钥。这个脚本在本地把 WARP 注入进去：
+
+```bash
+export WARP_JSON=/path/to/warp.json   # 不给就读仓库根 warp.json
+python scripts/build_warp_sub.py
+```
+
+| 输入（仓库根） | 输出 | 说明 |
+|---|---|---|
+| `mobile.yaml` | `deploy-pages/mobile-warp.yaml` | 手机用，开 TUN |
+| `desktop.yaml` | `deploy-pages/desktop-warp.yaml` | 电脑用，不开 TUN |
+
+读的是仓库根的 `mobile.yaml` / `desktop.yaml`，跑之前先 `git pull`。
+
+脚本做的事：最前面插一个 `☁️ WARP`（`masque`）节点、新建 `☁️ WARP 专用` 分组并挂进 `🚀 节点选择`、给 `🤖 AI 专用` 组补 WARP 兜底；订阅里缺 AI 规则时还会把它们插到 `GEOIP,CN` **之前**（老订阅才需要，新生成的已经有了）。
+
+`deploy-pages/*.yaml` 与 `deploy-pages/.wrangler/` 已在 `.gitignore` 里，别用 `git add -f` 强行加。
+
 ---
 
 ## 环境变量
@@ -265,6 +285,7 @@ python scripts/merge_private.py              # 默认 desktop.yaml -> private-de
 | 变量 | 谁读 | 作用 |
 |---|---|---|
 | `MIHOMO_BIN` | `test_nodes.py` | 指定内核路径，优先级最高 |
+| `WARP_JSON` | `build_warp_sub.py` | WARP 凭证文件位置，默认仓库根 `warp.json` |
 | `GITHUB_RUN_ID` | `fetch_nodes.py` | 写进报告，标记哪次 CI 跑的 |
 | `GITHUB_SHA` | `fetch_nodes.py` | 同上，记录 commit |
 
