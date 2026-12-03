@@ -313,6 +313,19 @@ echo 'MY_SUB_URL=https://example.com/sub' > .env.private
 
 </details>
 
+### 把最新节点合进本机私有订阅
+
+`private-desktop.yaml` 只在本地跑完整流水线时才会重新生成。本地网络测不了速（出站被封、或没装 mihomo）时，它会一直停在旧快照：公开节点慢慢失效，私有节点又舍不得丢。
+
+用 `merge_private.py` 把 CI 已经测好的公开节点合进来，私有节点原样保留：
+
+```bash
+python scripts/merge_private.py --dry-run   # 先看合并结果，不写盘
+python scripts/merge_private.py             # 默认读 desktop.yaml，写 private-desktop.yaml
+```
+
+输出是「公开 + 私有」两份节点、分组结构不变（`💎 我的机场` / `🆓 免费节点` / `🚀 节点选择`），原文件自动备份为 `.bak-时间戳`，写盘前用 `validate_config` 校验。之后让客户端重新加载即可（ClashTool 用户：`clash update`）。
+
 ### 回滚
 
 ```bash
@@ -458,9 +471,10 @@ clash-sub/
 │   ├── runtime.yaml            并发/超时/去重/保留期
 │   ├── score.yaml              评分权重与分级阈值
 │   └── subscriptions.yaml      客户端模板与 publication 门槛
-├── scripts/                  🔧 10 个模块
+├── scripts/                  🔧 11 个模块
 │   ├── fetch_nodes.py          主流程（8 阶段）
 │   ├── validate_configuration.py  配置校验
+│   ├── merge_private.py        公开节点 + 本机私有节点合并
 │   └── ...                     抓取/安全/测速/评分/生成/报告
 ├── tests/                    ✅ 19 个用例（离线）
 │   ├── test_security.py

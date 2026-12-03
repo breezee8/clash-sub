@@ -227,6 +227,37 @@ python scripts/probe_sources.py
 
 只在**挑源**的时候用，日常流水线不调它。
 
+### 7. 合并私有节点（本地私有订阅）
+
+`private-desktop.yaml` 是「私有 + 公开」的合并产物，但它只在本地跑完整流水线时才会重新生成。
+本地网络测不了速时，用这个脚本把 CI 已经测好的公开节点合进来，私有节点（名字带 `💎` 前缀）原样保留：
+
+```bash
+python scripts/merge_private.py --dry-run    # 只看结果，不写盘
+python scripts/merge_private.py              # 默认 desktop.yaml -> private-desktop.yaml
+```
+
+参数：
+
+| 参数 | 默认 | 说明 |
+|---|---|---|
+| `--base` | `./desktop.yaml` | 公开节点来源，本地文件或 http(s) URL |
+| `--keep-private-from` | 与 `--out` 相同 | 从哪个文件里取 💎 私有节点 |
+| `--out` | `./private-desktop.yaml` | 输出路径 |
+| `--tun` | `auto` | `auto` 跟随输出文件现有设置；`on` / `off` 强制 |
+| `--min-nodes` | `10` | 合并后少于这个数就不写盘 |
+| `--dry-run` | — | 只打印，不写盘 |
+| `--no-backup` | — | 不生成 `.bak-时间戳` 备份 |
+
+行为要点：
+
+- 按 `(type, server, port)` 去重，同一个端点只保留公开那条
+- 复用 `generate_subscriptions.build_config()` 重建分组，结构和流水线产物一致
+- 写盘前跑 `validate_config()`，不通过就不动原文件
+- 原子写入（tmp + fsync + replace）
+
+合并完让客户端重新加载即可（ClashTool 用户：`clash update`）。
+
 ---
 
 ## 环境变量
