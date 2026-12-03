@@ -5,7 +5,7 @@
 [![Update Nodes](https://github.com/breezee8/clash-sub/actions/workflows/update-nodes.yml/badge.svg)](https://github.com/breezee8/clash-sub/actions/workflows/update-nodes.yml)
 [![Last Commit](https://img.shields.io/github/last-commit/breezee8/clash-sub?label=最近更新)](https://github.com/breezee8/clash-sub/commits/main)
 [![Stars](https://img.shields.io/github/stars/breezee8/clash-sub)](https://github.com/breezee8/clash-sub/stargazers)
-[![License](https://img.shields.io/github/license/breezee8/clash-sub)](https://github.com/breezee8/clash-sub)
+[![License](https://img.shields.io/github/license/breezee8/clash-sub)](https://github.com/breezee8/clash-sub/blob/main/LICENSE)
 
 > 只发布**真实测试能上网**的节点 · 国内网站走直连不绕路 · 旧地址 `breezee6/clash-sub` 已停用
 
@@ -18,6 +18,7 @@
 | 马上用起来 | [30 秒开始](#-30-秒开始) |
 | 看怎么导入 | [导入步骤](#-导入步骤) |
 | 搞懂它怎么工作 | [工作原理](#-工作原理) |
+| 看现在跑成什么样 | [运行数据](#-运行数据) |
 | 维护这个仓库 | [日常维护](#-日常维护) |
 | 调后端脚本 | [USAGE.md](USAGE.md) |
 | 改配置 | [配置手册](#-配置手册) |
@@ -43,7 +44,11 @@ flowchart TD
 |---|---|
 | 📱 **手机** | `https://cdn.jsdelivr.net/gh/breezee8/clash-sub@main/mobile.yaml` |
 | 💻 **电脑** | `https://cdn.jsdelivr.net/gh/breezee8/clash-sub@main/desktop.yaml` |
+| ⚡ **只要快的** | `https://cdn.jsdelivr.net/gh/breezee8/clash-sub@main/fast.yaml` |
+| 🛡️ **只要稳的** | `https://cdn.jsdelivr.net/gh/breezee8/clash-sub@main/stable.yaml` |
 | 🕰️ **老客户端** | `https://cdn.jsdelivr.net/gh/breezee8/clash-sub@main/mobile-compat.yaml` |
+
+> jsDelivr 偶尔拿不到最新版本，换成 `https://raw.githubusercontent.com/breezee8/clash-sub/main/mobile.yaml` 即可。
 
 ---
 
@@ -103,12 +108,14 @@ flowchart TD
 |---|---|---|
 | `mobile.yaml` | 全部合格节点 + TUN | 📱 手机 |
 | `desktop.yaml` | 全部合格节点，不开 TUN | 💻 电脑 |
-| `fast.yaml` | 只要延迟 ≤300ms 的 | ⚡ 追求速度 |
-| `stable.yaml` | 只要成功率 100% 的 | 🛡️ 追求稳定 |
+| `fast.yaml` | 评分 ≥70 且延迟 ≤300ms | ⚡ 追求速度 |
+| `stable.yaml` | 成功率 100% 且评分达标 | 🛡️ 追求稳定 |
 | `mobile-compat.yaml` | 只保留老协议 + TUN | 🕰️ 老客户端 |
 | `desktop-compat.yaml` | 只保留老协议，不开 TUN | 🕰️ 老客户端 |
 
-具体节点数以 [REPORT.md](REPORT.md) 为准（每次运行都变，文档不写死数字）。
+具体节点数以 [REPORT.md](REPORT.md) 为准 —— 每轮都变，本文档不写死数字。
+
+`fast` / `stable` 是**精选**：节点不够时会保留上一版并在报告里标明，不会拿全量冒充精选。
 
 ---
 
@@ -116,10 +123,10 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    Start(["⏰ 每 6 小时自动触发"]) --> Fetch["🔍 抓取 10 个公开源<br/>约 3000 个候选"]
+    Start(["⏰ 每 6 小时自动触发"]) --> Fetch["🔍 抓取 9 个公开源<br/>约 3000 个候选"]
     Fetch --> Dedupe["♻️ 去重<br/>凭证指纹 + 传输指纹"]
     Dedupe --> Sec{"🛡️ 安全检查<br/>协议白名单 / 强制 TLS<br/>拦内网 / 防 DNS 重绑定"}
-    Sec -->|"拒绝约 13%"| Drop(["🗑️ 丢弃"])
+    Sec -->|"拒绝约 5%"| Drop(["🗑️ 丢弃"])
     Sec -->|"通过"| TCP["📡 TCP 预筛<br/>只筛 TCP 协议"]
     TCP --> Test["🔬 四层真实测试"]
     Test --> Score["📊 评分排序"]
@@ -152,7 +159,7 @@ flowchart LR
     style OK fill:#d4edda,stroke:#28a745
 ```
 
-**关键点：** 很多免费订阅把「端口能连」的全发出来，实际可用率很低。这里只发**真正跑通第 3 层**的。
+**关键点：** 很多免费订阅把「端口能连」的全发出来，实际可用率很低。这里只发**真正跑通第 3 层**的。四层是分开统计的，`latency_ms` 有值不代表能用。
 
 ### 评分怎么算
 
@@ -164,19 +171,45 @@ pie title 综合得分权重
     "历史在线率" : 10
 ```
 
+| 项 | 满分线 | 零分线 | 说明 |
+|---|---|---|---|
+| 延迟 | ≤50ms | ≥1500ms | 对数衰减，低延迟区间更敏感 |
+| 速度 | ≥20Mbps | ≤0.5Mbps | 对数衰减 |
+| 成功率 | 1.0 | 0 | 探针成功率 |
+| 历史在线率 | — | — | 首次出现的节点给 50 分中性值 |
+
+分级：`fast` 需评分 ≥70 且延迟 ≤300ms；`stable` 需评分 ≥55 且成功率 100%。**没测到真实请求的节点不给分级**（落在 `pool`），不会进精选订阅。
+
 ### 发布是整批事务
 
-```mermaid
-flowchart TD
-    A["生成 mobile / desktop<br/>mobile-compat / desktop-compat"] --> B{"4 份全部成功？"}
-    B -->|"是"| C["✅ 整批写入"]
-    B -->|"否"| D["❌ 一个都不写<br/>保留上一版"]
+四份必需订阅（mobile / desktop / 两份 compat）**要么全写、要么全不写**。任何一份生成失败就整批回滚、保留上一版，避免出现「主订阅已更新、兼容版还是旧节点」的混搭状态。
 
-    style C fill:#d4edda,stroke:#28a745
-    style D fill:#f8d7da,stroke:#dc3545
-```
+两道门槛，都在配置里：
 
-避免出现「主订阅已更新、兼容版还是旧节点」的混搭状态。
+| 门槛 | 位置 | 默认值 | 作用 |
+|---|---|---|---|
+| 整体发布 | `security.yaml` → `publish.min_publish_nodes` | 15 | 合格节点少于这个数，整轮不发布 |
+| 保留比例 | `security.yaml` → `publish.min_retain_ratio` | 0.3 | 比上轮掉太多就跳过，防止源大面积失效时把订阅写空 |
+| 单份订阅 | `subscriptions.yaml` → `publication.min_optional_nodes` | 10 | 某一份订阅节点不足时单独跳过（CI 读同一个值） |
+
+---
+
+## 📊 运行数据
+
+每轮结束后写进 [REPORT.md](REPORT.md) 和 [docs/index.html](docs/index.html)（可挂 Pages 当监控页）。最近一轮（2026-12-03 16:08 北京时间）：
+
+| 阶段 | 数量 | 占候选 |
+|---|---|---|
+| 候选（9 个源） | 3185 | 100% |
+| 安全通过 | 3011 | 95% |
+| TCP 可达 | 696 | 22% |
+| 协议握手成功 | 139 | 4.4% |
+| 代理真的能上网 | 139 | 4.4% |
+| 测速成功 | 138 | 4.3% |
+
+延迟中位数 131ms（最小 18ms，最大 2236ms），协议分布 vmess 20 / ss 67 / vless 33 / trojan 1 / socks5 15 / http 3。
+
+**更新节奏**：`cron: 0 */6 * * *`（UTC），对应北京时间 08:00 / 14:00 / 20:00 / 02:00。GitHub 免费 runner 有排队延迟，实际提交时间通常比整点晚 1~2 小时，属于正常现象。
 
 ---
 
@@ -184,26 +217,26 @@ flowchart TD
 
 ### 正常情况下什么都不用做
 
-定时任务每 6 小时自动跑：**2:00 / 8:00 / 14:00 / 20:00**（北京时间）
+定时任务每 6 小时自动跑，跑完自己 commit。想看它有没有在跑：
+
+```bash
+# 最近几次自动提交（有 auto: refresh nodes 就是在跑）
+git log --oneline -8
+
+# 最近一轮的完整结果
+curl -s https://raw.githubusercontent.com/breezee8/clash-sub/main/REPORT.json
+```
 
 ### 手动跑一次
 
-```mermaid
-flowchart LR
-    A["打开 Actions"] --> B["点 Update Nodes"] --> C["Run workflow"] --> D["选 main"] --> E["绿色按钮"] --> F["等 5~10 分钟"]
-```
-
-> 想只看结果不提交？把 `dry_run` 填 `true`。
+Actions → `Update Nodes` → `Run workflow` → 选 `main` → 绿色按钮 → 等 5~10 分钟。
+只想看结果不提交？把 `dry_run` 填 `true`。
 
 ### 改配置
 
-```mermaid
-flowchart LR
-    A["改 config/*.yaml"] --> B["python scripts/validate_configuration.py"] --> C{"通过？"}
-    C -->|"是"| D["提交，等下次运行"]
-    C -->|"否"| E["按报错改回来"]
-
-    style C fill:#fff3cd,stroke:#d39e00
+```bash
+# 改 config/*.yaml → 校验 → 提交，等下一轮生效
+python scripts/validate_configuration.py
 ```
 
 **⚠️ 不要手改根目录的 `*.yaml`** —— 那些是自动生成的，下次运行就被覆盖。
@@ -211,16 +244,61 @@ flowchart LR
 ### 本地跑一遍
 
 ```bash
-pip install -r requirements.txt
+git clone https://github.com/breezee8/clash-sub.git
+cd clash-sub
+pip install -r requirements.txt              # 只有 PyYAML
 
-python scripts/validate_configuration.py    # 先校验配置
-python tests/run_all.py                     # 跑单元测试
+python scripts/validate_configuration.py    # 离线自检，改完配置先跑这个
+python tests/run_all.py                     # 19 个用例，不联网
 
 python scripts/fetch_nodes.py               # 完整流程（需要 mihomo）
 python scripts/fetch_nodes.py --no-proxy-test   # 只抓取分析，不发布
 ```
 
-每个脚本的参数、环境变量、单独调用方式 → **[后端调用手册 USAGE.md](USAGE.md)**
+<details>
+<summary><b>mihomo 内核怎么放（Windows 特别注意）</b></summary>
+
+内核查找顺序：`$MIHOMO_BIN` → PATH 里的 `mihomo` → `bin/mihomo` → `bin/mihomo-windows-amd64-compatible.exe`。
+
+```powershell
+# Windows
+$ver = "1.19.24"
+curl.exe -L -o bin\m.exe "https://github.com/MetaCubeX/mihomo/releases/download/v$ver/mihomo-windows-amd64-compatible-v$ver.zip"
+Expand-Archive bin\m.exe -DestinationPath bin -Force
+Rename-Item bin\mihomo-windows-amd64-compatible-v$ver.exe mihomo-windows-amd64-compatible.exe
+$env:MIHOMO_BIN = "$PWD\bin\mihomo-windows-amd64-compatible.exe"
+```
+
+> ⚠️ **不要命名成 `bin/mihomo.exe`** —— 代码不认这个名字。放错的后果不是报错，而是「未找到 mihomo → 仅分析不发布」，你会误以为今天节点质量差。
+>
+> 跑 `mihomo -t` 校验生成的订阅还需要 `geoip.metadb` / `geosite.dat`，一起放进 `bin/`。
+
+</details>
+
+<details>
+<summary><b>私有源怎么配（不上传到公开仓库）</b></summary>
+
+地址不要写进仓库，用 `url_env` 指向环境变量：
+
+```yaml
+# config/sources.yaml
+- id: myairport
+  name: 我的机场
+  url_env: MY_SUB_URL     # 从环境变量读，不落盘
+  private: true           # 必须标，否则会被当公开源发布
+  enabled: true
+  format: auto
+```
+
+变量写在仓库根目录的 **`.env.private`**（不是 `.env`，也不是 `security.yaml`），或者直接设环境变量：
+
+```bash
+echo 'MY_SUB_URL=https://example.com/sub' > .env.private
+```
+
+`private: true` 的节点只进本地生成的 `private-desktop.yaml` / `private-mobile.yaml`，这两个文件已在 `.gitignore` 里，不会上传。`validate_configuration.py` 会检查「私有源配了明文 url」这种泄露。
+
+</details>
 
 ### 回滚
 
@@ -235,15 +313,15 @@ git push
 
 ## ⚙️ 配置手册
 
-所有可调参数都在 `config/` 目录。
+所有可调参数都在 `config/` 目录，改完都要跑 `validate_configuration.py`。
 
 | 想改什么 | 文件 | 关键项 |
 |---|---|---|
-| 抓哪些节点站 | `sources.yaml` | `sources[].enabled` |
-| 安全规则 | `security.yaml` | `allowed_protocols`、`forced_values` |
+| 抓哪些节点站 | `sources.yaml` | `sources[].enabled`、`url_env` |
+| 安全规则 | `security.yaml` | `allowed_protocols`、`forced_values`、`publish.min_publish_nodes` |
 | 并发和超时 | `runtime.yaml` | `fetch.timeout`、`proxy_test.max_workers` |
 | 评分和分级 | `score.yaml` | `weights`、`benchmark`、`tiers` |
-| 客户端配置 | `subscriptions.yaml` | `client`、`dns`、`rules_prepend` |
+| 客户端配置 | `subscriptions.yaml` | `client`、`dns`、`rules_prepend`、`publication` |
 
 <details>
 <summary><b>加一个节点源（点击展开）</b></summary>
@@ -270,8 +348,10 @@ git push
 ✗ 数字越界        端口写成 80
 ✗ 权重之和不对    四项加起来不是 1.0
 ✗ 私有源泄露      地址直接写在 url 里（应该用 url_env）
-✗ 规则指向不存在   rules_prepend 指向了没有的分组
+✗ 规则指向不存在  rules_prepend 指向了没有的分组
 ```
+
+注意：它只校验**已知键**的类型和范围。写了个全新但拼错的键，可能放过。
 </details>
 
 ---
@@ -301,7 +381,9 @@ flowchart TD
 | `below_min_publish` | 合格节点太少 | 正常保护，等下一轮或加源 |
 | `retain_ratio_too_low` | 比上轮掉太多 | 检查是不是源大面积挂了 |
 | `publish_not_committed` | 必需订阅没生成全 | 看日志里哪份失败 |
-| `analysis_only` | 没找到 mihomo | 检查下载步骤 |
+| `analysis_only` | 没找到 mihomo | 检查下载步骤 / 内核文件名 |
+
+本地跑出 `analysis_only` 八成是内核文件名不对，见上面「mihomo 内核怎么放」。
 </details>
 
 <details>
@@ -322,7 +404,8 @@ https://purge.jsdelivr.net/gh/breezee8/clash-sub@main/mobile.yaml
 |---|---|
 | 强制校验证书 | `skip-cert-verify` 一律改回 `false`，证书不对就拒绝 |
 | 拒收可疑配置 | 带 SIP003 插件的 ss、SNI 写 IP 的节点，直接丢 |
-| 拦截内网地址 | 环回、私网、保留地址全部拒绝 |
+| 拦截内网地址 | 环回、私网、保留地址、CGNAT 全部拒绝 |
+| 字段白名单 | 只保留已知字段，`x-toolall-mihomo` 之类透传字段一律丢弃 |
 | 不泄露凭证 | 报告和历史里只有脱敏指纹，没有密码/UUID |
 
 ### ⚠️ 做不到
@@ -353,22 +436,33 @@ https://purge.jsdelivr.net/gh/breezee8/clash-sub@main/mobile.yaml
 ```
 clash-sub/
 ├── README.md                 ← 你在看的这个
-├── ARCHITECTURE.md           流程原理
-├── REPORT.md / REPORT.json   最近一次运行报告
+├── ARCHITECTURE.md           流程原理（给改代码的人）
+├── USAGE.md                  后端脚本调用手册
+├── REPORT.md / REPORT.json   最近一次运行报告（每轮生成）
 ├── config/                   ⚙️ 所有可调参数（改这里）
 │   ├── sources.yaml            抓哪些站
-│   ├── security.yaml           安全规则
-│   ├── runtime.yaml            并发/超时
-│   ├── score.yaml              评分权重与分级
-│   └── subscriptions.yaml      客户端配置模板
-├── scripts/                  🔧 9 个模块
-│   ├── fetch_nodes.py          主流程
+│   ├── security.yaml           安全规则与发布门槛
+│   ├── runtime.yaml            并发/超时/去重/保留期
+│   ├── score.yaml              评分权重与分级阈值
+│   └── subscriptions.yaml      客户端模板与 publication 门槛
+├── scripts/                  🔧 10 个模块
+│   ├── fetch_nodes.py          主流程（8 阶段）
 │   ├── validate_configuration.py  配置校验
-│   └── ...
-├── tests/                    ✅ 单元测试
-├── docs/                     📊 监控页面
+│   └── ...                     抓取/安全/测速/评分/生成/报告
+├── tests/                    ✅ 19 个用例（离线）
+│   ├── test_security.py
+│   ├── test_pipeline.py
+│   └── run_all.py
+├── docs/
+│   ├── index.html              监控页（读 REPORT.json）
+│   ├── REPORT.json             页面数据（每轮生成）
+│   └── 手机局域网连mihomo面板-大白话版.md
+├── data/                     来源健康与节点历史（每轮生成）
+├── .github/workflows/update-nodes.yml   定时任务
 └── *.yaml                    📦 6 份订阅（自动生成，别手改）
 ```
+
+`private-*.yaml`、`.env.private`、`bin/`、`live.yaml` 都在 `.gitignore` 里，不会上传。
 
 ---
 
