@@ -1,4 +1,4 @@
-# 自动生成 | mobile.yaml | 节点数 203 | 更新时间 2026-12-06 00:42 UTC
+# 自动生成 | mobile.yaml | 节点数 186 | 更新时间 2026-12-06 06:56 UTC
 mixed-port: 7890
 allow-lan: false
 mode: rule
@@ -32,127 +32,30 @@ dns:
   - '*.lencr.org'
   - lencr.org
 proxies:
-- name: 001-vless-104.26.13.31
+- name: 001-vless-www.visa.com
   network: ws
-  port: 8080
-  server: 104.26.13.31
-  servername: ip.sb
-  tls: false
-  type: vless
-  uuid: 3e06b1db-2efb-446e-ba2d-68850dfd2f9d
-  ws-opts:
-    headers:
-      Host: bdfba-cool-tree-b580.v8fz4kbv.workers.dev
-    path: /
-  skip-cert-verify: false
-  _fp: c3d0915f7418
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 14
-  download_mbps: 8.16
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:43Z'
-  failure_reason: ''
-- client-fingerprint: random
-  name: 002-vless-144.34.171.49
-  network: ws
-  port: 443
-  server: 144.34.171.49
-  servername: vpn.pokertool.site
+  port: 2083
+  server: www.visa.com
+  servername: v4-77j.pages.dev
   tls: true
   type: vless
-  uuid: 9e8ad642-c786-489a-b9b1-22379821fce8
+  uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
   ws-opts:
     headers:
-      Host: vpn.pokertool.site
-    path: /ws-70a22f9c78d4cfa9
+      Host: v4-77j.pages.dev
+    path: /fp=chrome
   skip-cert-verify: false
-  _fp: a0f01555b98f
+  _fp: 4ae4b0f190af
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 9
-  download_mbps: 7.74
+  latency_ms: 13
+  download_mbps: 8.27
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:40:05Z'
+  tested_at: '2026-12-06T06:54:32Z'
   failure_reason: ''
-- name: 003-vless-104.18.109.147
-  network: ws
-  port: 2052
-  server: 104.18.109.147
-  tls: false
-  type: vless
-  uuid: c29d39bd-92a4-45db-bb61-56013998617c
-  ws-opts:
-    headers:
-      Host: www.speedtest.net.www.1google.com.bing.com.visa.com.tls.xv98.ip-ddns.com
-    path: /Telegram-XV2ry2?ed=2048
-  skip-cert-verify: false
-  _fp: 85a87635e15d
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 15
-  download_mbps: 9.64
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:41Z'
-  failure_reason: ''
-- type: vmess
-  name: 004-vmess-188.114.99.137
-  server: 188.114.99.137
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  cipher: auto
-  alterId: 0
-  tls: true
-  servername: guanwang.awsno.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-  skip-cert-verify: false
-  _fp: e37e43c8e76c
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 22
-  download_mbps: 7.48
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:08Z'
-  failure_reason: ''
-- type: vmess
-  name: 005-vmess-www.shopify.com
-  server: www.shopify.com
-  port: 443
-  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
-  cipher: auto
-  alterId: 0
-  tls: true
-  servername: guanwang.awsno.com
-  network: ws
-  ws-opts:
-    path: /hls/cctv5phd.m3u8
-    headers:
-      Host: guanwang.awsno.com
-  skip-cert-verify: false
-  _fp: 8d6cdb78a859
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 51
-  download_mbps: 6.98
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:07Z'
-  failure_reason: ''
-- name: 006-vless-kozel.cc.cd
+- name: 002-vless-kozel.cc.cd
   network: ws
   port: 443
   server: kozel.cc.cd
@@ -169,33 +72,14 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 13
-  download_mbps: 5.51
+  latency_ms: 11
+  download_mbps: 7.14
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:38:43Z'
-  failure_reason: ''
-- name: 007-http-fan.365747.xyz
-  password: 'null'
-  port: 443
-  server: fan.365747.xyz
-  skip-cert-verify: false
-  sni: fan.365747.xyz
-  tls: true
-  type: http
-  username: 'null'
-  _fp: 5d5a9e276bcf
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 19
-  download_mbps: 5.08
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:36:52Z'
+  tested_at: '2026-12-06T06:52:41Z'
   failure_reason: ''
 - client-fingerprint: chrome
-  name: 008-vless-kozel.cc.cd
+  name: 003-vless-kozel.cc.cd
   network: ws
   port: 443
   server: kozel.cc.cd
@@ -212,82 +96,172 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 17
-  download_mbps: 5.15
+  latency_ms: 8
+  download_mbps: 6.97
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:38:42Z'
+  tested_at: '2026-12-06T06:52:40Z'
   failure_reason: ''
-- name: 009-vless-www.gov.se
+- name: 004-trojan-104.18.35.86
   network: ws
-  port: 8080
-  server: www.gov.se
-  servername: www.gov.se
-  tls: false
-  type: vless
-  uuid: 989d58b8-d2ea-4d28-b5ff-0f3cd078f2cf
-  ws-opts:
-    headers:
-      Host: sdf23g-billowing-moon-348e.mzm468gc.workers.dev
-    path: /
+  password: '123456'
+  port: 2096
+  server: 104.18.35.86
   skip-cert-verify: false
-  _fp: 1ea6444101ae
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 12
-  download_mbps: 6.32
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:42Z'
-  failure_reason: ''
-- name: 010-vless-172.67.74.177
-  network: ws
-  port: 2083
-  server: 172.67.74.177
-  servername: edge.yzkvm.top
-  tls: true
-  type: vless
-  uuid: bba95b1f-f48c-454b-897b-a6c6bc307df1
-  ws-opts:
-    headers:
-      Host: edge.yzkvm.top
-    path: /fp=chrome
-  skip-cert-verify: false
-  _fp: eccf32414ea6
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 16
-  download_mbps: 5.01
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:03Z'
-  failure_reason: ''
-- name: 011-trojan-www.wto.org
-  network: ws
-  password: ec1fa47d-4eac-4b3f-8cae-4a2982d43e2f
-  port: 8443
-  server: www.wto.org
-  skip-cert-verify: false
-  sni: jiangjc.pages.dev
+  sni: 321dfbc6.uir-9i6.pages.dev
   type: trojan
   ws-opts:
     headers:
-      Host: jiangjc.pages.dev
+      Host: 321dfbc6.uir-9i6.pages.dev
     path: /
-  _fp: d639f8ba005a
+  _fp: 3079ae779f7e
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 13
-  download_mbps: 6.48
+  latency_ms: 9
+  download_mbps: 3.58
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:39:33Z'
+  tested_at: '2026-12-06T06:54:46Z'
+  failure_reason: ''
+- client-fingerprint: random
+  name: 005-vless-144.34.171.49
+  network: ws
+  port: 443
+  server: 144.34.171.49
+  servername: vpn.pokertool.site
+  tls: true
+  type: vless
+  uuid: 9e8ad642-c786-489a-b9b1-22379821fce8
+  ws-opts:
+    headers:
+      Host: vpn.pokertool.site
+    path: /ws-70a22f9c78d4cfa9
+  skip-cert-verify: false
+  _fp: a0f01555b98f
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 31
+  download_mbps: 2.79
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:32Z'
+  failure_reason: ''
+- name: 006-trojan-141.98.41.80
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: 141.98.41.80
+  skip-cert-verify: false
+  sni: uuu-2-8uuu.ccc3cosmo.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: uuu-2-8uuu.ccc3cosmo.top
+    path: /images
+  _fp: 86052650d767
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 35
+  download_mbps: 2.73
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:53:04Z'
+  failure_reason: ''
+- name: 007-trojan-132.243.28.205
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: 132.243.28.205
+  skip-cert-verify: false
+  sni: uuu-2-8uuu.ccc3cosmo.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: uuu-2-8uuu.ccc3cosmo.top
+    path: /images
+  _fp: 3d05dffce3c5
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 38
+  download_mbps: 2.56
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:04Z'
+  failure_reason: ''
+- name: 008-trojan-172.86.126.128
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: 172.86.126.128
+  skip-cert-verify: false
+  sni: uuu-2-8uuu.ccc3cosmo.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: uuu-2-8uuu.ccc3cosmo.top
+    path: /images
+  _fp: 32aff09fb39f
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 36
+  download_mbps: 2.54
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:53:16Z'
+  failure_reason: ''
+- name: 009-trojan-44tgt5.cloudflare.182682.xyz
+  server: 44tgt5.cloudflare.182682.xyz
+  port: 443
+  type: trojan
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  sni: uuu-2-8uuu.ccc3cosmo.top
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /images
+    headers:
+      Host: uuu-2-8uuu.ccc3cosmo.top
+  udp: true
+  _fp: 06dcd9eef1b9
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 34
+  download_mbps: 2.49
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:53Z'
+  failure_reason: ''
+- name: 010-vmess-38.110.1.246
+  type: vmess
+  network: tcp
+  server: 38.110.1.246
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  udp: true
+  alterId: 0
+  cipher: auto
+  skip-cert-verify: false
+  _fp: d14f30150c6d
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 73
+  download_mbps: 6.34
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:07Z'
   failure_reason: ''
 - type: vmess
-  name: 012-vmess-104.18.42.163
+  name: 011-vmess-104.18.42.163
   server: 104.18.42.163
   port: 443
   uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
@@ -306,15 +280,246 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 21
-  download_mbps: 5.08
+  latency_ms: 37
+  download_mbps: 2.04
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:38:08Z'
+  tested_at: '2026-12-06T06:52:04Z'
+  failure_reason: ''
+- name: 012-http-brd.superproxy.io
+  password: zy2hmqcbqn3e
+  port: 44445
+  server: brd.superproxy.io
+  skip-cert-verify: false
+  tls: true
+  type: http
+  username: brd-customer-hl_2001fd84-zone-isp_proxy1-ip-158.46.197.241
+  _fp: 50322b37fa2f
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 31
+  download_mbps: 1.79
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:56:46Z'
+  failure_reason: ''
+- name: 013-trojan-141.98.41.29
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: 141.98.41.29
+  skip-cert-verify: false
+  sni: uuu-2-8uuu.ccc3cosmo.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: uuu-2-8uuu.ccc3cosmo.top
+    path: /images
+  _fp: 645db6758ecb
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 38
+  download_mbps: 1.8
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:53:11Z'
   failure_reason: ''
 - type: vmess
-  name: 013-vmess-172.64.145.93
-  server: 172.64.145.93
+  name: 014-vmess-188.114.99.137
+  server: 188.114.99.137
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  cipher: auto
+  alterId: 0
+  tls: true
+  servername: guanwang.awsno.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+  skip-cert-verify: false
+  _fp: e37e43c8e76c
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 47
+  download_mbps: 1.86
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:03Z'
+  failure_reason: ''
+- name: 015-http-brd.superproxy.io
+  password: d0rfia3gczd6
+  port: 44445
+  server: brd.superproxy.io
+  skip-cert-verify: false
+  tls: true
+  type: http
+  username: brd-customer-hl_9221adb1-zone-isp_proxy1-ip-31.204.22.113
+  _fp: 8bf51e2c550d
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 31
+  download_mbps: 1.65
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:56:43Z'
+  failure_reason: ''
+- name: 016-http-brd.superproxy.io
+  password: lloe5qsu194c
+  port: 44445
+  server: brd.superproxy.io
+  skip-cert-verify: false
+  tls: true
+  type: http
+  username: brd-customer-hl_e5e77144-zone-isp_proxy1-ip-92.112.88.166
+  _fp: e4a22bc034e2
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 26
+  download_mbps: 1.67
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:50:43Z'
+  failure_reason: ''
+- name: 017-http-brd.superproxy.io
+  password: 9p27ahf20ga4
+  port: 44445
+  server: brd.superproxy.io
+  skip-cert-verify: false
+  tls: true
+  type: http
+  username: brd-customer-hl_f9afca3e-zone-isp_proxy1-ip-31.204.24.222
+  _fp: db20eadf0799
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 26
+  download_mbps: 1.67
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:50:49Z'
+  failure_reason: ''
+- name: 018-vmess-129.146.143.80
+  type: vmess
+  network: tcp
+  server: 129.146.143.80
+  port: 48111
+  uuid: d4603cc2-e0ee-4651-83f5-1db5b7168177
+  tls: false
+  alterId: 0
+  cipher: auto
+  skip-cert-verify: false
+  _fp: 9b2e1938a014
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 60
+  download_mbps: 2.75
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:50:55Z'
+  failure_reason: ''
+- name: 019-http-brd.superproxy.io
+  password: 8h8yiwjh7k1k
+  port: 44445
+  server: brd.superproxy.io
+  skip-cert-verify: false
+  tls: true
+  type: http
+  username: brd-customer-hl_13d646af-zone-isp_proxy1-ip-176.100.139.152
+  _fp: 91e5e9e6e3ef
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 31
+  download_mbps: 1.63
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:50:41Z'
+  failure_reason: ''
+- name: 020-http-brd.superproxy.io
+  password: 8ad5eunh3y35
+  port: 44445
+  server: brd.superproxy.io
+  skip-cert-verify: false
+  tls: true
+  type: http
+  username: brd-customer-hl_73a5da09-zone-isp_proxy2-ip-31.204.22.93
+  _fp: f509ea9ddb5e
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 26
+  download_mbps: 1.6
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:56:45Z'
+  failure_reason: ''
+- name: 021-http-brd.superproxy.io
+  password: vao32zc16ysw
+  port: 44445
+  server: brd.superproxy.io
+  skip-cert-verify: false
+  tls: true
+  type: http
+  username: brd-customer-hl_151cd310-zone-isp_proxy1-ip-31.105.180.68
+  _fp: e4c2cd71d25b
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 28
+  download_mbps: 1.59
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:50:52Z'
+  failure_reason: ''
+- name: 022-http-brd.superproxy.io
+  password: wxm83mqupmpl
+  port: 44445
+  server: brd.superproxy.io
+  skip-cert-verify: false
+  tls: true
+  type: http
+  username: brd-customer-hl_4f3e0f76-zone-isp_proxy1-ip-72.56.164.160
+  _fp: 57b1858173a1
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 25
+  download_mbps: 1.57
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:56:48Z'
+  failure_reason: ''
+- name: 023-http-brd.superproxy.io
+  password: 8ajed28p064z
+  port: 44445
+  server: brd.superproxy.io
+  skip-cert-verify: false
+  tls: true
+  type: http
+  username: brd-customer-hl_e2492c71-zone-isp_proxy1-ip-178.171.23.238
+  _fp: 4bd63c8aa554
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 38
+  download_mbps: 1.56
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:50:44Z'
+  failure_reason: ''
+- type: vmess
+  name: 024-vmess-www.shopify.com
+  server: www.shopify.com
   port: 443
   uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
   cipher: auto
@@ -327,40 +532,57 @@ proxies:
     headers:
       Host: guanwang.awsno.com
   skip-cert-verify: false
-  _fp: cfc03707c200
+  _fp: 8d6cdb78a859
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 20
-  download_mbps: 5.02
+  latency_ms: 72
+  download_mbps: 3.59
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:38:09Z'
+  tested_at: '2026-12-06T06:52:02Z'
   failure_reason: ''
-- name: 014-trojan-23.227.38.99
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: 23.227.38.99
-  skip-cert-verify: false
-  sni: uuu-2-8uuu.ccc3cosmo.top
-  type: trojan
+- name: 025-vmess-84.17.41.2
+  type: vmess
+  network: tcp
+  server: 84.17.41.2
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
   udp: true
-  ws-opts:
-    headers:
-      Host: uuu-2-8uuu.ccc3cosmo.top
-    path: /images
-  _fp: 8a6ce9cd54d5
+  alterId: 0
+  cipher: auto
+  skip-cert-verify: false
+  _fp: 631c9f85ee88
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 20
-  download_mbps: 4.66
+  latency_ms: 56
+  download_mbps: 2.22
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:39:37Z'
+  tested_at: '2026-12-06T06:50:46Z'
   failure_reason: ''
-- name: 015-vmess-134.195.196.211
+- name: 026-vmess-23.162.200.198
+  type: vmess
+  network: tcp
+  server: 23.162.200.198
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  tls: false
+  alterId: 0
+  cipher: auto
+  skip-cert-verify: false
+  _fp: dffab84b78d6
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 56
+  download_mbps: 1.97
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:50:57Z'
+  failure_reason: ''
+- name: 027-vmess-134.195.196.211
   type: vmess
   network: tcp
   server: 134.195.196.211
@@ -374,14 +596,14 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 61
-  download_mbps: 8.73
+  latency_ms: 57
+  download_mbps: 2.11
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:37:10Z'
+  tested_at: '2026-12-06T06:51:06Z'
   failure_reason: ''
 - type: vmess
-  name: 016-vmess-172.67.190.164
+  name: 028-vmess-172.67.190.164
   server: 172.67.190.164
   port: 443
   uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
@@ -400,146 +622,103 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 16
-  download_mbps: 4.74
+  latency_ms: 37
+  download_mbps: 1.22
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:38:10Z'
+  tested_at: '2026-12-06T06:52:13Z'
   failure_reason: ''
-- name: 017-vless-www.visa.com
-  network: ws
-  port: 2083
-  server: www.visa.com
-  servername: v4-77j.pages.dev
-  tls: true
-  type: vless
-  uuid: bf14dc50-e9f2-49fd-8642-620446edeafb
-  ws-opts:
-    headers:
-      Host: v4-77j.pages.dev
-    path: /fp=chrome
-  skip-cert-verify: false
-  _fp: 4ae4b0f190af
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 16
-  download_mbps: 3.68
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:04Z'
-  failure_reason: ''
-- client-fingerprint: chrome
-  name: 018-vless-162.159.152.4
-  network: ws
-  port: 443
-  server: 162.159.152.4
-  servername: rAyAn-007.mAxImA.DpDnS.OrG
-  skip-cert-verify: false
-  tls: true
-  type: vless
-  uuid: f2a73750-3087-48ff-a763-1348c15dce68
-  ws-opts:
-    headers:
-      Host: rAyAn-007.mAxImA.DpDnS.OrG
-    path: /
-  _fp: b8aff3f36e9a
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 13
-  download_mbps: 6.86
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:03Z'
-  failure_reason: ''
-- name: 019-trojan-44tgt5.cloudflare.182682.xyz
-  server: 44tgt5.cloudflare.182682.xyz
-  port: 443
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: uuu-2-8uuu.ccc3cosmo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-    headers:
-      Host: uuu-2-8uuu.ccc3cosmo.top
-  udp: true
-  _fp: 06dcd9eef1b9
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 25
-  download_mbps: 6.23
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:58Z'
-  failure_reason: ''
-- name: 020-trojan-132.243.28.205
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: 132.243.28.205
-  skip-cert-verify: false
-  sni: uuu-2-8uuu.ccc3cosmo.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: uuu-2-8uuu.ccc3cosmo.top
-    path: /images
-  _fp: 3d05dffce3c5
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 17
-  download_mbps: 5.97
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:41:00Z'
-  failure_reason: ''
-- name: 021-vmess-67.220.95.3
+- name: 029-vmess-67.220.85.46
   type: vmess
   network: tcp
-  server: 67.220.95.3
+  server: 67.220.85.46
   port: 18000
   uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  tls: false
+  udp: true
   alterId: 0
   cipher: aes-128-gcm
   skip-cert-verify: false
-  _fp: 0a095123bba2
+  _fp: 58d4d432e7c4
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 52
-  download_mbps: 2.4
+  latency_ms: 63
+  download_mbps: 2.05
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:37:03Z'
+  tested_at: '2026-12-06T06:50:56Z'
   failure_reason: ''
-- name: 022-vmess-38.110.1.246
-  type: vmess
-  network: tcp
-  server: 38.110.1.246
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  udp: true
-  alterId: 0
+- type: vmess
+  name: 030-vmess-172.64.145.93
+  server: 172.64.145.93
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
   cipher: auto
+  alterId: 0
+  tls: true
+  servername: guanwang.awsno.com
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
   skip-cert-verify: false
-  _fp: d14f30150c6d
+  _fp: cfc03707c200
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 51
-  download_mbps: 2.25
+  latency_ms: 50
+  download_mbps: 1.01
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:37:12Z'
+  tested_at: '2026-12-06T06:52:06Z'
   failure_reason: ''
-- name: 023-vless-104.21.87.20
+- cipher: aes-256-gcm
+  name: 031-ss-51.222.136.236
+  password: kDWvXYZoTBcGkC4
+  port: 8882
+  server: 51.222.136.236
+  type: ss
+  skip-cert-verify: false
+  _fp: 49dcaf920f0c
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 67
+  download_mbps: 1.72
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:55:10Z'
+  failure_reason: ''
+- alterId: '0'
+  cipher: auto
+  http-opts:
+    headers:
+      Host:
+      - down-cdn.dingtalk.com
+    path:
+    - /x
+  name: 032-vmess-172.245.106.236
+  network: http
+  port: 23567
+  server: 172.245.106.236
+  skip-cert-verify: false
+  tls: false
+  type: vmess
+  udp: true
+  uuid: 94b804fa-f7f0-4105-9544-ec667c876bee
+  xudp: true
+  _fp: 65e2f39f5358
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 72
+  download_mbps: 1.69
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:55:27Z'
+  failure_reason: ''
+- name: 033-vless-104.21.87.20
   server: 104.21.87.20
   port: 2083
   type: vless
@@ -560,99 +739,13 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 15
-  download_mbps: 4.27
+  latency_ms: 73
+  download_mbps: 1.38
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:38:55Z'
+  tested_at: '2026-12-06T06:52:33Z'
   failure_reason: ''
-- name: 024-trojan-172.86.126.128
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: 172.86.126.128
-  skip-cert-verify: false
-  sni: uuu-2-8uuu.ccc3cosmo.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: uuu-2-8uuu.ccc3cosmo.top
-    path: /images
-  _fp: 32aff09fb39f
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 18
-  download_mbps: 4.08
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:03Z'
-  failure_reason: ''
-- name: 025-vmess-129.146.143.80
-  type: vmess
-  network: tcp
-  server: 129.146.143.80
-  port: 48111
-  uuid: d4603cc2-e0ee-4651-83f5-1db5b7168177
-  tls: false
-  alterId: 0
-  cipher: auto
-  skip-cert-verify: false
-  _fp: 9b2e1938a014
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 57
-  download_mbps: 2.44
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:00Z'
-  failure_reason: ''
-- name: 026-vmess-67.220.85.46
-  type: vmess
-  network: tcp
-  server: 67.220.85.46
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  udp: true
-  alterId: 0
-  cipher: aes-128-gcm
-  skip-cert-verify: false
-  _fp: 58d4d432e7c4
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 57
-  download_mbps: 2.24
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:01Z'
-  failure_reason: ''
-- name: 027-trojan-141.98.41.80
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: 141.98.41.80
-  skip-cert-verify: false
-  sni: uuu-2-8uuu.ccc3cosmo.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: uuu-2-8uuu.ccc3cosmo.top
-    path: /images
-  _fp: 86052650d767
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 27
-  download_mbps: 3.51
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:50Z'
-  failure_reason: ''
-- name: 028-vmess-38.91.107.49
+- name: 034-vmess-38.91.107.49
   type: vmess
   network: tcp
   server: 38.91.107.49
@@ -666,277 +759,11 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 51
-  download_mbps: 1.88
+  latency_ms: 73
+  download_mbps: 1.62
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:37:04Z'
-  failure_reason: ''
-- name: 029-vmess-84.17.41.2
-  type: vmess
-  network: tcp
-  server: 84.17.41.2
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  udp: true
-  alterId: 0
-  cipher: auto
-  skip-cert-verify: false
-  _fp: 631c9f85ee88
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 74
-  download_mbps: 3.65
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:36:50Z'
-  failure_reason: ''
-- name: 030-vmess-23.162.200.198
-  type: vmess
-  network: tcp
-  server: 23.162.200.198
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  tls: false
-  alterId: 0
-  cipher: auto
-  skip-cert-verify: false
-  _fp: dffab84b78d6
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 61
-  download_mbps: 1.92
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:02Z'
-  failure_reason: ''
-- name: 031-http-brd.superproxy.io
-  password: vao32zc16ysw
-  port: 44445
-  server: brd.superproxy.io
-  skip-cert-verify: false
-  tls: true
-  type: http
-  username: brd-customer-hl_151cd310-zone-isp_proxy1-ip-31.105.180.68
-  _fp: e4c2cd71d25b
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 21
-  download_mbps: 2.24
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:36:55Z'
-  failure_reason: ''
-- name: 032-http-brd.superproxy.io
-  password: zy2hmqcbqn3e
-  port: 44445
-  server: brd.superproxy.io
-  skip-cert-verify: false
-  tls: true
-  type: http
-  username: brd-customer-hl_2001fd84-zone-isp_proxy1-ip-158.46.197.241
-  _fp: 50322b37fa2f
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 25
-  download_mbps: 2.09
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:41:16Z'
-  failure_reason: ''
-- name: 033-http-brd.superproxy.io
-  password: lloe5qsu194c
-  port: 44445
-  server: brd.superproxy.io
-  skip-cert-verify: false
-  tls: true
-  type: http
-  username: brd-customer-hl_e5e77144-zone-isp_proxy1-ip-92.112.88.166
-  _fp: e4a22bc034e2
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 19
-  download_mbps: 1.88
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:41:20Z'
-  failure_reason: ''
-- name: 034-http-brd.superproxy.io
-  password: d0rfia3gczd6
-  port: 44445
-  server: brd.superproxy.io
-  skip-cert-verify: false
-  tls: true
-  type: http
-  username: brd-customer-hl_9221adb1-zone-isp_proxy1-ip-31.204.22.113
-  _fp: 8bf51e2c550d
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 16
-  download_mbps: 1.85
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:41:13Z'
-  failure_reason: ''
-- name: 035-http-brd.superproxy.io
-  password: 8h8yiwjh7k1k
-  port: 44445
-  server: brd.superproxy.io
-  skip-cert-verify: false
-  tls: true
-  type: http
-  username: brd-customer-hl_13d646af-zone-isp_proxy1-ip-176.100.139.152
-  _fp: 91e5e9e6e3ef
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 35
-  download_mbps: 1.86
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:41:19Z'
-  failure_reason: ''
-- name: 036-socks5-72.57.228.30
-  password: VvUAFi2E
-  port: 62000
-  server: 72.57.228.30
-  skip-cert-verify: false
-  type: socks5
-  username: UBXich0K
-  _fp: b9ae098a2dab
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 72
-  download_mbps: 1.51
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:40Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 037-ss-51.222.136.236
-  password: kDWvXYZoTBcGkC4
-  port: 8882
-  server: 51.222.136.236
-  type: ss
-  skip-cert-verify: false
-  _fp: 49dcaf920f0c
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 72
-  download_mbps: 1.69
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:37Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 038-ss-51.222.12.127
-  password: zDNVedRFPQexG9v
-  port: 445
-  server: 51.222.12.127
-  type: ss
-  skip-cert-verify: false
-  _fp: 0a8f6dad23c6
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 71
-  download_mbps: 1.69
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:59Z'
-  failure_reason: ''
-- name: 039-socks5-72.57.228.87
-  password: VvUAFi2E
-  port: 62000
-  server: 72.57.228.87
-  skip-cert-verify: false
-  type: socks5
-  username: UBXich0K
-  _fp: f5637d2ccf91
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 72
-  download_mbps: 1.48
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:42Z'
-  failure_reason: ''
-- alterId: '0'
-  cipher: auto
-  http-opts:
-    headers:
-      Host:
-      - down-cdn.dingtalk.com
-    path:
-    - /x
-  name: 040-vmess-172.245.106.236
-  network: http
-  port: 23567
-  server: 172.245.106.236
-  skip-cert-verify: false
-  tls: false
-  type: vmess
-  udp: true
-  uuid: 94b804fa-f7f0-4105-9544-ec667c876bee
-  xudp: true
-  _fp: 65e2f39f5358
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 76
-  download_mbps: 1.71
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:12Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 041-ss-51.222.141.125
-  password: zDNVedRFPQexG9v
-  port: 445
-  server: 51.222.141.125
-  type: ss
-  skip-cert-verify: false
-  _fp: 4ac3c048ade0
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 72
-  download_mbps: 1.51
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:23Z'
-  failure_reason: ''
-- name: 042-trojan-141.98.41.29
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: 141.98.41.29
-  skip-cert-verify: false
-  sni: uuu-2-8uuu.ccc3cosmo.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: uuu-2-8uuu.ccc3cosmo.top
-    path: /images
-  _fp: 645db6758ecb
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 26
-  download_mbps: 1.47
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:57Z'
+  tested_at: '2026-12-06T06:51:04Z'
   failure_reason: ''
 - alterId: 0
   cipher: auto
@@ -947,7 +774,7 @@ proxies:
     method: GET
     path:
     - /x
-  name: 043-vmess-172.245.106.236
+  name: 035-vmess-172.245.106.236
   network: http
   port: 52080
   server: 172.245.106.236
@@ -960,85 +787,116 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 86
-  download_mbps: 1.87
+  latency_ms: 80
+  download_mbps: 1.48
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:40:26Z'
+  tested_at: '2026-12-06T06:55:40Z'
   failure_reason: ''
-- name: 044-http-brd.superproxy.io
-  password: 8ad5eunh3y35
-  port: 44445
-  server: brd.superproxy.io
+- name: 036-socks5-144.225.47.8
+  password: DJy1T0dt
+  port: 42000
+  server: 144.225.47.8
+  type: socks5
+  username: Tek2x6av
   skip-cert-verify: false
-  tls: true
-  type: http
-  username: brd-customer-hl_73a5da09-zone-isp_proxy2-ip-31.204.22.93
-  _fp: f509ea9ddb5e
+  _fp: 63720997b1c6
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 58
-  download_mbps: 1.88
+  latency_ms: 75
+  download_mbps: 1.08
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:41:14Z'
+  tested_at: '2026-12-06T06:50:49Z'
   failure_reason: ''
-- name: 045-http-brd.superproxy.io
-  password: wxm83mqupmpl
-  port: 44445
-  server: brd.superproxy.io
+- name: 037-socks5-216.132.114.27
+  password: 75bPoRcB
+  port: 62000
+  server: 216.132.114.27
+  type: socks5
+  username: JzufiJ62
   skip-cert-verify: false
-  tls: true
-  type: http
-  username: brd-customer-hl_4f3e0f76-zone-isp_proxy1-ip-72.56.164.160
-  _fp: 57b1858173a1
+  _fp: 2d7109451f67
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 18
-  download_mbps: 0.7
+  latency_ms: 83
+  download_mbps: 1.06
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:41:17Z'
+  tested_at: '2026-12-06T06:50:52Z'
   failure_reason: ''
-- name: 046-http-brd.superproxy.io
-  password: 8ajed28p064z
-  port: 44445
-  server: brd.superproxy.io
+- name: 038-socks5-72.57.228.30
+  password: VvUAFi2E
+  port: 62000
+  server: 72.57.228.30
   skip-cert-verify: false
-  tls: true
-  type: http
-  username: brd-customer-hl_e2492c71-zone-isp_proxy1-ip-178.171.23.238
-  _fp: 4bd63c8aa554
+  type: socks5
+  username: UBXich0K
+  _fp: b9ae098a2dab
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 34
-  download_mbps: 0.69
+  latency_ms: 94
+  download_mbps: 1.07
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:36:45Z'
+  tested_at: '2026-12-06T06:56:09Z'
   failure_reason: ''
-- name: 047-http-brd.superproxy.io
-  password: 9p27ahf20ga4
-  port: 44445
-  server: brd.superproxy.io
+- name: 039-socks5-72.57.228.87
+  password: VvUAFi2E
+  port: 62000
+  server: 72.57.228.87
   skip-cert-verify: false
-  tls: true
-  type: http
-  username: brd-customer-hl_f9afca3e-zone-isp_proxy1-ip-31.204.24.222
-  _fp: db20eadf0799
+  type: socks5
+  username: UBXich0K
+  _fp: f5637d2ccf91
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 22
-  download_mbps: 0.41
+  latency_ms: 94
+  download_mbps: 1.06
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:36:50Z'
+  tested_at: '2026-12-06T06:56:11Z'
   failure_reason: ''
-- name: 048-socks5-103.248.150.238
+- name: 040-http-154.26.192.123
+  password: gs4BXwT6SW
+  port: 10988
+  server: 154.26.192.123
+  type: http
+  username: fQ67Dpe5dU
+  skip-cert-verify: false
+  _fp: f69dc430428e
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 75
+  download_mbps: 0.37
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:28Z'
+  failure_reason: ''
+- name: 041-anytls-ip5.934618.xyz
+  password: dongtaiwang.com
+  port: 23550
+  server: ip5.934618.xyz
+  skip-cert-verify: false
+  sni: ip5.934618.xyz
+  type: anytls
+  udp: true
+  _fp: e6250234d465
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 162
+  download_mbps: 1.56
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:50:46Z'
+  failure_reason: ''
+- name: 042-socks5-103.248.150.238
   password: J5rM2xL9
   port: 42000
   server: 103.248.150.238
@@ -1049,241 +907,13 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 108
-  download_mbps: 0.73
+  latency_ms: 113
+  download_mbps: 0.69
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:40:44Z'
+  tested_at: '2026-12-06T06:56:14Z'
   failure_reason: ''
-- cipher: aes-256-gcm
-  name: 049-ss-38.114.120.221
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 38.114.120.221
-  type: ss
-  skip-cert-verify: false
-  _fp: ad0bf90e8d54
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 130
-  download_mbps: 1.01
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:30Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 050-ss-151.241.19.29
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 151.241.19.29
-  type: ss
-  skip-cert-verify: false
-  _fp: 31bb460f5b27
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 129
-  download_mbps: 1.0
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:50Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 051-ss-142.202.51.22
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 142.202.51.22
-  type: ss
-  skip-cert-verify: false
-  _fp: 9ee3292d9b51
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 131
-  download_mbps: 1.0
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:29Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 052-ss-151.241.19.36
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 151.241.19.36
-  type: ss
-  skip-cert-verify: false
-  _fp: bb96a1347861
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 132
-  download_mbps: 0.98
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:48Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 053-ss-185.176.206.9
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 185.176.206.9
-  type: ss
-  skip-cert-verify: false
-  _fp: 6cebe95bbdda
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 134
-  download_mbps: 0.97
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:32Z'
-  failure_reason: ''
-- cipher: 2022-blake3-chacha20-poly1305
-  name: 054-ss-89.127.4.161
-  password: hoP8ftzPtTdmxjHsMrlUUfttNki14By/4IjOBl8mF0o=
-  port: 443
-  server: 89.127.4.161
-  type: ss
-  skip-cert-verify: false
-  _fp: bb29acb35da7
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 140
-  download_mbps: 0.93
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:01Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 055-ss-213.202.208.199
-  password: RexnBgU7EV5ADxG
-  port: 7001
-  server: 213.202.208.199
-  type: ss
-  skip-cert-verify: false
-  _fp: 4818e243d3a5
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 136
-  download_mbps: 0.86
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:06Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 056-ss-198.244.202.215
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 198.244.202.215
-  type: ss
-  skip-cert-verify: false
-  _fp: 2bade396a95e
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 134
-  download_mbps: 0.97
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:27Z'
-  failure_reason: ''
-- name: 057-vless-sc-thenetherlands1.09vpn.com
-  type: vless
-  network: ws
-  server: sc-thenetherlands1.09vpn.com
-  port: 80
-  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
-  skip-cert-verify: false
-  tls: false
-  udp: true
-  packet-encoding: xudp
-  ws-opts:
-    headers:
-      Host: sc-thenetherlands1.09vpn.com
-    path: /vless/
-  _fp: 2645e09d9b1d
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 130
-  download_mbps: 0.86
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:17Z'
-  failure_reason: ''
-- name: 058-socks5-5.255.113.177
-  port: 1080
-  server: 5.255.113.177
-  type: socks5
-  skip-cert-verify: false
-  _fp: ad54a8fbff4d
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 131
-  download_mbps: 0.76
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:36:53Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 059-ss-198.244.201.129
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 198.244.201.129
-  type: ss
-  skip-cert-verify: false
-  _fp: 28f7709f222f
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 138
-  download_mbps: 0.94
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:25Z'
-  failure_reason: ''
-- name: 060-http-nl205.freeconnect.link
-  password: freeuser1
-  port: 9251
-  server: nl205.freeconnect.link
-  sni: nl205.freeconnect.link
-  tls: true
-  type: http
-  username: freeuser1
-  skip-cert-verify: false
-  _fp: b723e400769c
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 135
-  download_mbps: 0.78
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:48Z'
-  failure_reason: ''
-- name: 061-vless-159.195.207.238
-  port: 49313
-  server: 159.195.207.238
-  tls: false
-  type: vless
-  uuid: 855c7aaa-e7d6-463e-971e-d36032744428
-  skip-cert-verify: false
-  _fp: 3339b735fbd5
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 146
-  download_mbps: 0.91
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:06Z'
-  failure_reason: ''
-- name: 062-trojan-216.238.79.83
+- name: 043-trojan-216.238.79.83
   network: ws
   password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
   port: 8443
@@ -1300,632 +930,13 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 105
-  download_mbps: 1.1
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:12Z'
-  failure_reason: ''
-- client-fingerprint: chrome
-  flow: xtls-rprx-vision
-  name: 063-vless-edge.bookmai.com
-  network: tcp
-  packet-encoding: xudp
-  port: 443
-  reality-opts:
-    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
-  server: edge.bookmai.com
-  servername: mother-earth.fyi
-  tls: true
-  type: vless
-  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
-  skip-cert-verify: false
-  _fp: 66650f147a34
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 144
-  download_mbps: 0.86
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:36:48Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 064-ss-38.109.228.110
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 38.109.228.110
-  type: ss
-  skip-cert-verify: false
-  _fp: 0ef317828b9a
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 142
-  download_mbps: 0.95
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:15Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 065-ss-167.17.64.27
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 167.17.64.27
-  type: ss
-  skip-cert-verify: false
-  _fp: 0ff6792df975
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 142
-  download_mbps: 0.95
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:17Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 066-ss-172.99.189.142
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 172.99.189.142
-  type: ss
-  skip-cert-verify: false
-  _fp: 659fc91c3a6a
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 142
-  download_mbps: 0.94
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:19Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 067-ss-23.162.152.22
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 23.162.152.22
-  type: ss
-  skip-cert-verify: false
-  _fp: 8845dc6e25d0
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 142
-  download_mbps: 0.93
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:13Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 068-ss-167.17.64.175
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 167.17.64.175
-  type: ss
-  skip-cert-verify: false
-  _fp: 975b9cacaeda
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 142
-  download_mbps: 0.93
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:21Z'
-  failure_reason: ''
-- cipher: chacha20-ietf-poly1305
-  name: 069-ss-82.38.31.46
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  port: 8080
-  server: 82.38.31.46
-  type: ss
-  skip-cert-verify: false
-  _fp: a8a21391defb
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 141
-  download_mbps: 0.92
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:51Z'
-  failure_reason: ''
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: 138-124-86-230-sslip-io
-  name: 070-vless-138.124.86.230
-  network: grpc
-  port: 48115
-  server: 138.124.86.230
-  servername: 138-124-86-230.sslip.io
-  tls: true
-  type: vless
-  uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
-  skip-cert-verify: false
-  _fp: cc34f5b8ec0d
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 150
-  download_mbps: 0.96
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:58Z'
-  failure_reason: ''
-- cipher: chacha20-ietf-poly1305
-  name: 071-ss-82.38.31.181
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  port: 8080
-  server: 82.38.31.181
-  type: ss
-  skip-cert-verify: false
-  _fp: 5dee372ed082
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 141
-  download_mbps: 0.89
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:55Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 072-ss-202.50.253.90
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.90
-  type: ss
-  skip-cert-verify: false
-  _fp: a128505f4d30
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 151
-  download_mbps: 0.96
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:36:57Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 073-ss-167.17.64.22
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 167.17.64.22
-  type: ss
-  skip-cert-verify: false
-  _fp: 221de2b4df5e
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 144
-  download_mbps: 0.93
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:23Z'
-  failure_reason: ''
-- cipher: chacha20-ietf-poly1305
-  name: 074-ss-82.38.31.162
-  password: oZIoA69Q8yhcQV8ka3Pa3A
-  port: 443
-  server: 82.38.31.162
-  type: ss
-  skip-cert-verify: false
-  _fp: e1aebc2670ee
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 150
+  latency_ms: 130
   download_mbps: 0.9
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:38:53Z'
+  tested_at: '2026-12-06T06:53:20Z'
   failure_reason: ''
-- cipher: aes-256-gcm
-  name: 075-ss-202.50.253.99
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.99
-  type: ss
-  skip-cert-verify: false
-  _fp: dc0bcbe1355b
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 150
-  download_mbps: 0.86
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:35Z'
-  failure_reason: ''
-- type: ss
-  name: 076-ss-202.50.253.45
-  server: 202.50.253.45
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  skip-cert-verify: false
-  _fp: fe75d447a74b
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 149
-  download_mbps: 0.85
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:17Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 077-ss-79.127.184.104
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 79.127.184.104
-  type: ss
-  skip-cert-verify: false
-  _fp: 00e5e9cc1e0b
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 147
-  download_mbps: 0.87
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:36:47Z'
-  failure_reason: ''
-- cipher: chacha20-ietf-poly1305
-  name: 078-ss-82.38.31.216
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  port: 8080
-  server: 82.38.31.216
-  type: ss
-  skip-cert-verify: false
-  _fp: d299f7fd581c
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 147
-  download_mbps: 0.89
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:58Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 079-ss-202.50.253.72
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.72
-  type: ss
-  skip-cert-verify: false
-  _fp: 501a77cb1ed1
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 150
-  download_mbps: 0.85
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:03Z'
-  failure_reason: ''
-- type: ss
-  name: 080-ss-202.50.253.54
-  server: 202.50.253.54
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  skip-cert-verify: false
-  _fp: 132ff0312cca
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 150
-  download_mbps: 0.85
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:15Z'
-  failure_reason: ''
-- cipher: 2022-blake3-chacha20-poly1305
-  name: 081-ss-47.254.170.95
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  port: 443
-  server: 47.254.170.95
-  type: ss
-  skip-cert-verify: false
-  _fp: 607b3d5f188c
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 139
-  download_mbps: 0.93
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:36:59Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 082-ss-202.50.253.63
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.63
-  type: ss
-  udp: true
-  skip-cert-verify: false
-  _fp: 28e518c43144
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 152
-  download_mbps: 0.86
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:36:59Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 083-ss-202.50.253.27
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 202.50.253.27
-  type: ss
-  skip-cert-verify: false
-  _fp: 2ff63cc02510
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 152
-  download_mbps: 0.85
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:01Z'
-  failure_reason: ''
-- type: ss
-  name: 084-ss-202.50.253.36
-  server: 202.50.253.36
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  skip-cert-verify: false
-  _fp: cbb3a00b8622
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 151
-  download_mbps: 0.85
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:10Z'
-  failure_reason: ''
-- type: ss
-  name: 085-ss-202.50.253.18
-  server: 202.50.253.18
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  skip-cert-verify: false
-  _fp: 387b20f8b863
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 152
-  download_mbps: 0.86
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:12Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 086-ss-23.166.88.127
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 23.166.88.127
-  type: ss
-  skip-cert-verify: false
-  _fp: 75617b89b19d
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 150
-  download_mbps: 0.86
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:41:00Z'
-  failure_reason: ''
-- cipher: chacha20-ietf-poly1305
-  name: 087-ss-108.181.121.170
-  password: qItG8SueYQcP
-  port: 443
-  server: 108.181.121.170
-  type: ss
-  skip-cert-verify: false
-  _fp: 7ba2dc67e884
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 157
-  download_mbps: 0.94
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:08Z'
-  failure_reason: ''
-- type: ss
-  name: 088-ss-202.50.253.81
-  server: 202.50.253.81
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  skip-cert-verify: false
-  _fp: 76e5d9df1cd3
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 153
-  download_mbps: 0.85
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:19Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 089-ss-186.190.215.251
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 186.190.215.251
-  type: ss
-  skip-cert-verify: false
-  _fp: 759109a7ad37
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 151
-  download_mbps: 0.85
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:36:45Z'
-  failure_reason: ''
-- cipher: chacha20-ietf-poly1305
-  name: 090-ss-82.38.31.207
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  port: 8080
-  server: 82.38.31.207
-  type: ss
-  skip-cert-verify: false
-  _fp: 272c542af690
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 146
-  download_mbps: 0.88
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:00Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 091-ss-138.199.55.243
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 138.199.55.243
-  type: ss
-  skip-cert-verify: false
-  _fp: 3a1bf852bdcd
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 153
-  download_mbps: 0.83
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:08Z'
-  failure_reason: ''
-- name: 092-vless-152.228.162.19
-  type: vless
-  network: ws
-  server: 152.228.162.19
-  port: 80
-  uuid: 5ce84688-f535-46ad-a512-37b17becf6ea
-  skip-cert-verify: false
-  tls: false
-  ws-opts:
-    headers:
-      Host: akamaized.net
-    path: /vless/
-  _fp: 91c587fba7d6
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 145
-  download_mbps: 0.78
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:07Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 093-ss-82.110.60.9
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 82.110.60.9
-  type: ss
-  skip-cert-verify: false
-  _fp: acc50d04e4ef
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 156
-  download_mbps: 0.83
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:21Z'
-  failure_reason: ''
-- client-fingerprint: chrome
-  grpc-opts:
-    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
-  name: 094-vless-179.254.166.7
-  network: grpc
-  port: 443
-  server: 179.254.166.7
-  servername: slotsecondary.cleanfoodshop.org
-  tls: true
-  type: vless
-  uuid: a5ab68e6-705d-4df6-af68-a6968d11f0bb
-  skip-cert-verify: false
-  _fp: e7285fff13f3
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 149
-  download_mbps: 0.65
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:49Z'
-  failure_reason: ''
-- cipher: chacha20-ietf-poly1305
-  name: 095-ss-152.53.1.57
-  password: AdawffFMHymlasRb0VOP3HFf7sTG5sJx
-  port: 8388
-  server: 152.53.1.57
-  type: ss
-  skip-cert-verify: false
-  _fp: 04d741f1dab2
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 160
-  download_mbps: 0.85
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:19Z'
-  failure_reason: ''
-- name: 096-anytls-ip5.934618.xyz
-  password: dongtaiwang.com
-  port: 23550
-  server: ip5.934618.xyz
-  skip-cert-verify: false
-  sni: ip5.934618.xyz
-  type: anytls
-  udp: true
-  _fp: e6250234d465
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 135
-  download_mbps: 1.26
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:36:48Z'
-  failure_reason: ''
-- type: ss
-  name: 097-ss-47.254.149.88
-  server: 47.254.149.88
-  port: 443
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  cipher: 2022-blake3-chacha20-poly1305
-  skip-cert-verify: false
-  _fp: bea538f862a9
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 140
-  download_mbps: 0.53
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:00Z'
-  failure_reason: ''
-- name: 098-trojan-107.170.49.53
+- name: 044-trojan-107.170.49.53
   network: ws
   password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
   port: 443
@@ -1942,13 +953,975 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 120
-  download_mbps: 0.95
+  latency_ms: 129
+  download_mbps: 0.8
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:40:21Z'
+  tested_at: '2026-12-06T06:53:35Z'
   failure_reason: ''
-- name: 099-vless-94.185.83.38
+- cipher: aes-256-gcm
+  name: 045-ss-198.244.201.129
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 198.244.201.129
+  type: ss
+  skip-cert-verify: false
+  _fp: 28f7709f222f
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 140
+  download_mbps: 0.96
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:39Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 046-ss-198.244.202.215
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 198.244.202.215
+  type: ss
+  skip-cert-verify: false
+  _fp: 2bade396a95e
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 140
+  download_mbps: 0.93
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:41Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 047-ss-151.241.19.36
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.241.19.36
+  type: ss
+  skip-cert-verify: false
+  _fp: bb96a1347861
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 144
+  download_mbps: 0.96
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:00Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 048-ss-84.247.155.196
+  password: 3eOFeNssde7PYYMv
+  port: 80
+  server: 84.247.155.196
+  type: ss
+  skip-cert-verify: false
+  _fp: 55fbcc37b831
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 169
+  download_mbps: 1.12
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:53:46Z'
+  failure_reason: ''
+- client-fingerprint: chrome
+  flow: xtls-rprx-vision
+  name: 049-vless-edge.bookmai.com
+  network: tcp
+  packet-encoding: xudp
+  port: 443
+  reality-opts:
+    public-key: SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc
+  server: edge.bookmai.com
+  servername: mother-earth.fyi
+  tls: true
+  type: vless
+  uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f
+  skip-cert-verify: false
+  _fp: 66650f147a34
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 149
+  download_mbps: 0.84
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:50:55Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 050-ss-38.114.120.221
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 38.114.120.221
+  type: ss
+  skip-cert-verify: false
+  _fp: ad0bf90e8d54
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 150
+  download_mbps: 0.93
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:45Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 051-ss-142.202.51.22
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 142.202.51.22
+  type: ss
+  skip-cert-verify: false
+  _fp: 9ee3292d9b51
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 149
+  download_mbps: 0.88
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:43Z'
+  failure_reason: ''
+- name: 052-trojan-eukhost.com
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: eukhost.com
+  skip-cert-verify: false
+  sni: 0o3vr2n5k2.bpuk2026.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: 0o3vr2n5k2.bpuk2026.top
+    path: /images
+  _fp: b673aab348c1
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 136
+  download_mbps: 0.64
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:03Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 053-ss-94.156.250.148
+  password: RexnBgU7EV5ADxG
+  port: 7001
+  server: 94.156.250.148
+  type: ss
+  skip-cert-verify: false
+  _fp: cc63162a562c
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 137
+  download_mbps: 0.75
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:49Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 054-ss-185.176.206.9
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 185.176.206.9
+  type: ss
+  skip-cert-verify: false
+  _fp: 6cebe95bbdda
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 151
+  download_mbps: 0.88
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:47Z'
+  failure_reason: ''
+- name: 055-vless-57.129.41.216
+  network: ws
+  port: 80
+  server: 57.129.41.216
+  tls: false
+  type: vless
+  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
+  ws-opts:
+    headers:
+      Host: ov-germany1.09vpn.com
+    path: /vless/
+  skip-cert-verify: false
+  _fp: 71282670665b
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 151
+  download_mbps: 0.74
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:53:08Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 056-ss-47.245.40.193
+  password: '123456'
+  port: 5555
+  server: 47.245.40.193
+  type: ss
+  skip-cert-verify: false
+  _fp: be4b6e03380a
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 102
+  download_mbps: null
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:53:03Z'
+  failure_reason: ''
+- cipher: chacha20-ietf-poly1305
+  name: 057-ss-82.38.31.46
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  port: 8080
+  server: 82.38.31.46
+  type: ss
+  skip-cert-verify: false
+  _fp: a8a21391defb
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 155
+  download_mbps: 0.86
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:04Z'
+  failure_reason: ''
+- cipher: chacha20-ietf-poly1305
+  name: 058-ss-82.38.31.162
+  password: oZIoA69Q8yhcQV8ka3Pa3A
+  port: 443
+  server: 82.38.31.162
+  type: ss
+  skip-cert-verify: false
+  _fp: e1aebc2670ee
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 152
+  download_mbps: 0.83
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:06Z'
+  failure_reason: ''
+- cipher: chacha20-ietf-poly1305
+  name: 059-ss-82.38.31.181
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  port: 8080
+  server: 82.38.31.181
+  type: ss
+  skip-cert-verify: false
+  _fp: 5dee372ed082
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 152
+  download_mbps: 0.82
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:09Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 060-ss-151.241.19.29
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 151.241.19.29
+  type: ss
+  skip-cert-verify: false
+  _fp: 31bb460f5b27
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 153
+  download_mbps: 0.82
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:02Z'
+  failure_reason: ''
+- cipher: chacha20-ietf-poly1305
+  name: 061-ss-82.38.31.216
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  port: 8080
+  server: 82.38.31.216
+  type: ss
+  skip-cert-verify: false
+  _fp: d299f7fd581c
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 153
+  download_mbps: 0.84
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:11Z'
+  failure_reason: ''
+- name: 062-vmess-149.88.23.202
+  type: vmess
+  network: tcp
+  server: 149.88.23.202
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  udp: true
+  alterId: 0
+  cipher: auto
+  skip-cert-verify: false
+  _fp: 2d8babe2048c
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 162
+  download_mbps: 0.86
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:09Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 063-ss-23.162.152.22
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 23.162.152.22
+  type: ss
+  skip-cert-verify: false
+  _fp: 8845dc6e25d0
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 155
+  download_mbps: 0.82
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:26Z'
+  failure_reason: ''
+- name: 064-http-nl205.freeconnect.link
+  password: freeuser1
+  port: 9251
+  server: nl205.freeconnect.link
+  sni: nl205.freeconnect.link
+  tls: true
+  type: http
+  username: freeuser1
+  skip-cert-verify: false
+  _fp: b723e400769c
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 153
+  download_mbps: 0.69
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:32Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 065-ss-167.17.64.27
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 167.17.64.27
+  type: ss
+  skip-cert-verify: false
+  _fp: 0ff6792df975
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 160
+  download_mbps: 0.85
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:30Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 066-ss-38.109.228.110
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 38.109.228.110
+  type: ss
+  skip-cert-verify: false
+  _fp: 0ef317828b9a
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 161
+  download_mbps: 0.84
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:28Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 067-ss-167.17.64.175
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 167.17.64.175
+  type: ss
+  skip-cert-verify: false
+  _fp: 975b9cacaeda
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 161
+  download_mbps: 0.84
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:35Z'
+  failure_reason: ''
+- name: 068-vmess-149.88.23.207
+  type: vmess
+  network: tcp
+  server: 149.88.23.207
+  port: 18000
+  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
+  udp: true
+  alterId: 0
+  cipher: auto
+  skip-cert-verify: false
+  _fp: 9a5041a923ec
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 163
+  download_mbps: 0.86
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:21Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 069-ss-167.17.64.22
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 167.17.64.22
+  type: ss
+  skip-cert-verify: false
+  _fp: 221de2b4df5e
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 160
+  download_mbps: 0.86
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:37Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 070-ss-202.50.253.45
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.45
+  type: ss
+  skip-cert-verify: false
+  _fp: fe75d447a74b
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 162
+  download_mbps: 0.8
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:50:57Z'
+  failure_reason: ''
+- type: ss
+  name: 071-ss-202.50.253.63
+  server: 202.50.253.63
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  skip-cert-verify: false
+  _fp: 28e518c43144
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 162
+  download_mbps: 0.8
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:14Z'
+  failure_reason: ''
+- cipher: chacha20-ietf-poly1305
+  name: 072-ss-82.38.31.207
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  port: 8080
+  server: 82.38.31.207
+  type: ss
+  skip-cert-verify: false
+  _fp: 272c542af690
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 153
+  download_mbps: 0.82
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:13Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 073-ss-149.88.107.74
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.107.74
+  type: ss
+  skip-cert-verify: false
+  _fp: 03d28a3cdbf2
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 161
+  download_mbps: 0.81
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:27Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 074-ss-202.50.253.27
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.27
+  type: ss
+  skip-cert-verify: false
+  _fp: 2ff63cc02510
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 162
+  download_mbps: 0.79
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:21Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 075-ss-23.166.88.127
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 23.166.88.127
+  type: ss
+  skip-cert-verify: false
+  _fp: 75617b89b19d
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 161
+  download_mbps: 0.8
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:50:55Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 076-ss-149.88.106.74
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.106.74
+  type: ss
+  skip-cert-verify: false
+  _fp: 7893631d5467
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 162
+  download_mbps: 0.81
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:24Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 077-ss-149.88.107.47
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 149.88.107.47
+  type: ss
+  skip-cert-verify: false
+  _fp: 1c0b0118f7f8
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 163
+  download_mbps: 0.82
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:29Z'
+  failure_reason: ''
+- name: 078-trojan-43651efe.cf.877774.xyz
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: 43651efe.cf.877774.xyz
+  skip-cert-verify: false
+  sni: hkk-2-8hhh.ccc3cosmo.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: hkk-2-8hhh.ccc3cosmo.top
+    path: /images
+  _fp: d909b75c097e
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 154
+  download_mbps: 0.64
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:01Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 079-ss-202.50.253.18
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.18
+  type: ss
+  skip-cert-verify: false
+  _fp: 387b20f8b863
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 164
+  download_mbps: 0.79
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:14Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 080-ss-202.50.253.72
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.72
+  type: ss
+  udp: true
+  skip-cert-verify: false
+  _fp: 501a77cb1ed1
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 164
+  download_mbps: 0.8
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:25Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 081-ss-186.190.215.251
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 186.190.215.251
+  type: ss
+  skip-cert-verify: false
+  _fp: 759109a7ad37
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 159
+  download_mbps: 0.76
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:50:57Z'
+  failure_reason: ''
+- name: 082-trojan-23.147.232.7
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 2096
+  server: 23.147.232.7
+  skip-cert-verify: false
+  sni: hkk-2-8hhh.ccc3cosmo.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: hkk-2-8hhh.ccc3cosmo.top
+    path: /images
+  _fp: 7231bbb8c700
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 154
+  download_mbps: 0.63
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:35Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 083-ss-172.99.189.142
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 172.99.189.142
+  type: ss
+  skip-cert-verify: false
+  _fp: 659fc91c3a6a
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 168
+  download_mbps: 0.84
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:32Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 084-ss-185.164.175.81
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 185.164.175.81
+  type: ss
+  skip-cert-verify: false
+  _fp: 7e1d5b136e9e
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 156
+  download_mbps: 0.79
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:53:01Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 085-ss-138.199.55.243
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 138.199.55.243
+  type: ss
+  skip-cert-verify: false
+  _fp: 3a1bf852bdcd
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 163
+  download_mbps: 0.78
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:22Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 086-ss-202.50.253.90
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.90
+  type: ss
+  skip-cert-verify: false
+  _fp: a128505f4d30
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 164
+  download_mbps: 0.76
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:50:47Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 087-ss-79.127.184.104
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 79.127.184.104
+  type: ss
+  skip-cert-verify: false
+  _fp: 00e5e9cc1e0b
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 165
+  download_mbps: 0.8
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:50:59Z'
+  failure_reason: ''
+- name: 088-trojan-zhilegelian444.bpca2026.top
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: zhilegelian444.bpca2026.top
+  skip-cert-verify: false
+  sni: zhilegelian444.bpca2026.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: zhilegelian444.bpca2026.top
+    path: /images
+  _fp: 9d60f3431e9e
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 141
+  download_mbps: 0.41
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:55Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 089-ss-202.50.253.36
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.36
+  type: ss
+  skip-cert-verify: false
+  _fp: cbb3a00b8622
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 164
+  download_mbps: 0.75
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:23Z'
+  failure_reason: ''
+- client-fingerprint: chrome
+  grpc-opts:
+    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
+  name: 090-vless-179.254.166.7
+  network: grpc
+  port: 443
+  server: 179.254.166.7
+  servername: slotsecondary.cleanfoodshop.org
+  tls: true
+  type: vless
+  uuid: a5ab68e6-705d-4df6-af68-a6968d11f0bb
+  skip-cert-verify: false
+  _fp: e7285fff13f3
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 154
+  download_mbps: 0.6
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:46Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 091-ss-82.110.60.9
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 82.110.60.9
+  type: ss
+  skip-cert-verify: false
+  _fp: acc50d04e4ef
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 165
+  download_mbps: 0.78
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:47Z'
+  failure_reason: ''
+- type: ss
+  name: 092-ss-202.50.253.99
+  server: 202.50.253.99
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  skip-cert-verify: false
+  _fp: dc0bcbe1355b
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 164
+  download_mbps: 0.72
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:19Z'
+  failure_reason: ''
+- client-fingerprint: firefox
+  grpc-opts:
+    grpc-service-name: 138-124-86-230-sslip-io
+  name: 093-vless-138.124.86.230
+  network: grpc
+  port: 48115
+  server: 138.124.86.230
+  servername: 138-124-86-230.sslip.io
+  tls: true
+  type: vless
+  uuid: b2fe1fa4-6a79-4938-a3f4-63b54ae7f16b
+  skip-cert-verify: false
+  _fp: cc34f5b8ec0d
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 174
+  download_mbps: 0.79
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:19Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 094-ss-202.50.253.81
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  port: 19999
+  server: 202.50.253.81
+  type: ss
+  udp: true
+  skip-cert-verify: false
+  _fp: 76e5d9df1cd3
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 173
+  download_mbps: 0.79
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:00Z'
+  failure_reason: ''
+- type: ss
+  name: 095-ss-202.50.253.54
+  server: 202.50.253.54
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  skip-cert-verify: false
+  _fp: 132ff0312cca
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 173
+  download_mbps: 0.8
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:17Z'
+  failure_reason: ''
+- cipher: chacha20-ietf-poly1305
+  name: 096-ss-108.181.121.170
+  password: qItG8SueYQcP
+  port: 443
+  server: 108.181.121.170
+  type: ss
+  skip-cert-verify: false
+  _fp: 7ba2dc67e884
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 173
+  download_mbps: 0.82
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:08Z'
+  failure_reason: ''
+- name: 097-vless-45.144.234.157
+  network: ws
+  port: 14430
+  server: 45.144.234.157
+  tls: false
+  type: vless
+  uuid: 59b0d30e-9b29-4fda-a35c-b2901ec32db7
+  ws-opts:
+    headers:
+      Host: 45.144.234.157
+    path: /vless
+  skip-cert-verify: false
+  _fp: e8ee09ef16bd
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 177
+  download_mbps: 0.75
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:53:11Z'
+  failure_reason: ''
+- name: 098-vless-94.185.83.38
   server: 94.185.83.38
   port: 443
   type: vless
@@ -1967,453 +1940,37 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 165
-  download_mbps: 0.75
+  latency_ms: 169
+  download_mbps: 0.68
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:37:52Z'
+  tested_at: '2026-12-06T06:51:46Z'
   failure_reason: ''
-- name: 100-vless-57.129.41.216
+- name: 099-vless-sc-thenetherlands1.09vpn.com
+  type: vless
   network: ws
+  server: sc-thenetherlands1.09vpn.com
   port: 80
-  server: 57.129.41.216
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
+  skip-cert-verify: false
   tls: false
-  type: vless
-  uuid: 7d90f043-ed7f-40c9-ac2f-352987904958
+  udp: true
+  packet-encoding: xudp
   ws-opts:
     headers:
-      Host: ov-germany1.09vpn.com
+      Host: sc-thenetherlands1.09vpn.com
     path: /vless/
-  skip-cert-verify: false
-  _fp: 71282670665b
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 148
-  download_mbps: 0.58
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:08Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 101-ss-213.176.92.148
-  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
-  port: 40647
-  server: 213.176.92.148
-  type: ss
-  skip-cert-verify: false
-  _fp: 9d6ad128d787
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 162
-  download_mbps: 0.81
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:11Z'
-  failure_reason: ''
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
-  name: 102-vless-179.254.166.8
-  network: grpc
-  port: 443
-  server: 179.254.166.8
-  servername: rankbackoff.cleanfoodshop.org
-  tls: true
-  type: vless
-  uuid: ae63fc82-33cf-4e57-abf1-431067ee54ff
-  skip-cert-verify: false
-  _fp: 818f91cfa082
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 142
-  download_mbps: 0.51
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:04Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 103-ss-185.164.175.81
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 185.164.175.81
-  type: ss
-  skip-cert-verify: false
-  _fp: 7e1d5b136e9e
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 157
-  download_mbps: 0.8
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:42Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 104-ss-47.245.40.193
-  password: '123456'
-  port: 5555
-  server: 47.245.40.193
-  type: ss
-  skip-cert-verify: false
-  _fp: be4b6e03380a
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 112
-  download_mbps: null
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:45Z'
-  failure_reason: ''
-- name: 105-vless-45.144.234.157
-  network: ws
-  port: 14430
-  server: 45.144.234.157
-  tls: false
-  type: vless
-  uuid: 59b0d30e-9b29-4fda-a35c-b2901ec32db7
-  ws-opts:
-    headers:
-      Host: 45.144.234.157
-    path: /vless
-  skip-cert-verify: false
-  _fp: e8ee09ef16bd
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 162
-  download_mbps: 0.67
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:11Z'
-  failure_reason: ''
-- alpn:
-  - h2
-  client-fingerprint: chrome
-  name: 106-vless-196.240.5.22
-  network: xhttp
-  port: 443
-  server: 196.240.5.22
-  servername: 7d01ce6f.ferrin.uk
-  tls: true
-  type: vless
-  udp: true
-  uuid: 7d01ce6f-a998-4f16-b76f-ca42461d44f3
-  skip-cert-verify: false
-  _fp: 4ed6a6710c7d
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 173
-  download_mbps: 0.77
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:20Z'
-  failure_reason: ''
-- name: 107-vless-c2a3fcg.de27.hopnode.icu
-  server: c2a3fcg.de27.hopnode.icu
-  port: 443
-  type: vless
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  tls: true
-  reality-opts:
-    public-key: l9xUk5kMSafuW-cA6mn1lGqS4cgIL58RP-zv90C3j1s
-    short-id: 54a479e84023e8c0
-  servername: c2a3fcg.de27.hopnode.icu
-  client-fingerprint: firefox
-  network: grpc
-  grpc-opts:
-    grpc-mode: gun
-    grpc-service-name: 7b9452553f64
-  udp: true
-  skip-cert-verify: false
-  _fp: ca2c5644eee4
+  _fp: 2645e09d9b1d
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
   latency_ms: 140
-  download_mbps: 1.21
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:42:07Z'
-  failure_reason: ''
-- cipher: aes-128-gcm
-  name: 108-ss-141.98.101.181
-  password: shadowsocks
-  port: 443
-  server: 141.98.101.181
-  type: ss
-  skip-cert-verify: false
-  _fp: de9ca70f479a
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 136
-  download_mbps: 0.5
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:37Z'
-  failure_reason: ''
-- cipher: aes-128-gcm
-  name: 109-ss-141.98.101.178
-  password: shadowsocks
-  port: 443
-  server: 141.98.101.178
-  type: ss
-  skip-cert-verify: false
-  _fp: e63e7479ad15
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 135
-  download_mbps: 0.5
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:40Z'
-  failure_reason: ''
-- name: 110-vless-OV-Germany1.09vpn.com
-  type: vless
-  network: ws
-  server: OV-Germany1.09vpn.com
-  port: 80
-  uuid: 7d74eae4-8a06-4306-a923-ad686f30bf26
-  skip-cert-verify: false
-  udp: true
-  xudp: true
-  packet-encoding: xudp
-  ws-opts:
-    headers:
-      Host: OV-Germany1.09vpn.com
-    path: /vless/
-  _fp: e2aa84a836ba
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 148
-  download_mbps: 0.58
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:36:51Z'
-  failure_reason: ''
-- name: 111-vless-178.172.227.124
-  port: 10443
-  server: 178.172.227.124
-  tls: false
-  type: vless
-  uuid: 1af36694-b548-4b18-89a0-bc076eab4ed7
-  skip-cert-verify: false
-  _fp: 4887f9b7e187
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 171
-  download_mbps: 0.76
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:28Z'
-  failure_reason: ''
-- name: 112-ss-47.254.143.169
-  server: 47.254.143.169
-  port: 443
-  type: ss
-  cipher: 2022-blake3-chacha20-poly1305
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  udp: true
-  skip-cert-verify: false
-  _fp: baf6bdb9d24f
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 138
   download_mbps: 0.32
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:41:56Z'
+  tested_at: '2026-12-06T06:51:04Z'
   failure_reason: ''
-- name: 113-vmess-149.88.23.202
-  type: vmess
-  network: tcp
-  server: 149.88.23.202
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  udp: true
-  alterId: 0
-  cipher: auto
-  skip-cert-verify: false
-  _fp: 2d8babe2048c
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 183
-  download_mbps: 0.73
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:14Z'
-  failure_reason: ''
-- name: 114-vmess-149.88.23.207
-  type: vmess
-  network: tcp
-  server: 149.88.23.207
-  port: 18000
-  uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe
-  udp: true
-  alterId: 0
-  cipher: auto
-  skip-cert-verify: false
-  _fp: 9a5041a923ec
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 183
-  download_mbps: 0.76
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:25Z'
-  failure_reason: ''
-- client-fingerprint: chrome
-  name: 115-vless-cdn.plumstatic.com
-  network: ws
-  port: 443
-  server: cdn.plumstatic.com
-  servername: cdn.plumstatic.com
-  tls: true
-  type: vless
-  uuid: c9c0a897-3a9a-461d-9185-50654ed88180
-  ws-opts:
-    headers:
-      Host: cdn.plumstatic.com
-    path: /ws
-  skip-cert-verify: false
-  _fp: 5980674f008a
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 201
-  download_mbps: 0.77
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:01Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 116-ss-149.88.106.74
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 149.88.106.74
-  type: ss
-  skip-cert-verify: false
-  _fp: 7893631d5467
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 183
-  download_mbps: 0.71
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:10Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 117-ss-149.88.107.74
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 149.88.107.74
-  type: ss
-  skip-cert-verify: false
-  _fp: 03d28a3cdbf2
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 183
-  download_mbps: 0.72
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:13Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 118-ss-149.88.107.47
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  port: 19999
-  server: 149.88.107.47
-  type: ss
-  skip-cert-verify: false
-  _fp: 1c0b0118f7f8
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 182
-  download_mbps: 0.71
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:15Z'
-  failure_reason: ''
-- name: 119-vless-8.6.112.86
-  network: ws
-  port: 8080
-  server: 8.6.112.86
-  tls: false
-  type: vless
-  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
-  ws-opts:
-    headers:
-      Host: free.nadun.store
-    path: /
-  skip-cert-verify: false
-  _fp: 057331b20765
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 186
-  download_mbps: 0.63
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:33Z'
-  failure_reason: ''
-- name: 120-ss-82.38.31.212
-  type: ss
-  server: 82.38.31.212
-  port: 8080
-  password: k1dBOmOB4oqi7Ump37a1bQ
-  udp: false
-  cipher: chacha20-ietf-poly1305
-  skip-cert-verify: false
-  _fp: dab2c3da6372
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 146
-  download_mbps: 0.91
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:16Z'
-  failure_reason: ''
-- name: 121-vless-e8024et.de34.nodegate.club
-  server: e8024et.de34.nodegate.club
-  port: 443
-  type: vless
-  uuid: bce0bca0-e75a-466c-b660-911a0f656586
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: uWAyI2dQWyd0LuFqLKQk-odbuWTrsgKyf641WWd9tBc
-    short-id: c161c7fe4fbaa196
-  servername: e8024et.de34.nodegate.club
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
-  skip-cert-verify: false
-  _fp: bb1dd28b147c
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 141
-  download_mbps: 0.82
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:42:01Z'
-  failure_reason: ''
-- name: 122-trojan-131.196.254.151
+- name: 100-trojan-131.196.254.151
   network: ws
   password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
   port: 443
@@ -2430,30 +1987,284 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 145
-  download_mbps: 0.84
+  latency_ms: 167
+  download_mbps: 0.65
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:39:53Z'
+  tested_at: '2026-12-06T06:55:19Z'
   failure_reason: ''
-- name: 123-socks5-69.16.157.244
-  password: JdFlrZhqHP
-  port: 1080
-  server: 69.16.157.244
-  type: socks5
-  username: ufCobhydz4Wd
+- name: 101-vless-SC-TheNetherlands1.09vpn.com
+  type: vless
+  network: ws
+  server: SC-TheNetherlands1.09vpn.com
+  port: 80
+  uuid: 40cc9b52-25b8-4cd5-8b45-715ae26e6baf
   skip-cert-verify: false
-  _fp: 1aeb1555ce28
+  tls: false
+  ws-opts:
+    headers:
+      Host: SC-TheNetherlands1.09vpn.com
+    path: /vless/
+  _fp: 2645e09d9b1d
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 141
+  download_mbps: 0.49
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:08Z'
+  failure_reason: ''
+- cipher: chacha20-ietf-poly1305
+  name: 102-ss-152.53.1.57
+  password: AdawffFMHymlasRb0VOP3HFf7sTG5sJx
+  port: 8388
+  server: 152.53.1.57
+  type: ss
+  skip-cert-verify: false
+  _fp: 04d741f1dab2
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 177
+  download_mbps: 0.79
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:45Z'
+  failure_reason: ''
+- cipher: chacha20-ietf-poly1305
+  name: 103-ss-57.129.113.16
+  password: NcAXc0UZI6yQJE1p8QmOv8
+  port: 8388
+  server: 57.129.113.16
+  type: ss
+  skip-cert-verify: false
+  _fp: b83b20c4e731
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 164
+  download_mbps: 0.68
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:59Z'
+  failure_reason: ''
+- client-fingerprint: firefox
+  grpc-opts:
+    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
+  name: 104-vless-179.254.166.8
+  network: grpc
+  port: 443
+  server: 179.254.166.8
+  servername: rankbackoff.cleanfoodshop.org
+  tls: true
+  type: vless
+  uuid: ae63fc82-33cf-4e57-abf1-431067ee54ff
+  skip-cert-verify: false
+  _fp: 818f91cfa082
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 171
+  download_mbps: 0.62
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:59Z'
+  failure_reason: ''
+- name: 105-vless-gery.dimoby.ir
+  network: ws
+  port: 80
+  server: gery.dimoby.ir
+  tls: false
+  type: vless
+  uuid: 3b91c6b2-d867-43ff-be4b-5d0fea797110
+  ws-opts:
+    headers:
+      Host: gery.dimoby.ir
+    path: /WEbSOCKLET
+  skip-cert-verify: false
+  _fp: 14502e853354
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 156
+  download_mbps: 0.35
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:41Z'
+  failure_reason: ''
+- name: 106-vless-159.195.207.238
+  port: 49313
+  server: 159.195.207.238
+  tls: false
+  type: vless
+  uuid: 855c7aaa-e7d6-463e-971e-d36032744428
+  skip-cert-verify: false
+  _fp: 3339b735fbd5
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 156
+  download_mbps: 0.39
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:53:01Z'
+  failure_reason: ''
+- cipher: aes-128-gcm
+  name: 107-ss-141.98.101.181
+  password: shadowsocks
+  port: 443
+  server: 141.98.101.181
+  type: ss
+  skip-cert-verify: false
+  _fp: de9ca70f479a
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 147
+  download_mbps: 0.21
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:52Z'
+  failure_reason: ''
+- name: 108-trojan-sclass-c2.catcat321.com
+  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
+  port: 20003
+  server: sclass-c2.catcat321.com
+  skip-cert-verify: false
+  sni: hk.catxstar.com
+  type: trojan
+  udp: true
+  _fp: b74adbd8a80e
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 184
+  download_mbps: 0.69
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:55:04Z'
+  failure_reason: ''
+- cipher: 2022-blake3-chacha20-poly1305
+  name: 109-ss-47.254.149.216
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  port: 443
+  server: 47.254.149.216
+  type: ss
+  skip-cert-verify: false
+  _fp: f4f56ab2dbc8
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 147
+  download_mbps: null
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:02Z'
+  failure_reason: ''
+- cipher: aes-128-gcm
+  name: 110-ss-141.98.101.178
+  password: shadowsocks
+  port: 443
+  server: 141.98.101.178
+  type: ss
+  skip-cert-verify: false
+  _fp: e63e7479ad15
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 150
+  download_mbps: 0.23
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:56Z'
+  failure_reason: ''
+- name: 111-vless-152.69.226.63
+  network: ws
+  port: 25555
+  server: 152.69.226.63
+  tls: false
+  type: vless
+  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
+  ws-opts:
+    path: /
+  skip-cert-verify: false
+  _fp: 6ef25eb17827
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 171
+  download_mbps: 0.65
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:53:42Z'
+  failure_reason: ''
+- cipher: 2022-blake3-chacha20-poly1305
+  name: 112-ss-47.254.170.95
+  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
+  port: 443
+  server: 47.254.170.95
+  type: ss
+  skip-cert-verify: false
+  _fp: 607b3d5f188c
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
   latency_ms: 161
-  download_mbps: 0.19
+  download_mbps: 0.68
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:37:42Z'
+  tested_at: '2026-12-06T06:51:52Z'
   failure_reason: ''
-- name: 124-ss-82.38.31.180
+- name: 113-trojan-165.22.87.79
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: 165.22.87.79
+  skip-cert-verify: false
+  sni: 0o3vr2n5k2.bpuk2026.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: 0o3vr2n5k2.bpuk2026.top
+    path: /images
+  _fp: 3f9672dc8f9f
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 172
+  download_mbps: 0.55
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:00Z'
+  failure_reason: ''
+- name: 114-vless-8.210.92.38
+  server: 8.210.92.38
+  port: 443
+  type: vless
+  uuid: 4fc9dc3d-0d57-49e7-9bc0-e323165241bf
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: vhu6gifBQ8-hRzW1gqKFkEXDlQbf6Ex8kKj1FcxhmzA
+    short-id: d78318845237d9a9
+  servername: www.ebay.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+  skip-cert-verify: false
+  _fp: c222acb03874
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 142
+  download_mbps: 0.16
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:50:41Z'
+  failure_reason: ''
+- name: 115-ss-82.38.31.180
   type: ss
   server: 82.38.31.180
   port: 8080
@@ -2465,119 +2276,214 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 150
-  download_mbps: 0.89
+  latency_ms: 159
+  download_mbps: 0.87
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:37:35Z'
+  tested_at: '2026-12-06T06:51:30Z'
   failure_reason: ''
-- name: 125-vless-OV-France1.09vpn.com
-  type: vless
+- name: 116-vless-ov-france1.09vpn.com
   network: ws
-  server: OV-France1.09vpn.com
   port: 80
-  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
-  skip-cert-verify: false
+  server: ov-france1.09vpn.com
+  servername: ov-france1.09vpn.com
   tls: false
-  udp: true
-  packet-encoding: xudp
+  type: vless
+  uuid: 25f86cb1-2140-4085-abcb-c3a0ea7a4be0
   ws-opts:
     headers:
-      Host: OV-France1.09vpn.com
+      Host: ov-france1.09vpn.com
     path: /vless/
+  skip-cert-verify: false
   _fp: 4355b22f262c
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 144
+  latency_ms: 145
+  download_mbps: 0.07
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:53:15Z'
+  failure_reason: ''
+- cipher: 2022-blake3-chacha20-poly1305
+  name: 117-ss-89.127.4.161
+  password: hoP8ftzPtTdmxjHsMrlUUfttNki14By/4IjOBl8mF0o=
+  port: 443
+  server: 89.127.4.161
+  type: ss
+  skip-cert-verify: false
+  _fp: bb29acb35da7
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 192
+  download_mbps: 0.62
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:56Z'
+  failure_reason: ''
+- name: 118-socks5-69.16.157.244
+  password: JdFlrZhqHP
+  port: 1080
+  server: 69.16.157.244
+  type: socks5
+  username: ufCobhydz4Wd
+  skip-cert-verify: false
+  _fp: 1aeb1555ce28
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 162
+  download_mbps: 0.34
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:55:49Z'
+  failure_reason: ''
+- name: 119-ss-82.38.31.212
+  type: ss
+  server: 82.38.31.212
+  port: 8080
+  password: k1dBOmOB4oqi7Ump37a1bQ
+  udp: false
+  cipher: chacha20-ietf-poly1305
+  skip-cert-verify: false
+  _fp: dab2c3da6372
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 158
+  download_mbps: 0.83
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:12Z'
+  failure_reason: ''
+- name: 120-socks5-2.26.204.46
+  password: pLBgZ2mOWDopvTI6CUWu5ZkI
+  port: 31003
+  server: 2.26.204.46
+  skip-cert-verify: false
+  type: socks5
+  username: socks
+  _fp: 557b999d3ac1
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 188
+  download_mbps: 0.55
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:56:29Z'
+  failure_reason: ''
+- name: 121-trojan-141.98.41.28
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: 141.98.41.28
+  skip-cert-verify: false
+  sni: hkk-2-8hhh.ccc3cosmo.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: hkk-2-8hhh.ccc3cosmo.top
+    path: /images
+  _fp: d0bb654dd89c
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 191
+  download_mbps: 0.56
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:27Z'
+  failure_reason: ''
+- name: 122-vless-5.178.109.174
+  network: ws
+  port: 14430
+  server: 5.178.109.174
+  tls: false
+  type: vless
+  uuid: 80de563a-cac8-40ea-8cb0-4cb082dd92f9
+  ws-opts:
+    headers:
+      Host: 5.178.109.174
+    path: /vless
+  skip-cert-verify: false
+  _fp: f78837de130d
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 167
+  download_mbps: 0.34
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:21Z'
+  failure_reason: ''
+- client-fingerprint: chrome
+  name: 123-vless-cdn.plumstatic.com
+  network: ws
+  port: 443
+  server: cdn.plumstatic.com
+  servername: cdn.plumstatic.com
+  tls: true
+  type: vless
+  uuid: c9c0a897-3a9a-461d-9185-50654ed88180
+  ws-opts:
+    headers:
+      Host: cdn.plumstatic.com
+    path: /ws
+  skip-cert-verify: false
+  _fp: 5980674f008a
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 185
   download_mbps: 0.49
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:37:11Z'
+  tested_at: '2026-12-06T06:54:27Z'
   failure_reason: ''
-- name: 126-vless-178.172.227.228
+- name: 124-trojan-3456f1.cloudflare.182682.xyz
   network: ws
-  port: 14430
-  server: 178.172.227.228
-  tls: false
-  type: vless
-  uuid: b6e5dc56-836f-48c1-9163-b0b0b43b647d
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: 3456f1.cloudflare.182682.xyz
+  skip-cert-verify: false
+  sni: 44-ml-2.ccc4vortex.top
+  type: trojan
+  udp: true
   ws-opts:
     headers:
-      Host: 178.172.227.228
-    path: /vless
-  skip-cert-verify: false
-  _fp: 4957dc340e1b
+      Host: 44-ml-2.ccc4vortex.top
+    path: /images
+  _fp: 270382e3ec20
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 189
-  download_mbps: 0.61
+  latency_ms: 198
+  download_mbps: 0.58
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:38:25Z'
+  tested_at: '2026-12-06T06:55:44Z'
   failure_reason: ''
-- cipher: chacha20-ietf-poly1305
-  name: 127-ss-130.49.189.158
-  password: LNc9h/4NA9Q6ZHNeYHoT5X/fR9aoE9KQR1SWhVDHBog=
-  port: 43558
-  server: 130.49.189.158
+- cipher: aes-256-gcm
+  name: 125-ss-211.233.33.228
+  password: qpowi_vip_tunnel_2026_secure
+  port: 8388
+  server: 211.233.33.228
   type: ss
   skip-cert-verify: false
-  _fp: 07ba951d6114
+  _fp: 8a5a7b8e1811
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 197
-  download_mbps: 0.76
+  latency_ms: 169
+  download_mbps: 0.16
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:40:16Z'
+  tested_at: '2026-12-06T06:53:48Z'
   failure_reason: ''
-- cipher: chacha20-ietf-poly1305
-  name: 128-ss-213.176.16.147
-  password: h4DvY5AJqopnzop4dSuyaegyGqOKNkNz
-  port: 1080
-  server: 213.176.16.147
-  type: ss
-  udp: true
-  skip-cert-verify: false
-  _fp: 8b54df5635ff
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 148
-  download_mbps: 0.83
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:38Z'
-  failure_reason: ''
-- name: 129-vless-ger10.starmy.store
-  server: ger10.starmy.store
-  port: 443
-  type: vless
-  uuid: 4d8c4a3b-eb7a-47ee-b0a6-18597bca5c11
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: KASPzF7HJ8RvVh__wZLlxOTjBAe0hht2T1Tof-Ib3Bw
-    short-id: 7a0120ca0e48b68d
-  servername: ger10.starmy.store
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-  skip-cert-verify: false
-  _fp: 5808df6574d0
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 148
-  download_mbps: 0.83
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:42:04Z'
-  failure_reason: ''
-- name: 130-vless-6484e3g.ch3.nodegate.club
+- name: 126-vless-6484e3g.ch3.nodegate.club
   server: 6484e3g.ch3.nodegate.club
   port: 443
   type: vless
@@ -2598,90 +2504,217 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 166
-  download_mbps: 1.03
+  latency_ms: 234
+  download_mbps: 0.82
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:41:42Z'
+  tested_at: '2026-12-06T06:54:54Z'
   failure_reason: ''
-- cipher: aes-256-gcm
-  name: 131-ss-211.233.33.228
-  password: qpowi_vip_tunnel_2026_secure
-  port: 8388
-  server: 211.233.33.228
-  type: ss
+- name: 127-trojan-45.192.200.133
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: 45.192.200.133
   skip-cert-verify: false
-  _fp: 8a5a7b8e1811
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 167
-  download_mbps: 0.12
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:31Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 132-ss-84.247.155.196
-  password: 3eOFeNssde7PYYMv
-  port: 80
-  server: 84.247.155.196
-  type: ss
-  skip-cert-verify: false
-  _fp: 55fbcc37b831
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 203
-  download_mbps: 0.52
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:28Z'
-  failure_reason: ''
-- name: 133-trojan-sclass-c2.catcat321.com
-  password: ca71cf46-cebd-42f1-8c1f-42f60dac6246
-  port: 20003
-  server: sclass-c2.catcat321.com
-  skip-cert-verify: false
-  sni: hk.catxstar.com
+  sni: uuu-2-8uuu.ccc3cosmo.top
   type: trojan
   udp: true
-  _fp: b74adbd8a80e
+  ws-opts:
+    headers:
+      Host: uuu-2-8uuu.ccc3cosmo.top
+    path: /images
+  _fp: b8906b0b7dda
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 163
-  download_mbps: 0.77
+  latency_ms: 202
+  download_mbps: 0.56
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:39:39Z'
+  tested_at: '2026-12-06T06:55:23Z'
   failure_reason: ''
-- name: 134-vless-8.210.92.38
-  server: 8.210.92.38
-  port: 443
-  type: vless
-  uuid: 4fc9dc3d-0d57-49e7-9bc0-e323165241bf
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: vhu6gifBQ8-hRzW1gqKFkEXDlQbf6Ex8kKj1FcxhmzA
-    short-id: d78318845237d9a9
-  servername: www.ebay.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
+- name: 128-trojan-179.255.123.150
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 2053
+  server: 179.255.123.150
   skip-cert-verify: false
-  _fp: c222acb03874
+  sni: hkk-2-8hhh.ccc3cosmo.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: hkk-2-8hhh.ccc3cosmo.top
+    path: /images
+  _fp: bf382f14237c
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 164
-  download_mbps: 0.16
+  latency_ms: 192
+  download_mbps: null
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:36:52Z'
+  tested_at: '2026-12-06T06:51:44Z'
   failure_reason: ''
-- name: 135-socks5-87.84.49.245
+- client-fingerprint: firefox
+  grpc-opts:
+    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
+  name: 129-vless-179.254.166.6
+  network: grpc
+  port: 443
+  server: 179.254.166.6
+  servername: voucherportal.cleanfoodshop.org
+  tls: true
+  type: vless
+  uuid: adbd32cd-5086-413b-bb93-66b01ac33f7c
+  skip-cert-verify: false
+  _fp: '503549934119'
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 209
+  download_mbps: 0.58
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:56Z'
+  failure_reason: ''
+- name: 130-http-fan.571589.xyz
+  port: 443
+  server: fan.571589.xyz
+  tls: true
+  type: http
+  skip-cert-verify: false
+  _fp: be6b6600a053
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 187
+  download_mbps: 0.13
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:02Z'
+  failure_reason: ''
+- name: 131-trojan-35.78.169.69
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: 35.78.169.69
+  skip-cert-verify: false
+  sni: uuu-2-8uuu.ccc3cosmo.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: uuu-2-8uuu.ccc3cosmo.top
+    path: /images
+  _fp: 9193cd99003b
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 213
+  download_mbps: 0.58
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:53:17Z'
+  failure_reason: ''
+- name: 132-vless-178.172.227.124
+  port: 10443
+  server: 178.172.227.124
+  tls: false
+  type: vless
+  uuid: 1af36694-b548-4b18-89a0-bc076eab4ed7
+  skip-cert-verify: false
+  _fp: 4887f9b7e187
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 219
+  download_mbps: 0.68
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:28Z'
+  failure_reason: ''
+- name: 133-trojan-206.189.151.133
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: 206.189.151.133
+  skip-cert-verify: false
+  sni: hkk-2-8hhh.ccc3cosmo.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: hkk-2-8hhh.ccc3cosmo.top
+    path: /images
+  _fp: 1070bf32a7ad
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 201
+  download_mbps: 0.48
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:50Z'
+  failure_reason: ''
+- name: 134-trojan-44.240.99.186
+  server: 44.240.99.186
+  port: 443
+  type: trojan
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  sni: 44-ml-2.ccc4vortex.top
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /images
+    headers:
+      Host: 44-ml-2.ccc4vortex.top
+  udp: true
+  _fp: ad1752bc4b84
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 204
+  download_mbps: 0.51
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:24Z'
+  failure_reason: ''
+- name: 135-socks5-151.246.109.86
+  password: 1pB7HV6u
+  port: 42000
+  server: 151.246.109.86
+  type: socks5
+  username: AJ3d9gJw
+  skip-cert-verify: false
+  _fp: 80a0ab715304
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 211
+  download_mbps: 0.43
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:16Z'
+  failure_reason: ''
+- name: 136-socks5-103.14.164.202
+  password: VAwyJQX0iKMJiyCw5UVK9wGH
+  port: 42000
+  server: 103.14.164.202
+  skip-cert-verify: false
+  type: socks5
+  username: route164JIa2CBPxfy
+  _fp: 5f1832243cb5
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 211
+  download_mbps: 0.45
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:56:39Z'
+  failure_reason: ''
+- name: 137-socks5-87.84.49.245
   password: YlRoWvE0dL_cUqS94wPeKnA4
   port: 62000
   server: 87.84.49.245
@@ -2692,13 +2725,104 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 207
-  download_mbps: 0.42
+  latency_ms: 216
+  download_mbps: 0.45
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:37:30Z'
+  tested_at: '2026-12-06T06:51:49Z'
   failure_reason: ''
-- name: 136-vless-196.242.3.9
+- name: 138-trojan-85.237.207.141
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: 85.237.207.141
+  skip-cert-verify: false
+  sni: 44-ml-2.ccc4vortex.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: 44-ml-2.ccc4vortex.top
+    path: /images
+  _fp: b5a7b465a34b
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 217
+  download_mbps: 0.51
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:37Z'
+  failure_reason: ''
+- alpn:
+  - h2
+  client-fingerprint: chrome
+  name: 139-vless-196.240.5.22
+  network: xhttp
+  port: 443
+  server: 196.240.5.22
+  servername: 7d01ce6f.ferrin.uk
+  tls: true
+  type: vless
+  udp: true
+  uuid: 7d01ce6f-a998-4f16-b76f-ca42461d44f3
+  skip-cert-verify: false
+  _fp: 4ed6a6710c7d
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 215
+  download_mbps: 0.43
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:46Z'
+  failure_reason: ''
+- name: 140-vless-104.18.37.228
+  network: ws
+  port: 8080
+  server: 104.18.37.228
+  tls: false
+  type: vless
+  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
+  ws-opts:
+    headers:
+      Host: free.nadun.store
+    path: /
+  skip-cert-verify: false
+  _fp: 17f8ef7165fd
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 223
+  download_mbps: 0.53
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:53:49Z'
+  failure_reason: ''
+- name: 141-vless-db66aft.ch1.h1clayd.click
+  server: db66aft.ch1.h1clayd.click
+  port: 443
+  type: vless
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  tls: true
+  reality-opts:
+    public-key: a2q7VwSkDG3F08gwMePswHnrmklQmTRx37KPIg4H2FY
+    short-id: 8e80a263986b5eac
+  servername: db66aft.ch1.h1clayd.click
+  client-fingerprint: firefox
+  network: tcp
+  skip-cert-verify: false
+  _fp: c9f4402159df
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 218
+  download_mbps: 0.28
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:46Z'
+  failure_reason: ''
+- name: 142-vless-196.242.3.9
   server: 196.242.3.9
   port: 443
   type: vless
@@ -2716,528 +2840,13 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 207
-  download_mbps: 0.2
+  latency_ms: 218
+  download_mbps: 0.3
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:42:09Z'
+  tested_at: '2026-12-06T06:55:25Z'
   failure_reason: ''
-- name: 137-trojan-3456f1.cloudflare.182682.xyz
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: 3456f1.cloudflare.182682.xyz
-  skip-cert-verify: false
-  sni: 44-ml-2.ccc4vortex.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: 44-ml-2.ccc4vortex.top
-    path: /images
-  _fp: 270382e3ec20
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 209
-  download_mbps: 0.45
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:30Z'
-  failure_reason: ''
-- name: 138-trojan-eukhost.com
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: eukhost.com
-  skip-cert-verify: false
-  sni: 0o3vr2n5k2.bpuk2026.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: 0o3vr2n5k2.bpuk2026.top
-    path: /images
-  _fp: b673aab348c1
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 158
-  download_mbps: 0.64
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:10Z'
-  failure_reason: ''
-- name: 139-socks5-121.169.46.116
-  port: 1090
-  server: 121.169.46.116
-  skip-cert-verify: false
-  type: socks5
-  username: T2clM0QlM0Q6
-  _fp: 8e37aa154310
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 166
-  download_mbps: 0.68
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:13Z'
-  failure_reason: ''
-- name: 140-trojan-23.147.232.7
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 2096
-  server: 23.147.232.7
-  skip-cert-verify: false
-  sni: hkk-2-8hhh.ccc3cosmo.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: hkk-2-8hhh.ccc3cosmo.top
-    path: /images
-  _fp: 7231bbb8c700
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 162
-  download_mbps: 0.64
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:53Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 141-ss-94.156.250.148
-  password: RexnBgU7EV5ADxG
-  port: 7001
-  server: 94.156.250.148
-  type: ss
-  skip-cert-verify: false
-  _fp: cc63162a562c
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 293
-  download_mbps: 1.06
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:34Z'
-  failure_reason: ''
-- name: 142-trojan-165.22.87.79
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: 165.22.87.79
-  skip-cert-verify: false
-  sni: 0o3vr2n5k2.bpuk2026.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: 0o3vr2n5k2.bpuk2026.top
-    path: /images
-  _fp: 3f9672dc8f9f
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 159
-  download_mbps: 0.6
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:07Z'
-  failure_reason: ''
-- name: 143-trojan-zhilegelian444.bpca2026.top
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: zhilegelian444.bpca2026.top
-  skip-cert-verify: false
-  sni: zhilegelian444.bpca2026.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: zhilegelian444.bpca2026.top
-    path: /images
-  _fp: 9d60f3431e9e
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 162
-  download_mbps: 0.63
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:33Z'
-  failure_reason: ''
-- name: 144-trojan-43651efe.cf.877774.xyz
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: 43651efe.cf.877774.xyz
-  skip-cert-verify: false
-  sni: hkk-2-8hhh.ccc3cosmo.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: hkk-2-8hhh.ccc3cosmo.top
-    path: /images
-  _fp: d909b75c097e
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 165
-  download_mbps: 0.64
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:57Z'
-  failure_reason: ''
-- name: 145-vless-84.235.244.108
-  network: ws
-  port: 22573
-  server: 84.235.244.108
-  servername: uae.unixzone.us
-  tls: false
-  type: vless
-  uuid: 39947382-3212-41c9-bc3a-589574ac8b23
-  ws-opts:
-    headers:
-      Host: uae.unixzone.us
-    path: /
-  skip-cert-verify: false
-  _fp: c71c33ca148b
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 213
-  download_mbps: 0.46
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:21Z'
-  failure_reason: ''
-- cipher: chacha20-ietf-poly1305
-  name: 146-ss-57.129.113.16
-  password: NcAXc0UZI6yQJE1p8QmOv8
-  port: 8388
-  server: 57.129.113.16
-  type: ss
-  skip-cert-verify: false
-  _fp: b83b20c4e731
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 229
-  download_mbps: 0.59
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:03Z'
-  failure_reason: ''
-- name: 147-socks5-151.246.108.69
-  password: fAgE2jqK
-  port: 42000
-  server: 151.246.108.69
-  type: socks5
-  username: h87527jJ
-  skip-cert-verify: false
-  _fp: 712569a7f7e1
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 232
-  download_mbps: 0.38
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:37Z'
-  failure_reason: ''
-- name: 148-vless-150.95.109.109
-  port: 2086
-  server: 150.95.109.109
-  tls: false
-  type: vless
-  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
-  skip-cert-verify: false
-  _fp: 19987385e0c1
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 219
-  download_mbps: 0.57
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:13Z'
-  failure_reason: ''
-- cipher: 2022-blake3-chacha20-poly1305
-  name: 149-ss-47.254.128.109
-  password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
-  port: 443
-  server: 47.254.128.109
-  type: ss
-  skip-cert-verify: false
-  _fp: 032167e8a754
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 138
-  download_mbps: 0.44
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:36:55Z'
-  failure_reason: ''
-- name: 150-socks5-103.14.164.202
-  password: VAwyJQX0iKMJiyCw5UVK9wGH
-  port: 42000
-  server: 103.14.164.202
-  skip-cert-verify: false
-  type: socks5
-  username: route164JIa2CBPxfy
-  _fp: 5f1832243cb5
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 234
-  download_mbps: 0.42
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:41:08Z'
-  failure_reason: ''
-- name: 151-trojan-77.239.98.161
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: 77.239.98.161
-  skip-cert-verify: false
-  sni: 0o3vr2n5k2.bpuk2026.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: 0o3vr2n5k2.bpuk2026.top
-    path: /images
-  _fp: e8cd9f8e8fa0
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 167
-  download_mbps: 0.6
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:13Z'
-  failure_reason: ''
-- name: 152-vless-13.140.56.100
-  network: ws
-  port: 14430
-  server: 13.140.56.100
-  tls: false
-  type: vless
-  uuid: 68512eac-cd53-4de3-8d1e-08f6e04af1a9
-  ws-opts:
-    headers:
-      Host: 13.140.56.100
-    path: /vless
-  skip-cert-verify: false
-  _fp: b592d2435617
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 234
-  download_mbps: 0.52
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:17Z'
-  failure_reason: ''
-- name: 153-trojan-141.98.41.28
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: 141.98.41.28
-  skip-cert-verify: false
-  sni: hkk-2-8hhh.ccc3cosmo.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: hkk-2-8hhh.ccc3cosmo.top
-    path: /images
-  _fp: d0bb654dd89c
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 174
-  download_mbps: 0.61
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:45Z'
-  failure_reason: ''
-- name: 154-trojan-t2w2t2w2.bpca2026.top
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: t2w2t2w2.bpca2026.top
-  skip-cert-verify: false
-  sni: t2w2t2w2.bpca2026.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: t2w2t2w2.bpca2026.top
-    path: /images
-  _fp: 567f10aeefb0
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 163
-  download_mbps: 0.53
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:28Z'
-  failure_reason: ''
-- name: 155-socks5-87.84.49.206
-  password: YlRoWvE0dL_cUqS94wPeKnA4
-  port: 62000
-  server: 87.84.49.206
-  skip-cert-verify: false
-  type: socks5
-  username: ks878449260d
-  _fp: 3e0ce2ce737e
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 208
-  download_mbps: 0.42
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:47Z'
-  failure_reason: ''
-- name: 156-trojan-179.255.123.150
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 2053
-  server: 179.255.123.150
-  skip-cert-verify: false
-  sni: hkk-2-8hhh.ccc3cosmo.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: hkk-2-8hhh.ccc3cosmo.top
-    path: /images
-  _fp: bf382f14237c
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 170
-  download_mbps: null
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:03Z'
-  failure_reason: ''
-- name: 157-vless-db66aft.ch1.h1clayd.click
-  server: db66aft.ch1.h1clayd.click
-  port: 443
-  type: vless
-  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
-  tls: true
-  reality-opts:
-    public-key: a2q7VwSkDG3F08gwMePswHnrmklQmTRx37KPIg4H2FY
-    short-id: 8e80a263986b5eac
-  servername: db66aft.ch1.h1clayd.click
-  client-fingerprint: firefox
-  network: tcp
-  skip-cert-verify: false
-  _fp: c9f4402159df
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 199
-  download_mbps: 0.68
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:41:39Z'
-  failure_reason: ''
-- cipher: chacha20-ietf-poly1305
-  name: 158-ss-102.37.156.224
-  password: aduB9HGxQHjA2SBMRjkHX6
-  port: 443
-  server: 102.37.156.224
-  type: ss
-  skip-cert-verify: false
-  _fp: ef961fbc8714
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 255
-  download_mbps: 0.44
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:25Z'
-  failure_reason: ''
-- cipher: chacha20-ietf-poly1305
-  name: 159-ss-102.133.165.160
-  password: Xsy8Ox4yOV3xLlpxtjzs3X
-  port: 16233
-  server: 102.133.165.160
-  type: ss
-  skip-cert-verify: false
-  _fp: e02d7921c782
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 257
-  download_mbps: 0.44
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:29Z'
-  failure_reason: ''
-- name: 160-vless-104.16.148.244
-  server: 104.16.148.244
-  port: 8080
-  type: vless
-  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
-  tls: false
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: free.nadun.store
-  udp: true
-  skip-cert-verify: false
-  _fp: 28a37862de87
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 190
-  download_mbps: 0.58
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:04Z'
-  failure_reason: ''
-- name: 161-vless-dsafdsdfg.whitenw.net
-  server: dsafdsdfg.whitenw.net
-  port: 12349
-  type: vless
-  uuid: de587e69-c294-4c6f-b529-0f40607b8838
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: mt7XdGPn1lYjNFEgI70w2ojlqYtCUuBiPchraqmeh3s
-    short-id: c9f29eea
-  servername: ligastavok.ru
-  client-fingerprint: safari
-  network: tcp
-  udp: true
-  skip-cert-verify: false
-  _fp: 2fe4ebd6b370
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 196
-  download_mbps: 0.62
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:42Z'
-  failure_reason: ''
-- name: 162-vless-196.242.10.64
+- name: 143-vless-196.242.10.64
   server: 196.242.10.64
   port: 443
   type: vless
@@ -3255,13 +2864,112 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 194
-  download_mbps: 0.59
+  latency_ms: 217
+  download_mbps: 0.38
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:37:00Z'
+  tested_at: '2026-12-06T06:51:00Z'
   failure_reason: ''
-- name: 163-vless-196.196.148.229
+- name: 144-vless-104.16.148.244
+  server: 104.16.148.244
+  port: 8080
+  type: vless
+  uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
+  tls: false
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: free.nadun.store
+  udp: true
+  skip-cert-verify: false
+  _fp: 28a37862de87
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 217
+  download_mbps: 0.5
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:05Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 145-ss-213.176.92.148
+  password: DgMywXKqojHXeuXY8hOJaYGPFcjweCIJeD5cdg/cUUY=
+  port: 40647
+  server: 213.176.92.148
+  type: ss
+  skip-cert-verify: false
+  _fp: 9d6ad128d787
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 205
+  download_mbps: 0.08
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:10Z'
+  failure_reason: ''
+- name: 146-vless-c2a3fcg.de27.hopnode.icu
+  server: c2a3fcg.de27.hopnode.icu
+  port: 443
+  type: vless
+  uuid: e3a5bf36-5607-4fc7-bd56-a11d335e204b
+  tls: true
+  reality-opts:
+    public-key: l9xUk5kMSafuW-cA6mn1lGqS4cgIL58RP-zv90C3j1s
+    short-id: 54a479e84023e8c0
+  servername: c2a3fcg.de27.hopnode.icu
+  client-fingerprint: firefox
+  network: grpc
+  grpc-opts:
+    grpc-mode: gun
+    grpc-service-name: 7b9452553f64
+  udp: true
+  skip-cert-verify: false
+  _fp: ca2c5644eee4
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 310
+  download_mbps: 1.02
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:55:22Z'
+  failure_reason: ''
+- name: 147-socks5-5.255.123.162
+  port: 1080
+  server: 5.255.123.162
+  type: socks5
+  skip-cert-verify: false
+  _fp: b1c8e2227fbc
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 148
+  download_mbps: 0.15
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:42Z'
+  failure_reason: ''
+- name: 148-socks5-87.84.49.206
+  password: YlRoWvE0dL_cUqS94wPeKnA4
+  port: 62000
+  server: 87.84.49.206
+  skip-cert-verify: false
+  type: socks5
+  username: ks878449260d
+  _fp: 3e0ce2ce737e
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 191
+  download_mbps: 0.46
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:56:17Z'
+  failure_reason: ''
+- name: 149-vless-196.196.148.229
   server: 196.196.148.229
   port: 443
   type: vless
@@ -3279,208 +2987,30 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 203
-  download_mbps: 0.6
+  latency_ms: 228
+  download_mbps: 0.42
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:41:53Z'
+  tested_at: '2026-12-06T06:55:05Z'
   failure_reason: ''
-- name: 164-vless-xray-dmr3b3hy-calm-maple-7.cloady.io
-  network: ws
-  port: 443
-  server: xray-dmr3b3hy-calm-maple-7.cloady.io
-  servername: xray-dmr3b3hy-calm-maple-7.cloady.io
-  tls: true
-  type: vless
-  uuid: 06a5afa1-2bbc-a5d1-1770-becd1089c636
-  ws-opts:
-    path: /0175469f14317d82
+- cipher: aes-256-gcm
+  name: 150-ss-51.222.155.113
+  password: Y6R9pAtvxxzmGC
+  port: 5601
+  server: 51.222.155.113
+  type: ss
   skip-cert-verify: false
-  _fp: 2e4ab6ad496b
+  _fp: 9e900a1c0347
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 229
-  download_mbps: 0.26
+  latency_ms: 220
+  download_mbps: 0.56
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:37:05Z'
+  tested_at: '2026-12-06T06:55:11Z'
   failure_reason: ''
-- alterId: 0
-  cipher: auto
-  name: 165-vmess-47.244.120.197
-  network: ws
-  port: 23026
-  server: 47.244.120.197
-  skip-cert-verify: false
-  tls: false
-  type: vmess
-  udp: true
-  uuid: b9de1bc9-baa7-41ac-86f7-ccd59695cb21
-  ws-opts:
-    headers:
-      Host: 47.244.120.197
-    path: /arki
-  _fp: 2b96a94bad01
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 164
-  download_mbps: 0.04
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:28Z'
-  failure_reason: ''
-- client-fingerprint: firefox
-  grpc-opts:
-    grpc-service-name: /grpc.reflection.v1alpha.ServerReflection/ServerReflectionInfo/
-  name: 166-vless-179.254.166.6
-  network: grpc
-  port: 443
-  server: 179.254.166.6
-  servername: voucherportal.cleanfoodshop.org
-  tls: true
-  type: vless
-  uuid: adbd32cd-5086-413b-bb93-66b01ac33f7c
-  skip-cert-verify: false
-  _fp: '503549934119'
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 290
-  download_mbps: 0.38
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:59Z'
-  failure_reason: ''
-- name: 167-socks5-2.26.204.46
-  password: pLBgZ2mOWDopvTI6CUWu5ZkI
-  port: 31003
-  server: 2.26.204.46
-  skip-cert-verify: false
-  type: socks5
-  username: socks
-  _fp: 557b999d3ac1
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 200
-  download_mbps: 0.51
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:59Z'
-  failure_reason: ''
-- name: 168-trojan-45.192.200.133
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: 45.192.200.133
-  skip-cert-verify: false
-  sni: uuu-2-8uuu.ccc3cosmo.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: uuu-2-8uuu.ccc3cosmo.top
-    path: /images
-  _fp: b8906b0b7dda
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 212
-  download_mbps: 0.55
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:03Z'
-  failure_reason: ''
-- name: 169-vless-152.69.226.63
-  network: ws
-  port: 25555
-  server: 152.69.226.63
-  tls: false
-  type: vless
-  uuid: 27c5483f-17f4-48ae-9a04-def53d88440d
-  ws-opts:
-    path: /
-  skip-cert-verify: false
-  _fp: 6ef25eb17827
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 298
-  download_mbps: 0.31
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:27Z'
-  failure_reason: ''
-- name: 170-trojan-35.78.169.69
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: 35.78.169.69
-  skip-cert-verify: false
-  sni: uuu-2-8uuu.ccc3cosmo.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: uuu-2-8uuu.ccc3cosmo.top
-    path: /images
-  _fp: 9193cd99003b
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 216
-  download_mbps: 0.54
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:03Z'
-  failure_reason: ''
-- name: 171-vless-95.128.71.79
-  network: ws
-  port: 14430
-  server: 95.128.71.79
-  tls: false
-  type: vless
-  uuid: 8cef7621-c6f0-486e-b51d-59c30c5b0b25
-  ws-opts:
-    headers:
-      Host: 95.128.71.79
-    path: /vless
-  skip-cert-verify: false
-  _fp: 45f85f629c50
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 326
-  download_mbps: 0.12
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:31Z'
-  failure_reason: ''
-- name: 172-vless-gery.dimoby.ir
-  network: ws
-  port: 80
-  server: gery.dimoby.ir
-  tls: false
-  type: vless
-  uuid: 3b91c6b2-d867-43ff-be4b-5d0fea797110
-  ws-opts:
-    headers:
-      Host: gery.dimoby.ir
-    path: /WEbSOCKLET
-  skip-cert-verify: false
-  _fp: 14502e853354
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 336
-  download_mbps: 0.39
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:44Z'
-  failure_reason: ''
-- name: 173-trojan-165.245.181.78
+- name: 151-trojan-165.245.181.78
   network: ws
   password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
   port: 443
@@ -3497,17 +3027,405 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 221
-  download_mbps: 0.39
+  latency_ms: 241
+  download_mbps: 0.49
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:37:49Z'
+  tested_at: '2026-12-06T06:51:31Z'
   failure_reason: ''
-- name: 174-trojan-206.189.151.133
+- name: 152-vless-cdn2.plumstatic.com
+  server: cdn2.plumstatic.com
+  port: 443
+  type: vless
+  uuid: c9c0a897-3a9a-461d-9185-50654ed88180
+  tls: true
+  servername: cdn2.plumstatic.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: cdn2.plumstatic.com
+  udp: true
+  skip-cert-verify: false
+  _fp: ca93fa9167ed
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 241
+  download_mbps: 0.36
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:22Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 153-ss-51.222.141.125
+  password: zDNVedRFPQexG9v
+  port: 445
+  server: 51.222.141.125
+  type: ss
+  skip-cert-verify: false
+  _fp: 4ac3c048ade0
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 372
+  download_mbps: 1.43
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:50Z'
+  failure_reason: ''
+- name: 154-vless-150.95.109.109
+  port: 2086
+  server: 150.95.109.109
+  tls: false
+  type: vless
+  uuid: b83faafc-cbb7-4655-99d4-2c4c39a49d1b
+  skip-cert-verify: false
+  _fp: 19987385e0c1
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 218
+  download_mbps: 0.5
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:35Z'
+  failure_reason: ''
+- alterId: 0
+  cipher: auto
+  name: 155-vmess-47.244.120.197
+  network: ws
+  port: 36703
+  server: 47.244.120.197
+  skip-cert-verify: false
+  tls: false
+  type: vmess
+  udp: true
+  uuid: 45b83519-9c4f-4052-a11b-02e017b636d4
+  ws-opts:
+    path: /arki
+  _fp: 1727809ad2c8
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 142
+  download_mbps: 0.09
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:17Z'
+  failure_reason: ''
+- name: 156-trojan-46.250.244.12
   network: ws
   password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
   port: 443
-  server: 206.189.151.133
+  server: 46.250.244.12
+  skip-cert-verify: false
+  sni: 44-ml-2.ccc4vortex.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: 44-ml-2.ccc4vortex.top
+    path: /images
+  _fp: e404547bcfe7
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 276
+  download_mbps: 0.34
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:41Z'
+  failure_reason: ''
+- name: 157-vless-13.143.137.15
+  server: 13.143.137.15
+  port: 31001
+  type: vless
+  uuid: 400a220c-4092-4a6c-96e5-55d63d88eb67
+  tls: true
+  flow: xtls-rprx-vision
+  reality-opts:
+    public-key: 2gPjlDKHzQ8r5bfg_m7ekyEOfyh16WxD21-1GZYISXc
+    short-id: 5bc6cbb663c9561d
+  servername: a7e9803d2255.j.cloudfront.hls.ttvnw.net
+  client-fingerprint: firefox
+  network: tcp
+  udp: true
+  skip-cert-verify: false
+  _fp: 59086c92c954
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 281
+  download_mbps: 0.45
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:55:31Z'
+  failure_reason: ''
+- name: 158-trojan-159.195.76.131
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: 159.195.76.131
+  skip-cert-verify: false
+  sni: uuu-2-8uuu.ccc3cosmo.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: uuu-2-8uuu.ccc3cosmo.top
+    path: /images
+  _fp: 50c385418166
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 299
+  download_mbps: 0.39
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:59Z'
+  failure_reason: ''
+- cipher: chacha20-ietf-poly1305
+  name: 159-ss-102.37.156.224
+  password: aduB9HGxQHjA2SBMRjkHX6
+  port: 443
+  server: 102.37.156.224
+  type: ss
+  skip-cert-verify: false
+  _fp: ef961fbc8714
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 284
+  download_mbps: 0.41
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:37Z'
+  failure_reason: ''
+- cipher: chacha20-ietf-poly1305
+  name: 160-ss-102.133.165.160
+  password: Xsy8Ox4yOV3xLlpxtjzs3X
+  port: 16233
+  server: 102.133.165.160
+  type: ss
+  skip-cert-verify: false
+  _fp: e02d7921c782
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 288
+  download_mbps: 0.41
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:42Z'
+  failure_reason: ''
+- name: 161-trojan-64.226.100.119
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: 64.226.100.119
+  skip-cert-verify: false
+  sni: 44-ml-2.ccc4vortex.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: 44-ml-2.ccc4vortex.top
+    path: /images
+  _fp: f7926725b647
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 306
+  download_mbps: 0.35
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:30Z'
+  failure_reason: ''
+- name: 162-trojan-179.43.156.121
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: 179.43.156.121
+  skip-cert-verify: false
+  sni: 44-ml-2.ccc4vortex.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: 44-ml-2.ccc4vortex.top
+    path: /images
+  _fp: 980e9284d981
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 308
+  download_mbps: 0.37
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:55:13Z'
+  failure_reason: ''
+- name: 163-vless-95.128.71.79
+  network: ws
+  port: 14430
+  server: 95.128.71.79
+  tls: false
+  type: vless
+  uuid: 8cef7621-c6f0-486e-b51d-59c30c5b0b25
+  ws-opts:
+    headers:
+      Host: 95.128.71.79
+    path: /vless
+  skip-cert-verify: false
+  _fp: 45f85f629c50
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 307
+  download_mbps: 0.13
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:32Z'
+  failure_reason: ''
+- name: 164-trojan-62.171.141.237
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 2053
+  server: 62.171.141.237
+  skip-cert-verify: false
+  sni: 44-ml-2.ccc4vortex.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: 44-ml-2.ccc4vortex.top
+    path: /images
+  _fp: 2136ae3b370b
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 319
+  download_mbps: 0.36
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:55:07Z'
+  failure_reason: ''
+- name: 165-anytls-im.lovehk.xyz
+  server: im.lovehk.xyz
+  port: 443
+  type: anytls
+  password: 186f91b5-400a-40aa-9c47-d811865a358c
+  udp: true
+  sni: im.lovehk.xyz
+  skip-cert-verify: false
+  _fp: 96d1ed802d25
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 347
+  download_mbps: 0.6
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:42Z'
+  failure_reason: ''
+- name: 166-trojan-213.239.156.175
+  server: 213.239.156.175
+  port: 443
+  type: trojan
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  sni: 44-ml-2.ccc4vortex.top
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /images
+    headers:
+      Host: 44-ml-2.ccc4vortex.top
+  udp: true
+  _fp: d884329aec2e
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 322
+  download_mbps: 0.37
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:18Z'
+  failure_reason: ''
+- name: 167-trojan-37.203.209.18
+  server: 37.203.209.18
+  port: 8443
+  type: trojan
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  sni: uuu-2-8uuu.ccc3cosmo.top
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /images
+    headers:
+      Host: uuu-2-8uuu.ccc3cosmo.top
+  udp: true
+  _fp: e645498c554c
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 334
+  download_mbps: 0.35
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:35Z'
+  failure_reason: ''
+- name: 168-trojan-5.223.51.84
+  server: 5.223.51.84
+  port: 443
+  type: trojan
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  sni: uuu-2-8uuu.ccc3cosmo.top
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /images
+    headers:
+      Host: uuu-2-8uuu.ccc3cosmo.top
+  udp: true
+  _fp: 6f71eb1b411e
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 336
+  download_mbps: 0.35
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:52:08Z'
+  failure_reason: ''
+- name: 169-trojan-206.189.146.48
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: 206.189.146.48
+  skip-cert-verify: false
+  sni: uuu-2-8uuu.ccc3cosmo.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: uuu-2-8uuu.ccc3cosmo.top
+    path: /images
+  _fp: f00af79c7fee
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 339
+  download_mbps: 0.33
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:53:38Z'
+  failure_reason: ''
+- name: 170-trojan-91.99.169.165
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 8443
+  server: 91.99.169.165
   skip-cert-verify: false
   sni: hkk-2-8hhh.ccc3cosmo.top
   type: trojan
@@ -3516,20 +3434,88 @@ proxies:
     headers:
       Host: hkk-2-8hhh.ccc3cosmo.top
     path: /images
-  _fp: 1070bf32a7ad
+  _fp: 4d07c82cf659
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 230
-  download_mbps: 0.45
+  latency_ms: 345
+  download_mbps: 0.33
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:39:23Z'
+  tested_at: '2026-12-06T06:51:38Z'
   failure_reason: ''
-- name: 175-vless-104.18.37.228
+- name: 171-trojan-47.250.81.46
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 2087
+  server: 47.250.81.46
+  skip-cert-verify: false
+  sni: uuu-2-8uuu.ccc3cosmo.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: uuu-2-8uuu.ccc3cosmo.top
+    path: /images
+  _fp: b2986cf8ea7a
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 347
+  download_mbps: 0.31
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:54:05Z'
+  failure_reason: ''
+- name: 172-vless-13.140.56.100
+  network: ws
+  port: 14430
+  server: 13.140.56.100
+  tls: false
+  type: vless
+  uuid: 68512eac-cd53-4de3-8d1e-08f6e04af1a9
+  ws-opts:
+    headers:
+      Host: 13.140.56.100
+    path: /vless
+  skip-cert-verify: false
+  _fp: b592d2435617
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 365
+  download_mbps: 0.38
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:53:30Z'
+  failure_reason: ''
+- name: 173-trojan-104.248.153.206
+  network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: 104.248.153.206
+  skip-cert-verify: false
+  sni: uuu-2-8uuu.ccc3cosmo.top
+  type: trojan
+  udp: true
+  ws-opts:
+    headers:
+      Host: uuu-2-8uuu.ccc3cosmo.top
+    path: /images
+  _fp: e2f5a3672380
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 376
+  download_mbps: 0.34
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:53:48Z'
+  failure_reason: ''
+- name: 174-vless-8.6.112.86
   network: ws
   port: 8080
-  server: 104.18.37.228
+  server: 8.6.112.86
   tls: false
   type: vless
   uuid: 990bf436-f1b9-4e7f-857d-14378acc4ae5
@@ -3538,17 +3524,17 @@ proxies:
       Host: free.nadun.store
     path: /
   skip-cert-verify: false
-  _fp: 17f8ef7165fd
+  _fp: 057331b20765
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 391
-  download_mbps: 0.59
+  latency_ms: 414
+  download_mbps: 0.6
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:39:36Z'
+  tested_at: '2026-12-06T06:53:45Z'
   failure_reason: ''
-- name: 176-vless-108.158.198.2
+- name: 175-vless-108.158.198.2
   server: 108.158.198.2
   port: 443
   type: vless
@@ -3569,376 +3555,37 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 356
-  download_mbps: 0.36
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:36:45Z'
-  failure_reason: ''
-- name: 177-vless-13.143.137.15
-  server: 13.143.137.15
-  port: 31001
-  type: vless
-  uuid: 400a220c-4092-4a6c-96e5-55d63d88eb67
-  tls: true
-  flow: xtls-rprx-vision
-  reality-opts:
-    public-key: 2gPjlDKHzQ8r5bfg_m7ekyEOfyh16WxD21-1GZYISXc
-    short-id: 5bc6cbb663c9561d
-  servername: a7e9803d2255.j.cloudfront.hls.ttvnw.net
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
-  skip-cert-verify: false
-  _fp: 59086c92c954
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 262
-  download_mbps: 0.54
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:42:16Z'
-  failure_reason: ''
-- name: 178-vless-cdn2.plumstatic.com
-  server: cdn2.plumstatic.com
-  port: 443
-  type: vless
-  uuid: c9c0a897-3a9a-461d-9185-50654ed88180
-  tls: true
-  servername: cdn2.plumstatic.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: cdn2.plumstatic.com
-  udp: true
-  skip-cert-verify: false
-  _fp: ca93fa9167ed
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 259
-  download_mbps: 0.37
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:48Z'
-  failure_reason: ''
-- name: 179-trojan-44.240.99.186
-  server: 44.240.99.186
-  port: 443
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: 44-ml-2.ccc4vortex.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-    headers:
-      Host: 44-ml-2.ccc4vortex.top
-  udp: true
-  _fp: ad1752bc4b84
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 265
-  download_mbps: 0.12
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:23Z'
-  failure_reason: ''
-- cipher: aes-256-gcm
-  name: 180-ss-51.222.155.113
-  password: Y6R9pAtvxxzmGC
-  port: 5601
-  server: 51.222.155.113
-  type: ss
-  skip-cert-verify: false
-  _fp: 9e900a1c0347
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 383
-  download_mbps: 0.35
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:38Z'
-  failure_reason: ''
-- name: 181-trojan-62.171.141.237
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 2053
-  server: 62.171.141.237
-  skip-cert-verify: false
-  sni: 44-ml-2.ccc4vortex.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: 44-ml-2.ccc4vortex.top
-    path: /images
-  _fp: 2136ae3b370b
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 302
-  download_mbps: 0.33
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:41Z'
-  failure_reason: ''
-- name: 182-trojan-179.43.156.121
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: 179.43.156.121
-  skip-cert-verify: false
-  sni: 44-ml-2.ccc4vortex.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: 44-ml-2.ccc4vortex.top
-    path: /images
-  _fp: 980e9284d981
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 312
-  download_mbps: 0.37
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:47Z'
-  failure_reason: ''
-- name: 183-trojan-159.195.76.131
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: 159.195.76.131
-  skip-cert-verify: false
-  sni: uuu-2-8uuu.ccc3cosmo.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: uuu-2-8uuu.ccc3cosmo.top
-    path: /images
-  _fp: 50c385418166
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 319
-  download_mbps: 0.13
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:36Z'
-  failure_reason: ''
-- name: 184-trojan-37.203.209.18
-  server: 37.203.209.18
-  port: 8443
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: uuu-2-8uuu.ccc3cosmo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-    headers:
-      Host: uuu-2-8uuu.ccc3cosmo.top
-  udp: true
-  _fp: e645498c554c
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 319
-  download_mbps: 0.38
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:56Z'
-  failure_reason: ''
-- name: 185-trojan-46.250.244.12
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: 46.250.244.12
-  skip-cert-verify: false
-  sni: 44-ml-2.ccc4vortex.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: 44-ml-2.ccc4vortex.top
-    path: /images
-  _fp: e404547bcfe7
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 321
-  download_mbps: 0.1
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:39:09Z'
-  failure_reason: ''
-- client-fingerprint: chrome
-  name: 186-vless-188.114.97.1
-  network: ws
-  port: 443
-  server: 188.114.97.1
-  servername: orc.a56.me
-  tls: true
-  type: vless
-  uuid: 7f3a9c21-4b8e-4d01-a502-1a2b3c4d0311
-  ws-opts:
-    headers:
-      Host: orc.a56.me
-    path: /cdnws
-  skip-cert-verify: false
-  _fp: c382fd85791f
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 498
-  download_mbps: 0.27
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:40:06Z'
-  failure_reason: ''
-- name: 187-trojan-64.226.100.119
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: 64.226.100.119
-  skip-cert-verify: false
-  sni: 44-ml-2.ccc4vortex.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: 44-ml-2.ccc4vortex.top
-    path: /images
-  _fp: f7926725b647
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 328
-  download_mbps: 0.12
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:48Z'
-  failure_reason: ''
-- name: 188-trojan-213.239.156.175
-  server: 213.239.156.175
-  port: 443
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: 44-ml-2.ccc4vortex.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-    headers:
-      Host: 44-ml-2.ccc4vortex.top
-  udp: true
-  _fp: d884329aec2e
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 328
-  download_mbps: 0.38
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:13Z'
-  failure_reason: ''
-- name: 189-trojan-88.218.92.205
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: 88.218.92.205
-  skip-cert-verify: false
-  sni: 0o3vr2n5k2.bpuk2026.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: 0o3vr2n5k2.bpuk2026.top
-    path: /images
-  _fp: 754858d097e7
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 336
-  download_mbps: 0.3
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:36:56Z'
-  failure_reason: ''
-- name: 190-trojan-91.99.169.165
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 8443
-  server: 91.99.169.165
-  skip-cert-verify: false
-  sni: hkk-2-8hhh.ccc3cosmo.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: hkk-2-8hhh.ccc3cosmo.top
-    path: /images
-  _fp: 4d07c82cf659
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 336
+  latency_ms: 380
   download_mbps: 0.34
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:37:56Z'
+  tested_at: '2026-12-06T06:55:36Z'
   failure_reason: ''
-- name: 191-anytls-im.lovehk.xyz
-  server: im.lovehk.xyz
+- name: 176-trojan-104.156.154.202
+  server: 104.156.154.202
   port: 443
-  type: anytls
-  password: 186f91b5-400a-40aa-9c47-d811865a358c
+  type: trojan
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  sni: 44-ml-2.ccc4vortex.top
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /images
+    headers:
+      Host: 44-ml-2.ccc4vortex.top
   udp: true
-  sni: im.lovehk.xyz
-  skip-cert-verify: false
-  _fp: 96d1ed802d25
+  _fp: b7faa6a2fd2a
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 362
-  download_mbps: 0.58
+  latency_ms: 213
+  download_mbps: 0.49
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:41:35Z'
-  failure_reason: ''
-- client-fingerprint: firefox
-  name: 192-vless-196.196.148.85
-  network: tcp
-  port: 443
-  reality-opts:
-    public-key: l-GzBDuNuhnjxoRlZqKvT7jAt_sbVAxhGFsAttO5kXs
-    short-id: 361d0dd59c70516f
-  server: 196.196.148.85
-  servername: 5d0319t.nl7.h1clayd.click
-  tls: true
-  type: vless
-  uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839
-  skip-cert-verify: false
-  _fp: d39a6d4a30a8
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 513
-  download_mbps: 0.2
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:37:20Z'
+  tested_at: '2026-12-06T06:51:28Z'
   failure_reason: ''
 - cipher: aes-256-gcm
-  name: 193-ss-51.222.200.165
+  name: 177-ss-51.222.200.165
   password: Y6R9pAtvxxzmGC
   port: 5000
   server: 51.222.200.165
@@ -3948,115 +3595,37 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 556
-  download_mbps: 0.63
+  latency_ms: 452
+  download_mbps: 0.24
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:40:31Z'
+  tested_at: '2026-12-06T06:55:04Z'
   failure_reason: ''
-- name: 194-trojan-89.22.233.52
-  server: 89.22.233.52
-  port: 443
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: uuu-2-8uuu.ccc3cosmo.top
-  skip-cert-verify: false
+- name: 178-trojan-23.227.38.99
   network: ws
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  port: 443
+  server: 23.227.38.99
+  skip-cert-verify: false
+  sni: uuu-2-8uuu.ccc3cosmo.top
+  type: trojan
+  udp: true
   ws-opts:
-    path: /images
     headers:
       Host: uuu-2-8uuu.ccc3cosmo.top
-  udp: true
-  _fp: 3ca4163ca5ca
+    path: /images
+  _fp: 8a6ce9cd54d5
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 372
+  latency_ms: 521
   download_mbps: 0.15
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:38:33Z'
-  failure_reason: ''
-- name: 195-trojan-47.250.81.46
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 2087
-  server: 47.250.81.46
-  skip-cert-verify: false
-  sni: uuu-2-8uuu.ccc3cosmo.top
-  type: trojan
-  udp: true
-  ws-opts:
-    headers:
-      Host: uuu-2-8uuu.ccc3cosmo.top
-    path: /images
-  _fp: b2986cf8ea7a
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 378
-  download_mbps: 0.14
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:41:01Z'
-  failure_reason: ''
-- name: 196-http-102.244.78.61
-  port: 8090
-  server: 102.244.78.61
-  skip-cert-verify: false
-  type: http
-  _fp: e7ba02a4bf8b
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 385
-  download_mbps: 0.38
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:41:03Z'
-  failure_reason: ''
-- name: 197-trojan-5.223.51.84
-  server: 5.223.51.84
-  port: 443
-  type: trojan
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  sni: uuu-2-8uuu.ccc3cosmo.top
-  skip-cert-verify: false
-  network: ws
-  ws-opts:
-    path: /images
-    headers:
-      Host: uuu-2-8uuu.ccc3cosmo.top
-  udp: true
-  _fp: 6f71eb1b411e
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 384
-  download_mbps: 0.14
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:18Z'
+  tested_at: '2026-12-06T06:54:56Z'
   failure_reason: ''
 - cipher: chacha20-ietf-poly1305
-  name: 198-ss-156.67.120.205
-  password: 29ZZXVa34x7sC48w9FKQ54UKHiJJGTVgKFppBRgviLrVCAYVVyKZdD3obbpjCyk31V5b2G2d7xzqmaPBFdcheCVB9UQ4ZghF
-  port: 51628
-  server: 156.67.120.205
-  type: ss
-  skip-cert-verify: false
-  _fp: ea2ca2ac709b
-  tcp_reachable: true
-  handshake_ok: true
-  proxy_request_ok: true
-  latency_ms: 550
-  download_mbps: 0.15
-  success_rate: 1.0
-  sample_count: 1
-  tested_at: '2026-12-06T00:38:40Z'
-  failure_reason: ''
-- cipher: chacha20-ietf-poly1305
-  name: 199-ss-23.230.52.119
+  name: 179-ss-23.230.52.119
   password: ijoUwfdnkz7mX4pWdkSpmEixTZCt2TRm1JDr4BSaBAWkLxYGoXBHXadFKY5D5ZfoVTwqsx46jCmEUDnQUizJDYrM7B5anhnu
   port: 42878
   server: 23.230.52.119
@@ -4066,57 +3635,75 @@ proxies:
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 681
-  download_mbps: 0.18
+  latency_ms: 617
+  download_mbps: 0.21
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:39:18Z'
+  tested_at: '2026-12-06T06:54:31Z'
   failure_reason: ''
-- name: 200-trojan-85.237.207.141
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
-  port: 443
-  server: 85.237.207.141
-  skip-cert-verify: false
-  sni: 44-ml-2.ccc4vortex.top
-  type: trojan
+- cipher: chacha20-ietf-poly1305
+  name: 180-ss-213.176.16.147
+  password: h4DvY5AJqopnzop4dSuyaegyGqOKNkNz
+  port: 1080
+  server: 213.176.16.147
+  type: ss
   udp: true
-  ws-opts:
-    headers:
-      Host: 44-ml-2.ccc4vortex.top
-    path: /images
-  _fp: b5a7b465a34b
+  skip-cert-verify: false
+  _fp: 8b54df5635ff
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 508
-  download_mbps: 0.48
+  latency_ms: 663
+  download_mbps: 0.21
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:38:58Z'
+  tested_at: '2026-12-06T06:55:59Z'
   failure_reason: ''
 - cipher: aes-256-gcm
-  name: 201-ss-51.222.155.32
-  password: g5MeD6Ft3CWlJId
-  port: 5003
-  server: 51.222.155.32
+  name: 181-ss-51.222.12.127
+  password: zDNVedRFPQexG9v
+  port: 445
+  server: 51.222.12.127
   type: ss
   skip-cert-verify: false
-  _fp: 01dcff05949d
+  _fp: 0a8f6dad23c6
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 886
-  download_mbps: 0.17
+  latency_ms: 633
+  download_mbps: 0.29
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:40:43Z'
+  tested_at: '2026-12-06T06:50:47Z'
   failure_reason: ''
-- name: 202-trojan-104.248.153.206
+- name: 182-trojan-167.233.92.34
+  server: 167.233.92.34
+  port: 443
+  type: trojan
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  sni: uuu-2-8uuu.ccc3cosmo.top
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /images
+    headers:
+      Host: uuu-2-8uuu.ccc3cosmo.top
+  udp: true
+  _fp: fa268155ae20
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 310
+  download_mbps: 0.36
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:54Z'
+  failure_reason: ''
+- name: 183-trojan-193.219.97.183
   network: ws
   password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
   port: 443
-  server: 104.248.153.206
+  server: 193.219.97.183
   skip-cert-verify: false
   sni: uuu-2-8uuu.ccc3cosmo.top
   type: trojan
@@ -4125,38 +3712,79 @@ proxies:
     headers:
       Host: uuu-2-8uuu.ccc3cosmo.top
     path: /images
-  _fp: e2f5a3672380
+  _fp: 654d797cd28e
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 837
+  latency_ms: 325
+  download_mbps: 0.36
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:53:05Z'
+  failure_reason: ''
+- cipher: aes-256-gcm
+  name: 184-ss-51.79.85.185
+  password: cdBIDV42DCwnfIN
+  port: 8118
+  server: 51.79.85.185
+  type: ss
+  skip-cert-verify: false
+  _fp: 6522abfe8ec4
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 763
   download_mbps: 0.13
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:40:43Z'
+  tested_at: '2026-12-06T06:54:52Z'
   failure_reason: ''
-- name: 203-trojan-206.189.146.48
-  network: ws
-  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+- name: 185-vless-e60764t.pl2.safetunn.shop
+  server: e60764t.pl2.safetunn.shop
   port: 443
-  server: 206.189.146.48
-  skip-cert-verify: false
-  sni: uuu-2-8uuu.ccc3cosmo.top
-  type: trojan
+  type: vless
+  uuid: fa68695f-0b9a-444b-9c7a-654cdc44203d
+  tls: true
+  reality-opts:
+    public-key: PELR6pxfhmhxKDgNzqGSF8TmZvlPs4qTzy6kPHcfDxU
+    short-id: e28362d4f89cc20d
+  servername: e60764t.pl2.safetunn.shop
+  client-fingerprint: chrome
+  network: tcp
   udp: true
-  ws-opts:
-    headers:
-      Host: uuu-2-8uuu.ccc3cosmo.top
-    path: /images
-  _fp: f00af79c7fee
+  skip-cert-verify: false
+  _fp: 955d0ef192dc
   tcp_reachable: true
   handshake_ok: true
   proxy_request_ok: true
-  latency_ms: 881
-  download_mbps: 0.12
+  latency_ms: 432
+  download_mbps: 0.23
   success_rate: 1.0
   sample_count: 1
-  tested_at: '2026-12-06T00:40:27Z'
+  tested_at: '2026-12-06T06:54:57Z'
+  failure_reason: ''
+- name: 186-trojan-43.174.195.1
+  server: 43.174.195.1
+  port: 443
+  type: trojan
+  password: 918cca0d-641f-4160-b3d2-1e48c15d1dd0
+  sni: 44-ml-2.ccc4vortex.top
+  skip-cert-verify: false
+  network: ws
+  ws-opts:
+    path: /images
+    headers:
+      Host: 44-ml-2.ccc4vortex.top
+  udp: true
+  _fp: 0b3ce8affbe3
+  tcp_reachable: true
+  handshake_ok: true
+  proxy_request_ok: true
+  latency_ms: 479
+  download_mbps: 0.24
+  success_rate: 1.0
+  sample_count: 1
+  tested_at: '2026-12-06T06:51:10Z'
   failure_reason: ''
 proxy-groups:
 - name: 🚀 节点选择
@@ -4171,209 +3799,192 @@ proxy-groups:
   tolerance: 50
   lazy: true
   proxies:
-  - 001-vless-104.26.13.31
-  - 002-vless-144.34.171.49
-  - 003-vless-104.18.109.147
-  - 004-vmess-188.114.99.137
-  - 005-vmess-www.shopify.com
-  - 006-vless-kozel.cc.cd
-  - 007-http-fan.365747.xyz
-  - 008-vless-kozel.cc.cd
-  - 009-vless-www.gov.se
-  - 010-vless-172.67.74.177
-  - 011-trojan-www.wto.org
-  - 012-vmess-104.18.42.163
-  - 013-vmess-172.64.145.93
-  - 014-trojan-23.227.38.99
-  - 015-vmess-134.195.196.211
-  - 016-vmess-172.67.190.164
-  - 017-vless-www.visa.com
-  - 018-vless-162.159.152.4
-  - 019-trojan-44tgt5.cloudflare.182682.xyz
-  - 020-trojan-132.243.28.205
-  - 021-vmess-67.220.95.3
-  - 022-vmess-38.110.1.246
-  - 023-vless-104.21.87.20
-  - 024-trojan-172.86.126.128
-  - 025-vmess-129.146.143.80
-  - 026-vmess-67.220.85.46
-  - 027-trojan-141.98.41.80
-  - 028-vmess-38.91.107.49
-  - 029-vmess-84.17.41.2
-  - 030-vmess-23.162.200.198
-  - 031-http-brd.superproxy.io
-  - 032-http-brd.superproxy.io
-  - 033-http-brd.superproxy.io
-  - 034-http-brd.superproxy.io
-  - 035-http-brd.superproxy.io
-  - 036-socks5-72.57.228.30
-  - 037-ss-51.222.136.236
-  - 038-ss-51.222.12.127
+  - 001-vless-www.visa.com
+  - 002-vless-kozel.cc.cd
+  - 003-vless-kozel.cc.cd
+  - 004-trojan-104.18.35.86
+  - 005-vless-144.34.171.49
+  - 006-trojan-141.98.41.80
+  - 007-trojan-132.243.28.205
+  - 008-trojan-172.86.126.128
+  - 009-trojan-44tgt5.cloudflare.182682.xyz
+  - 010-vmess-38.110.1.246
+  - 011-vmess-104.18.42.163
+  - 012-http-brd.superproxy.io
+  - 013-trojan-141.98.41.29
+  - 014-vmess-188.114.99.137
+  - 015-http-brd.superproxy.io
+  - 016-http-brd.superproxy.io
+  - 017-http-brd.superproxy.io
+  - 018-vmess-129.146.143.80
+  - 019-http-brd.superproxy.io
+  - 020-http-brd.superproxy.io
+  - 021-http-brd.superproxy.io
+  - 022-http-brd.superproxy.io
+  - 023-http-brd.superproxy.io
+  - 024-vmess-www.shopify.com
+  - 025-vmess-84.17.41.2
+  - 026-vmess-23.162.200.198
+  - 027-vmess-134.195.196.211
+  - 028-vmess-172.67.190.164
+  - 029-vmess-67.220.85.46
+  - 030-vmess-172.64.145.93
+  - 031-ss-51.222.136.236
+  - 032-vmess-172.245.106.236
+  - 033-vless-104.21.87.20
+  - 034-vmess-38.91.107.49
+  - 035-vmess-172.245.106.236
+  - 036-socks5-144.225.47.8
+  - 037-socks5-216.132.114.27
+  - 038-socks5-72.57.228.30
   - 039-socks5-72.57.228.87
-  - 040-vmess-172.245.106.236
-  - 041-ss-51.222.141.125
-  - 042-trojan-141.98.41.29
-  - 043-vmess-172.245.106.236
-  - 044-http-brd.superproxy.io
-  - 045-http-brd.superproxy.io
-  - 046-http-brd.superproxy.io
-  - 047-http-brd.superproxy.io
-  - 048-socks5-103.248.150.238
-  - 049-ss-38.114.120.221
-  - 050-ss-151.241.19.29
+  - 040-http-154.26.192.123
+  - 041-anytls-ip5.934618.xyz
+  - 042-socks5-103.248.150.238
+  - 043-trojan-216.238.79.83
+  - 044-trojan-107.170.49.53
+  - 045-ss-198.244.201.129
+  - 046-ss-198.244.202.215
+  - 047-ss-151.241.19.36
+  - 048-ss-84.247.155.196
+  - 049-vless-edge.bookmai.com
+  - 050-ss-38.114.120.221
   - 051-ss-142.202.51.22
-  - 052-ss-151.241.19.36
-  - 053-ss-185.176.206.9
-  - 054-ss-89.127.4.161
-  - 055-ss-213.202.208.199
-  - 056-ss-198.244.202.215
-  - 057-vless-sc-thenetherlands1.09vpn.com
-  - 058-socks5-5.255.113.177
-  - 059-ss-198.244.201.129
-  - 060-http-nl205.freeconnect.link
-  - 061-vless-159.195.207.238
-  - 062-trojan-216.238.79.83
-  - 063-vless-edge.bookmai.com
-  - 064-ss-38.109.228.110
+  - 052-trojan-eukhost.com
+  - 053-ss-94.156.250.148
+  - 054-ss-185.176.206.9
+  - 055-vless-57.129.41.216
+  - 056-ss-47.245.40.193
+  - 057-ss-82.38.31.46
+  - 058-ss-82.38.31.162
+  - 059-ss-82.38.31.181
+  - 060-ss-151.241.19.29
+  - 061-ss-82.38.31.216
+  - 062-vmess-149.88.23.202
+  - 063-ss-23.162.152.22
+  - 064-http-nl205.freeconnect.link
   - 065-ss-167.17.64.27
-  - 066-ss-172.99.189.142
-  - 067-ss-23.162.152.22
-  - 068-ss-167.17.64.175
-  - 069-ss-82.38.31.46
-  - 070-vless-138.124.86.230
-  - 071-ss-82.38.31.181
-  - 072-ss-202.50.253.90
-  - 073-ss-167.17.64.22
-  - 074-ss-82.38.31.162
-  - 075-ss-202.50.253.99
-  - 076-ss-202.50.253.45
-  - 077-ss-79.127.184.104
-  - 078-ss-82.38.31.216
-  - 079-ss-202.50.253.72
-  - 080-ss-202.50.253.54
-  - 081-ss-47.254.170.95
-  - 082-ss-202.50.253.63
-  - 083-ss-202.50.253.27
-  - 084-ss-202.50.253.36
-  - 085-ss-202.50.253.18
-  - 086-ss-23.166.88.127
-  - 087-ss-108.181.121.170
-  - 088-ss-202.50.253.81
-  - 089-ss-186.190.215.251
-  - 090-ss-82.38.31.207
-  - 091-ss-138.199.55.243
-  - 092-vless-152.228.162.19
-  - 093-ss-82.110.60.9
-  - 094-vless-179.254.166.7
-  - 095-ss-152.53.1.57
-  - 096-anytls-ip5.934618.xyz
-  - 097-ss-47.254.149.88
-  - 098-trojan-107.170.49.53
-  - 099-vless-94.185.83.38
-  - 100-vless-57.129.41.216
-  - 101-ss-213.176.92.148
-  - 102-vless-179.254.166.8
-  - 103-ss-185.164.175.81
-  - 104-ss-47.245.40.193
-  - 105-vless-45.144.234.157
-  - 106-vless-196.240.5.22
-  - 107-vless-c2a3fcg.de27.hopnode.icu
-  - 108-ss-141.98.101.181
-  - 109-ss-141.98.101.178
-  - 110-vless-OV-Germany1.09vpn.com
-  - 111-vless-178.172.227.124
-  - 112-ss-47.254.143.169
-  - 113-vmess-149.88.23.202
-  - 114-vmess-149.88.23.207
-  - 115-vless-cdn.plumstatic.com
-  - 116-ss-149.88.106.74
-  - 117-ss-149.88.107.74
-  - 118-ss-149.88.107.47
-  - 119-vless-8.6.112.86
-  - 120-ss-82.38.31.212
-  - 121-vless-e8024et.de34.nodegate.club
-  - 122-trojan-131.196.254.151
-  - 123-socks5-69.16.157.244
-  - 124-ss-82.38.31.180
-  - 125-vless-OV-France1.09vpn.com
-  - 126-vless-178.172.227.228
-  - 127-ss-130.49.189.158
-  - 128-ss-213.176.16.147
-  - 129-vless-ger10.starmy.store
-  - 130-vless-6484e3g.ch3.nodegate.club
-  - 131-ss-211.233.33.228
-  - 132-ss-84.247.155.196
-  - 133-trojan-sclass-c2.catcat321.com
-  - 134-vless-8.210.92.38
-  - 135-socks5-87.84.49.245
-  - 136-vless-196.242.3.9
-  - 137-trojan-3456f1.cloudflare.182682.xyz
-  - 138-trojan-eukhost.com
-  - 139-socks5-121.169.46.116
-  - 140-trojan-23.147.232.7
-  - 141-ss-94.156.250.148
-  - 142-trojan-165.22.87.79
-  - 143-trojan-zhilegelian444.bpca2026.top
-  - 144-trojan-43651efe.cf.877774.xyz
-  - 145-vless-84.235.244.108
-  - 146-ss-57.129.113.16
-  - 147-socks5-151.246.108.69
-  - 148-vless-150.95.109.109
-  - 149-ss-47.254.128.109
-  - 150-socks5-103.14.164.202
-  - 151-trojan-77.239.98.161
-  - 152-vless-13.140.56.100
-  - 153-trojan-141.98.41.28
-  - 154-trojan-t2w2t2w2.bpca2026.top
-  - 155-socks5-87.84.49.206
-  - 156-trojan-179.255.123.150
-  - 157-vless-db66aft.ch1.h1clayd.click
-  - 158-ss-102.37.156.224
-  - 159-ss-102.133.165.160
-  - 160-vless-104.16.148.244
-  - 161-vless-dsafdsdfg.whitenw.net
-  - 162-vless-196.242.10.64
-  - 163-vless-196.196.148.229
-  - 164-vless-xray-dmr3b3hy-calm-maple-7.cloady.io
-  - 165-vmess-47.244.120.197
-  - 166-vless-179.254.166.6
-  - 167-socks5-2.26.204.46
-  - 168-trojan-45.192.200.133
-  - 169-vless-152.69.226.63
-  - 170-trojan-35.78.169.69
-  - 171-vless-95.128.71.79
-  - 172-vless-gery.dimoby.ir
-  - 173-trojan-165.245.181.78
-  - 174-trojan-206.189.151.133
-  - 175-vless-104.18.37.228
-  - 176-vless-108.158.198.2
-  - 177-vless-13.143.137.15
-  - 178-vless-cdn2.plumstatic.com
-  - 179-trojan-44.240.99.186
-  - 180-ss-51.222.155.113
-  - 181-trojan-62.171.141.237
-  - 182-trojan-179.43.156.121
-  - 183-trojan-159.195.76.131
-  - 184-trojan-37.203.209.18
-  - 185-trojan-46.250.244.12
-  - 186-vless-188.114.97.1
-  - 187-trojan-64.226.100.119
-  - 188-trojan-213.239.156.175
-  - 189-trojan-88.218.92.205
-  - 190-trojan-91.99.169.165
-  - 191-anytls-im.lovehk.xyz
-  - 192-vless-196.196.148.85
-  - 193-ss-51.222.200.165
-  - 194-trojan-89.22.233.52
-  - 195-trojan-47.250.81.46
-  - 196-http-102.244.78.61
-  - 197-trojan-5.223.51.84
-  - 198-ss-156.67.120.205
-  - 199-ss-23.230.52.119
-  - 200-trojan-85.237.207.141
-  - 201-ss-51.222.155.32
-  - 202-trojan-104.248.153.206
-  - 203-trojan-206.189.146.48
+  - 066-ss-38.109.228.110
+  - 067-ss-167.17.64.175
+  - 068-vmess-149.88.23.207
+  - 069-ss-167.17.64.22
+  - 070-ss-202.50.253.45
+  - 071-ss-202.50.253.63
+  - 072-ss-82.38.31.207
+  - 073-ss-149.88.107.74
+  - 074-ss-202.50.253.27
+  - 075-ss-23.166.88.127
+  - 076-ss-149.88.106.74
+  - 077-ss-149.88.107.47
+  - 078-trojan-43651efe.cf.877774.xyz
+  - 079-ss-202.50.253.18
+  - 080-ss-202.50.253.72
+  - 081-ss-186.190.215.251
+  - 082-trojan-23.147.232.7
+  - 083-ss-172.99.189.142
+  - 084-ss-185.164.175.81
+  - 085-ss-138.199.55.243
+  - 086-ss-202.50.253.90
+  - 087-ss-79.127.184.104
+  - 088-trojan-zhilegelian444.bpca2026.top
+  - 089-ss-202.50.253.36
+  - 090-vless-179.254.166.7
+  - 091-ss-82.110.60.9
+  - 092-ss-202.50.253.99
+  - 093-vless-138.124.86.230
+  - 094-ss-202.50.253.81
+  - 095-ss-202.50.253.54
+  - 096-ss-108.181.121.170
+  - 097-vless-45.144.234.157
+  - 098-vless-94.185.83.38
+  - 099-vless-sc-thenetherlands1.09vpn.com
+  - 100-trojan-131.196.254.151
+  - 101-vless-SC-TheNetherlands1.09vpn.com
+  - 102-ss-152.53.1.57
+  - 103-ss-57.129.113.16
+  - 104-vless-179.254.166.8
+  - 105-vless-gery.dimoby.ir
+  - 106-vless-159.195.207.238
+  - 107-ss-141.98.101.181
+  - 108-trojan-sclass-c2.catcat321.com
+  - 109-ss-47.254.149.216
+  - 110-ss-141.98.101.178
+  - 111-vless-152.69.226.63
+  - 112-ss-47.254.170.95
+  - 113-trojan-165.22.87.79
+  - 114-vless-8.210.92.38
+  - 115-ss-82.38.31.180
+  - 116-vless-ov-france1.09vpn.com
+  - 117-ss-89.127.4.161
+  - 118-socks5-69.16.157.244
+  - 119-ss-82.38.31.212
+  - 120-socks5-2.26.204.46
+  - 121-trojan-141.98.41.28
+  - 122-vless-5.178.109.174
+  - 123-vless-cdn.plumstatic.com
+  - 124-trojan-3456f1.cloudflare.182682.xyz
+  - 125-ss-211.233.33.228
+  - 126-vless-6484e3g.ch3.nodegate.club
+  - 127-trojan-45.192.200.133
+  - 128-trojan-179.255.123.150
+  - 129-vless-179.254.166.6
+  - 130-http-fan.571589.xyz
+  - 131-trojan-35.78.169.69
+  - 132-vless-178.172.227.124
+  - 133-trojan-206.189.151.133
+  - 134-trojan-44.240.99.186
+  - 135-socks5-151.246.109.86
+  - 136-socks5-103.14.164.202
+  - 137-socks5-87.84.49.245
+  - 138-trojan-85.237.207.141
+  - 139-vless-196.240.5.22
+  - 140-vless-104.18.37.228
+  - 141-vless-db66aft.ch1.h1clayd.click
+  - 142-vless-196.242.3.9
+  - 143-vless-196.242.10.64
+  - 144-vless-104.16.148.244
+  - 145-ss-213.176.92.148
+  - 146-vless-c2a3fcg.de27.hopnode.icu
+  - 147-socks5-5.255.123.162
+  - 148-socks5-87.84.49.206
+  - 149-vless-196.196.148.229
+  - 150-ss-51.222.155.113
+  - 151-trojan-165.245.181.78
+  - 152-vless-cdn2.plumstatic.com
+  - 153-ss-51.222.141.125
+  - 154-vless-150.95.109.109
+  - 155-vmess-47.244.120.197
+  - 156-trojan-46.250.244.12
+  - 157-vless-13.143.137.15
+  - 158-trojan-159.195.76.131
+  - 159-ss-102.37.156.224
+  - 160-ss-102.133.165.160
+  - 161-trojan-64.226.100.119
+  - 162-trojan-179.43.156.121
+  - 163-vless-95.128.71.79
+  - 164-trojan-62.171.141.237
+  - 165-anytls-im.lovehk.xyz
+  - 166-trojan-213.239.156.175
+  - 167-trojan-37.203.209.18
+  - 168-trojan-5.223.51.84
+  - 169-trojan-206.189.146.48
+  - 170-trojan-91.99.169.165
+  - 171-trojan-47.250.81.46
+  - 172-vless-13.140.56.100
+  - 173-trojan-104.248.153.206
+  - 174-vless-8.6.112.86
+  - 175-vless-108.158.198.2
+  - 176-trojan-104.156.154.202
+  - 177-ss-51.222.200.165
+  - 178-trojan-23.227.38.99
+  - 179-ss-23.230.52.119
+  - 180-ss-213.176.16.147
+  - 181-ss-51.222.12.127
+  - 182-trojan-167.233.92.34
+  - 183-trojan-193.219.97.183
+  - 184-ss-51.79.85.185
+  - 185-vless-e60764t.pl2.safetunn.shop
+  - 186-trojan-43.174.195.1
 - name: 🎯 全球直连
   type: select
   proxies:
