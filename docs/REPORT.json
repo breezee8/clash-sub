@@ -1,9 +1,9 @@
 {
  "meta": {
-  "generated_at": "2026-12-06T12:48:23Z",
-  "run_id": "47650679471",
-  "commit": "635bd544",
-  "duration_sec": 414.5,
+  "generated_at": "2026-12-06T18:38:05Z",
+  "run_id": "47685662669",
+  "commit": "1dedf432",
+  "duration_sec": 456.1,
   "engine": "clash-sub 2.0"
  },
  "sources": {
@@ -33,7 +33,7 @@
    },
    "barabama": {
     "ok": true,
-    "items": 305,
+    "items": 355,
     "error": ""
    },
    "w1770946466": {
@@ -43,12 +43,12 @@
    },
    "mahdibland": {
     "ok": true,
-    "items": 123,
+    "items": 121,
     "error": ""
    },
    "peasoft": {
     "ok": true,
-    "items": 0,
+    "items": 13,
     "error": ""
    },
    "ripaojiedian": {
@@ -59,37 +59,37 @@
   }
  },
  "funnel": {
-  "candidates": 2821,
-  "parsed": 2821,
-  "deduped": 2821,
-  "security_passed": 2459,
-  "security_rejected": 362,
-  "tcp_reachable": 696,
-  "handshake_ok": 109,
-  "proxy_request_ok": 106,
-  "download_tested": 103,
-  "published_max": 106
+  "candidates": 2882,
+  "parsed": 2882,
+  "deduped": 2882,
+  "security_passed": 2512,
+  "security_rejected": 370,
+  "tcp_reachable": 693,
+  "handshake_ok": 99,
+  "proxy_request_ok": 97,
+  "download_tested": 95,
+  "published_max": 97
  },
  "security": {
   "reject_by_code": {
-   "ip_literal_sni": 33,
+   "ip_literal_sni": 37,
    "ss_plugin_present": 1,
    "protocol_not_allowed": 7,
    "denied_ip:loopback": 11,
-   "dns_unresolved": 302,
+   "dns_unresolved": 306,
    "invalid_domain": 8
   },
   "dropped_fields": {
    "x-toolall-mihomo": 15,
-   "tls": 94,
-   "skip-cert-verify": 13,
-   "servername": 18,
-   "sni": 6,
+   "tls": 102,
+   "skip-cert-verify": 17,
+   "servername": 25,
+   "sni": 7,
    "client-fingerprint": 1,
-   "encryption": 145,
+   "encryption": 143,
    "auth": 47,
-   "xhttp-opts": 25,
-   "alpn": 4,
+   "xhttp-opts": 26,
+   "alpn": 3,
    "username": 1,
    "security": 11,
    "headerType": 7,
@@ -98,106 +98,106 @@
    "fp": 4,
    "ech": 2,
    "insecure": 4,
-   "http-opts": 6,
+   "http-opts": 4,
    "network": 3,
-   "sub_tag": 75
+   "sub_tag": 87
   },
   "rewritten_fields": {
-   "skip-cert-verify": 1387
+   "skip-cert-verify": 1410
   }
  },
  "tests": {
-  "sample_total": 1835,
+  "sample_total": 1843,
   "latency_ms": {
-   "count": 109,
-   "min": 3,
-   "median": 102,
-   "max": 1189,
+   "count": 99,
+   "min": 22,
+   "median": 137,
+   "max": 1458,
    "dist": [
     {
      "label": "<100ms",
-     "count": 44
+     "count": 11
     },
     {
      "label": "100-300ms",
-     "count": 55
+     "count": 75
     },
     {
      "label": "300-800ms",
-     "count": 6
+     "count": 10
     },
     {
      "label": ">=800ms",
-     "count": 4
+     "count": 3
     }
    ]
   },
   "download_mbps": {
-   "count": 103,
-   "min": 0.05,
-   "max": 13.17,
+   "count": 95,
+   "min": 0.04,
+   "max": 4.79,
    "dist": [
     {
      "label": "<0.5",
-     "count": 26
+     "count": 27
     },
     {
      "label": "0.5-2",
-     "count": 66
+     "count": 59
     },
     {
      "label": "2-5",
-     "count": 7
+     "count": 9
     },
     {
      "label": ">=5",
-     "count": 4
+     "count": 0
     }
    ]
   }
  },
  "protocols": {
   "vmess": 15,
-  "socks5": 6,
-  "ss": 59,
-  "anytls": 3,
+  "ss": 57,
+  "socks5": 4,
+  "anytls": 1,
   "http": 3,
-  "vless": 19,
+  "vless": 16,
   "trojan": 1
  },
  "subscriptions": {
   "mobile.yaml": {
-   "count": 106,
+   "count": 97,
    "ok": true,
    "error": "",
    "published": true
   },
   "desktop.yaml": {
-   "count": 106,
+   "count": 97,
    "ok": true,
    "error": "",
    "published": true
   },
   "fast.yaml": {
-   "count": 69,
+   "count": 52,
    "ok": true,
    "error": "",
    "published": true
   },
   "stable.yaml": {
-   "count": 98,
+   "count": 88,
    "ok": true,
    "error": "",
    "published": true
   },
   "mobile-compat.yaml": {
-   "count": 84,
+   "count": 80,
    "ok": true,
    "error": "",
    "published": true
   },
   "desktop-compat.yaml": {
-   "count": 84,
+   "count": 80,
    "ok": true,
    "error": "",
    "published": true
