@@ -1,9 +1,9 @@
 {
  "meta": {
-  "generated_at": "2026-12-06T06:56:51Z",
-  "run_id": "47619729844",
-  "commit": "9c0481dc",
-  "duration_sec": 505.7,
+  "generated_at": "2026-12-06T12:48:23Z",
+  "run_id": "47650679471",
+  "commit": "635bd544",
+  "duration_sec": 414.5,
   "engine": "clash-sub 2.0"
  },
  "sources": {
@@ -18,7 +18,7 @@
    },
    "ermaozi": {
     "ok": true,
-    "items": 405,
+    "items": 357,
     "error": ""
    },
    "pawdroid": {
@@ -33,7 +33,7 @@
    },
    "barabama": {
     "ok": true,
-    "items": 306,
+    "items": 305,
     "error": ""
    },
    "w1770946466": {
@@ -48,33 +48,33 @@
    },
    "peasoft": {
     "ok": true,
-    "items": 7,
+    "items": 0,
     "error": ""
    },
    "ripaojiedian": {
     "ok": true,
-    "items": 20,
+    "items": 12,
     "error": ""
    }
   }
  },
  "funnel": {
-  "candidates": 2885,
-  "parsed": 2885,
-  "deduped": 2885,
-  "security_passed": 2515,
-  "security_rejected": 370,
-  "tcp_reachable": 699,
-  "handshake_ok": 187,
-  "proxy_request_ok": 186,
-  "download_tested": 183,
-  "published_max": 186
+  "candidates": 2821,
+  "parsed": 2821,
+  "deduped": 2821,
+  "security_passed": 2459,
+  "security_rejected": 362,
+  "tcp_reachable": 696,
+  "handshake_ok": 109,
+  "proxy_request_ok": 106,
+  "download_tested": 103,
+  "published_max": 106
  },
  "security": {
   "reject_by_code": {
-   "ip_literal_sni": 36,
+   "ip_literal_sni": 33,
    "ss_plugin_present": 1,
-   "protocol_not_allowed": 12,
+   "protocol_not_allowed": 7,
    "denied_ip:loopback": 11,
    "dns_unresolved": 302,
    "invalid_domain": 8
@@ -85,12 +85,11 @@
    "skip-cert-verify": 13,
    "servername": 18,
    "sni": 6,
-   "client-fingerprint": 5,
-   "encryption": 146,
-   "auth": 14,
-   "xhttp-opts": 35,
-   "http-opts": 8,
-   "alpn": 5,
+   "client-fingerprint": 1,
+   "encryption": 145,
+   "auth": 47,
+   "xhttp-opts": 25,
+   "alpn": 4,
    "username": 1,
    "security": 11,
    "headerType": 7,
@@ -99,55 +98,56 @@
    "fp": 4,
    "ech": 2,
    "insecure": 4,
+   "http-opts": 6,
    "network": 3,
-   "sub_tag": 77
+   "sub_tag": 75
   },
   "rewritten_fields": {
-   "skip-cert-verify": 1446
+   "skip-cert-verify": 1387
   }
  },
  "tests": {
-  "sample_total": 1830,
+  "sample_total": 1835,
   "latency_ms": {
-   "count": 187,
-   "min": 8,
-   "median": 162,
-   "max": 763,
+   "count": 109,
+   "min": 3,
+   "median": 102,
+   "max": 1189,
    "dist": [
     {
      "label": "<100ms",
-     "count": 40
+     "count": 44
     },
     {
      "label": "100-300ms",
-     "count": 120
+     "count": 55
     },
     {
      "label": "300-800ms",
-     "count": 27
+     "count": 6
     },
     {
      "label": ">=800ms",
-     "count": 0
+     "count": 4
     }
    ]
   },
   "download_mbps": {
-   "count": 183,
-   "min": 0.07,
-   "max": 8.27,
+   "count": 103,
+   "min": 0.05,
+   "max": 13.17,
    "dist": [
     {
      "label": "<0.5",
-     "count": 59
+     "count": 26
     },
     {
      "label": "0.5-2",
-     "count": 108
+     "count": 66
     },
     {
      "label": "2-5",
-     "count": 12
+     "count": 7
     },
     {
      "label": ">=5",
@@ -157,47 +157,47 @@
   }
  },
  "protocols": {
-  "vless": 40,
-  "trojan": 41,
-  "vmess": 17,
-  "http": 12,
-  "ss": 62,
-  "socks5": 12,
-  "anytls": 2
+  "vmess": 15,
+  "socks5": 6,
+  "ss": 59,
+  "anytls": 3,
+  "http": 3,
+  "vless": 19,
+  "trojan": 1
  },
  "subscriptions": {
   "mobile.yaml": {
-   "count": 186,
+   "count": 106,
    "ok": true,
    "error": "",
    "published": true
   },
   "desktop.yaml": {
-   "count": 186,
+   "count": 106,
    "ok": true,
    "error": "",
    "published": true
   },
   "fast.yaml": {
-   "count": 49,
+   "count": 69,
    "ok": true,
    "error": "",
    "published": true
   },
   "stable.yaml": {
-   "count": 175,
+   "count": 98,
    "ok": true,
    "error": "",
    "published": true
   },
   "mobile-compat.yaml": {
-   "count": 144,
+   "count": 84,
    "ok": true,
    "error": "",
    "published": true
   },
   "desktop-compat.yaml": {
-   "count": 144,
+   "count": 84,
    "ok": true,
    "error": "",
    "published": true
