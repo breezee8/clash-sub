@@ -1,32 +1,32 @@
 {
- "run_at": "2026-12-09T13:19:34Z",
+ "run_at": "2026-12-09T18:54:19Z",
  "sources": {
   "ruk1ng001": {
    "name": "Ruk1ng001/freeSub",
    "ok": true,
    "error": "",
-   "items": 372,
-   "bytes": 212188,
+   "items": 295,
+   "bytes": 151277,
    "attempts": 1,
-   "checked_at": "2026-12-09T13:10:47Z"
+   "checked_at": "2026-12-09T18:46:27Z"
   },
   "ermaozi": {
    "name": "ermaozi/get_subscribe",
    "ok": true,
    "error": "",
-   "items": 280,
+   "items": 282,
    "bytes": 658636,
    "attempts": 1,
-   "checked_at": "2026-12-09T13:10:48Z"
+   "checked_at": "2026-12-09T18:46:28Z"
   },
   "pawdroid": {
    "name": "Pawdroid/Free-servers",
    "ok": true,
    "error": "",
    "items": 0,
-   "bytes": 1992,
+   "bytes": 1896,
    "attempts": 1,
-   "checked_at": "2026-12-09T13:10:48Z"
+   "checked_at": "2026-12-09T18:46:28Z"
   },
   "anaer": {
    "name": "anaer/Sub",
@@ -35,16 +35,16 @@
    "items": 1795,
    "bytes": 489431,
    "attempts": 1,
-   "checked_at": "2026-12-09T13:10:49Z"
+   "checked_at": "2026-12-09T18:46:29Z"
   },
   "barabama": {
    "name": "Barabama/FreeNodes",
    "ok": true,
    "error": "",
-   "items": 350,
+   "items": 358,
    "bytes": 174498,
    "attempts": 1,
-   "checked_at": "2026-12-09T13:10:50Z"
+   "checked_at": "2026-12-09T18:46:29Z"
   },
   "w1770946466": {
    "name": "w1770946466/Auto_proxy",
@@ -53,7 +53,7 @@
    "items": 188,
    "bytes": 170740,
    "attempts": 1,
-   "checked_at": "2026-12-09T13:10:50Z"
+   "checked_at": "2026-12-09T18:46:30Z"
   },
   "mahdibland": {
    "name": "mahdibland/ShadowsocksAggregator",
@@ -62,7 +62,7 @@
    "items": 125,
    "bytes": 49255,
    "attempts": 1,
-   "checked_at": "2026-12-09T13:10:50Z"
+   "checked_at": "2026-12-09T18:46:30Z"
   },
   "peasoft": {
    "name": "peasoft/NoMoreWalls",
@@ -71,7 +71,7 @@
    "items": 0,
    "bytes": 426275,
    "attempts": 1,
-   "checked_at": "2026-12-09T13:10:51Z"
+   "checked_at": "2026-12-09T18:46:30Z"
   },
   "ripaojiedian": {
    "name": "ripaojiedian/freenode",
@@ -80,29 +80,29 @@
    "items": 11,
    "bytes": 193373,
    "attempts": 1,
-   "checked_at": "2026-12-09T13:10:51Z"
+   "checked_at": "2026-12-09T18:46:30Z"
   }
  },
  "summary": {
   "ok": true,
-  "final": 281,
-  "candidates": 3121,
-  "security_passed": 2736,
-  "security_rejected": 385,
-  "proxy_request_ok": 281,
+  "final": 266,
+  "candidates": 3054,
+  "security_passed": 2674,
+  "security_rejected": 380,
+  "proxy_request_ok": 266,
   "tiers": {
-   "fast": 159,
-   "stable": 95,
-   "pool": 27
+   "fast": 124,
+   "stable": 106,
+   "pool": 36
   },
   "subscriptions": {
-   "mobile.yaml": 281,
-   "desktop.yaml": 281,
-   "fast.yaml": 159,
-   "stable.yaml": 254,
-   "mobile-compat.yaml": 202,
-   "desktop-compat.yaml": 202
+   "mobile.yaml": 266,
+   "desktop.yaml": 266,
+   "fast.yaml": 124,
+   "stable.yaml": 230,
+   "mobile-compat.yaml": 201,
+   "desktop-compat.yaml": 201
   },
-  "duration_sec": 527.0
+  "duration_sec": 472.3
  }
 }
