@@ -1,9 +1,9 @@
 {
  "meta": {
-  "generated_at": "2026-12-18T06:42:40Z",
-  "run_id": "50240124471",
-  "commit": "d4a971fc",
-  "duration_sec": 895.7,
+  "generated_at": "2026-12-18T12:41:38Z",
+  "run_id": "50295012885",
+  "commit": "7f77e2ec",
+  "duration_sec": 890.4,
   "engine": "clash-sub 2.0"
  },
  "sources": {
@@ -18,12 +18,12 @@
    },
    "ermaozi": {
     "ok": true,
-    "items": 384,
+    "items": 344,
     "error": ""
    },
    "pawdroid": {
     "ok": true,
-    "items": 2,
+    "items": 4,
     "error": ""
    },
    "anaer": {
@@ -43,37 +43,37 @@
    },
    "mahdibland": {
     "ok": true,
-    "items": 71,
+    "items": 72,
     "error": ""
    },
    "peasoft": {
     "ok": true,
-    "items": 29,
+    "items": 0,
     "error": ""
    },
    "ripaojiedian": {
     "ok": true,
-    "items": 14,
+    "items": 15,
     "error": ""
    }
   }
  },
  "funnel": {
-  "candidates": 4227,
-  "parsed": 4227,
-  "deduped": 4227,
-  "security_passed": 3800,
-  "security_rejected": 427,
-  "tcp_reachable": 693,
-  "handshake_ok": 458,
-  "proxy_request_ok": 453,
-  "download_tested": 442,
-  "published_max": 453
+  "candidates": 4162,
+  "parsed": 4162,
+  "deduped": 4162,
+  "security_passed": 3734,
+  "security_rejected": 428,
+  "tcp_reachable": 695,
+  "handshake_ok": 417,
+  "proxy_request_ok": 412,
+  "download_tested": 404,
+  "published_max": 412
  },
  "security": {
   "reject_by_code": {
    "protocol_not_allowed": 17,
-   "ip_literal_sni": 80,
+   "ip_literal_sni": 81,
    "denied_ip:loopback": 11,
    "dns_unresolved": 310,
    "invalid_domain": 8,
@@ -81,16 +81,17 @@
   },
   "dropped_fields": {
    "servername": 27,
-   "tls": 81,
+   "tls": 80,
    "x-toolall-mihomo": 217,
    "delay": 24,
    "skip-cert-verify": 16,
    "sub_tag": 1070,
    "sni": 32,
    "alterId": 1,
+   "client-fingerprint": 1,
    "auth": 1,
-   "encryption": 346,
-   "xhttp-opts": 61,
+   "encryption": 345,
+   "xhttp-opts": 59,
    "security": 11,
    "headerType": 7,
    "ech-opts": 9,
@@ -103,20 +104,20 @@
    "alpn": 25
   },
   "rewritten_fields": {
-   "skip-cert-verify": 2515
+   "skip-cert-verify": 2448
   }
  },
  "tests": {
-  "sample_total": 1863,
+  "sample_total": 1861,
   "latency_ms": {
-   "count": 458,
-   "min": 10,
-   "median": 128,
-   "max": 2695,
+   "count": 417,
+   "min": 11,
+   "median": 126,
+   "max": 1113,
    "dist": [
     {
      "label": "<100ms",
-     "count": 163
+     "count": 129
     },
     {
      "label": "100-300ms",
@@ -124,80 +125,80 @@
     },
     {
      "label": "300-800ms",
-     "count": 27
+     "count": 24
     },
     {
      "label": ">=800ms",
-     "count": 6
+     "count": 2
     }
    ]
   },
   "download_mbps": {
-   "count": 442,
-   "min": 0.05,
-   "max": 11.9,
+   "count": 404,
+   "min": 0.04,
+   "max": 7.87,
    "dist": [
     {
      "label": "<0.5",
-     "count": 86
+     "count": 93
     },
     {
      "label": "0.5-2",
-     "count": 206
+     "count": 194
     },
     {
      "label": "2-5",
-     "count": 141
+     "count": 110
     },
     {
      "label": ">=5",
-     "count": 9
+     "count": 7
     }
    ]
   }
  },
  "protocols": {
-  "ss": 162,
-  "vmess": 149,
-  "http": 11,
-  "vless": 72,
-  "socks5": 55,
-  "trojan": 3,
+  "ss": 159,
+  "vmess": 128,
+  "http": 14,
+  "socks5": 58,
+  "vless": 50,
+  "trojan": 2,
   "anytls": 1
  },
  "subscriptions": {
   "mobile.yaml": {
-   "count": 453,
+   "count": 412,
    "ok": true,
    "error": "",
    "published": true
   },
   "desktop.yaml": {
-   "count": 453,
+   "count": 412,
    "ok": true,
    "error": "",
    "published": true
   },
   "fast.yaml": {
-   "count": 264,
+   "count": 229,
    "ok": true,
    "error": "",
    "published": true
   },
   "stable.yaml": {
-   "count": 427,
+   "count": 397,
    "ok": true,
    "error": "",
    "published": true
   },
   "mobile-compat.yaml": {
-   "count": 380,
+   "count": 361,
    "ok": true,
    "error": "",
    "published": true
   },
   "desktop-compat.yaml": {
-   "count": 380,
+   "count": 361,
    "ok": true,
    "error": "",
    "published": true
