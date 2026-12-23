@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-23T06:49:35Z",
+ "run_at": "2026-12-23T12:44:02Z",
  "sources": {
   "ruk1ng001": {
    "name": "Ruk1ng001/freeSub",
@@ -8,25 +8,25 @@
    "items": 319,
    "bytes": 163368,
    "attempts": 1,
-   "checked_at": "2026-12-23T06:37:03Z"
+   "checked_at": "2026-12-23T12:32:02Z"
   },
   "ermaozi": {
    "name": "ermaozi/get_subscribe",
    "ok": true,
    "error": "",
-   "items": 380,
-   "bytes": 767031,
+   "items": 369,
+   "bytes": 749240,
    "attempts": 1,
-   "checked_at": "2026-12-23T06:37:04Z"
+   "checked_at": "2026-12-23T12:32:03Z"
   },
   "pawdroid": {
    "name": "Pawdroid/Free-servers",
    "ok": true,
    "error": "",
    "items": 0,
-   "bytes": 2632,
+   "bytes": 2592,
    "attempts": 1,
-   "checked_at": "2026-12-23T06:37:04Z"
+   "checked_at": "2026-12-23T12:32:03Z"
   },
   "anaer": {
    "name": "anaer/Sub",
@@ -35,16 +35,16 @@
    "items": 1795,
    "bytes": 489431,
    "attempts": 1,
-   "checked_at": "2026-12-23T06:37:05Z"
+   "checked_at": "2026-12-23T12:32:04Z"
   },
   "barabama": {
    "name": "Barabama/FreeNodes",
    "ok": true,
    "error": "",
-   "items": 2411,
+   "items": 2416,
    "bytes": 951369,
    "attempts": 1,
-   "checked_at": "2026-12-23T06:37:07Z"
+   "checked_at": "2026-12-23T12:32:07Z"
   },
   "w1770946466": {
    "name": "w1770946466/Auto_proxy",
@@ -53,25 +53,25 @@
    "items": 184,
    "bytes": 170740,
    "attempts": 1,
-   "checked_at": "2026-12-23T06:37:07Z"
+   "checked_at": "2026-12-23T12:32:07Z"
   },
   "mahdibland": {
    "name": "mahdibland/ShadowsocksAggregator",
    "ok": true,
    "error": "",
-   "items": 17,
+   "items": 18,
    "bytes": 45748,
    "attempts": 1,
-   "checked_at": "2026-12-23T06:37:08Z"
+   "checked_at": "2026-12-23T12:32:07Z"
   },
   "peasoft": {
    "name": "peasoft/NoMoreWalls",
    "ok": true,
    "error": "",
-   "items": 13,
-   "bytes": 468995,
+   "items": 0,
+   "bytes": 467132,
    "attempts": 1,
-   "checked_at": "2026-12-23T06:37:08Z"
+   "checked_at": "2026-12-23T12:32:08Z"
   },
   "ripaojiedian": {
    "name": "ripaojiedian/freenode",
@@ -80,29 +80,29 @@
    "items": 16,
    "bytes": 197041,
    "attempts": 1,
-   "checked_at": "2026-12-23T06:37:08Z"
+   "checked_at": "2026-12-23T12:32:08Z"
   }
  },
  "summary": {
   "ok": true,
-  "final": 358,
-  "candidates": 5135,
-  "security_passed": 4700,
-  "security_rejected": 435,
-  "proxy_request_ok": 358,
+  "final": 323,
+  "candidates": 5117,
+  "security_passed": 4678,
+  "security_rejected": 439,
+  "proxy_request_ok": 323,
   "tiers": {
-   "fast": 165,
-   "stable": 178,
+   "fast": 182,
+   "stable": 126,
    "pool": 15
   },
   "subscriptions": {
-   "mobile.yaml": 358,
-   "desktop.yaml": 358,
-   "fast.yaml": 165,
-   "stable.yaml": 343,
-   "mobile-compat.yaml": 310,
-   "desktop-compat.yaml": 310
+   "mobile.yaml": 323,
+   "desktop.yaml": 323,
+   "fast.yaml": 182,
+   "stable.yaml": 308,
+   "mobile-compat.yaml": 279,
+   "desktop-compat.yaml": 279
   },
-  "duration_sec": 751.7
+  "duration_sec": 720.4
  }
 }
