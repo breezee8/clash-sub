@@ -1,9 +1,9 @@
 {
  "meta": {
-  "generated_at": "2026-12-24T00:41:03Z",
-  "run_id": "51472796340",
-  "commit": "32440028",
-  "duration_sec": 920.8,
+  "generated_at": "2026-12-24T06:50:06Z",
+  "run_id": "51528312025",
+  "commit": "6ddaf6b1",
+  "duration_sec": 687.9,
   "engine": "clash-sub 2.0"
  },
  "sources": {
@@ -13,12 +13,12 @@
   "detail": {
    "ruk1ng001": {
     "ok": true,
-    "items": 319,
+    "items": 329,
     "error": ""
    },
    "ermaozi": {
     "ok": true,
-    "items": 285,
+    "items": 283,
     "error": ""
    },
    "pawdroid": {
@@ -28,12 +28,12 @@
    },
    "anaer": {
     "ok": true,
-    "items": 2422,
+    "items": 2423,
     "error": ""
    },
    "barabama": {
     "ok": true,
-    "items": 2406,
+    "items": 2407,
     "error": ""
    },
    "w1770946466": {
@@ -43,7 +43,7 @@
    },
    "mahdibland": {
     "ok": true,
-    "items": 22,
+    "items": 19,
     "error": ""
    },
    "peasoft": {
@@ -59,65 +59,64 @@
   }
  },
  "funnel": {
-  "candidates": 5654,
-  "parsed": 5654,
-  "deduped": 5654,
-  "security_passed": 5424,
-  "security_rejected": 230,
-  "tcp_reachable": 697,
-  "handshake_ok": 305,
-  "proxy_request_ok": 303,
-  "download_tested": 291,
-  "published_max": 303
+  "candidates": 5661,
+  "parsed": 5661,
+  "deduped": 5661,
+  "security_passed": 5427,
+  "security_rejected": 234,
+  "tcp_reachable": 695,
+  "handshake_ok": 298,
+  "proxy_request_ok": 291,
+  "download_tested": 286,
+  "published_max": 291
  },
  "security": {
   "reject_by_code": {
-   "protocol_not_allowed": 38,
-   "ip_literal_sni": 58,
+   "protocol_not_allowed": 41,
+   "ip_literal_sni": 59,
    "denied_ip:loopback": 10,
    "dns_unresolved": 117,
    "invalid_domain": 6,
    "dns_points_to_denied:loopback": 1
   },
   "dropped_fields": {
-   "servername": 32,
-   "tls": 101,
-   "x-toolall-mihomo": 139,
-   "sub_tag": 2063,
+   "x-toolall-mihomo": 145,
+   "sub_tag": 2064,
    "sni": 67,
-   "country": 1,
-   "delay": 3,
    "username": 1,
-   "alterId": 1,
-   "http-opts": 6,
+   "country": 1,
+   "tls": 98,
    "encryption": 258,
    "xhttp-opts": 41,
+   "delay": 2,
    "security": 11,
    "headerType": 7,
    "ech-opts": 9,
+   "servername": 30,
    "allowInsecure": 4,
    "fp": 4,
    "ech": 2,
    "insecure": 4,
+   "http-opts": 5,
    "network": 2,
    "skip-cert-verify": 33,
    "alpn": 20
   },
   "rewritten_fields": {
-   "skip-cert-verify": 3680
+   "skip-cert-verify": 3685
   }
  },
  "tests": {
-  "sample_total": 1792,
+  "sample_total": 1813,
   "latency_ms": {
-   "count": 305,
-   "min": 9,
-   "median": 156,
-   "max": 1501,
+   "count": 298,
+   "min": 8,
+   "median": 168,
+   "max": 1677,
    "dist": [
     {
      "label": "<100ms",
-     "count": 56
+     "count": 37
     },
     {
      "label": "100-300ms",
@@ -125,80 +124,79 @@
     },
     {
      "label": "300-800ms",
-     "count": 12
+     "count": 20
     },
     {
      "label": ">=800ms",
-     "count": 2
+     "count": 6
     }
    ]
   },
   "download_mbps": {
-   "count": 291,
-   "min": 0.09,
-   "max": 10.29,
+   "count": 286,
+   "min": 0.04,
+   "max": 9.6,
    "dist": [
     {
      "label": "<0.5",
-     "count": 67
+     "count": 78
     },
     {
      "label": "0.5-2",
-     "count": 192
+     "count": 188
     },
     {
      "label": "2-5",
-     "count": 26
+     "count": 19
     },
     {
      "label": ">=5",
-     "count": 6
+     "count": 1
     }
    ]
   }
  },
  "protocols": {
-  "vless": 39,
-  "trojan": 4,
-  "anytls": 2,
-  "vmess": 35,
-  "http": 24,
-  "socks5": 53,
-  "ss": 146
+  "vmess": 19,
+  "http": 32,
+  "ss": 137,
+  "socks5": 57,
+  "vless": 45,
+  "trojan": 1
  },
  "subscriptions": {
   "mobile.yaml": {
-   "count": 303,
+   "count": 291,
    "ok": true,
    "error": "",
    "published": true
   },
   "desktop.yaml": {
-   "count": 303,
+   "count": 291,
    "ok": true,
    "error": "",
    "published": true
   },
   "fast.yaml": {
-   "count": 104,
+   "count": 66,
    "ok": true,
    "error": "",
    "published": true
   },
   "stable.yaml": {
-   "count": 290,
+   "count": 273,
    "ok": true,
    "error": "",
    "published": true
   },
   "mobile-compat.yaml": {
-   "count": 262,
+   "count": 246,
    "ok": true,
    "error": "",
    "published": true
   },
   "desktop-compat.yaml": {
-   "count": 262,
+   "count": 246,
    "ok": true,
    "error": "",
    "published": true

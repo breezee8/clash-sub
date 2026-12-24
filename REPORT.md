@@ -1,9 +1,9 @@
 # REPORT
 
-> 生成时间：2026-12-24T00:41:03Z  
-> 运行 ID：`51472796340`  
-> Commit：`32440028`  
-> 耗时：920.8 秒
+> 生成时间：2026-12-24T06:50:06Z  
+> 运行 ID：`51528312025`  
+> Commit：`6ddaf6b1`  
+> 耗时：687.9 秒
 
 ## 一、来源
 
@@ -13,13 +13,13 @@
 
 | 源 | 状态 | 抓取 | 错误 |
 |---|---|---|---|
-| ruk1ng001 | ✅ | 319 | — |
-| ermaozi | ✅ | 285 | — |
+| ruk1ng001 | ✅ | 329 | — |
+| ermaozi | ✅ | 283 | — |
 | pawdroid | ✅ | 0 | — |
-| anaer | ✅ | 2422 | — |
-| barabama | ✅ | 2406 | — |
+| anaer | ✅ | 2423 | — |
+| barabama | ✅ | 2407 | — |
 | w1770946466 | ✅ | 184 | — |
-| mahdibland | ✅ | 22 | — |
+| mahdibland | ✅ | 19 | — |
 | peasoft | ✅ | 0 | — |
 | ripaojiedian | ✅ | 16 | — |
 
@@ -27,79 +27,78 @@
 
 | 阶段 | 数量 | 占候选 |
 |---|---|---|
-| 候选池 | 5654 | 100% |
-| 解析成功 | 5654 | 100% |
-| 去重后 | 5654 | 100% |
-| 安全通过 | 5424 | 96% |
-| TCP 可达 | 697 | 13% |
-| 握手成功 | 305 | 6% |
-| 代理请求成功 | 303 | 6% |
-| 测速成功 | 291 | 5% |
+| 候选池 | 5661 | 100% |
+| 解析成功 | 5661 | 100% |
+| 去重后 | 5661 | 100% |
+| 安全通过 | 5427 | 96% |
+| TCP 可达 | 695 | 13% |
+| 握手成功 | 298 | 5% |
+| 代理请求成功 | 291 | 5% |
+| 测速成功 | 286 | 5% |
 
 ## 三、安全
 
-- 拒绝：230 个
+- 拒绝：234 个
 
 | 拒绝码 | 数量 |
 |---|---|
 | `dns_unresolved` | 117 |
-| `ip_literal_sni` | 58 |
-| `protocol_not_allowed` | 38 |
+| `ip_literal_sni` | 59 |
+| `protocol_not_allowed` | 41 |
 | `denied_ip:loopback` | 10 |
 | `invalid_domain` | 6 |
 | `dns_points_to_denied:loopback` | 1 |
 
-- 丢弃未知字段：`{"servername": 32, "tls": 101, "x-toolall-mihomo": 139, "sub_tag": 2063, "sni": 67, "country": 1, "delay": 3, "username": 1, "alterId": 1, "http-opts": 6, "encryption": 258, "xhttp-opts": 41, "security": 11, "headerType": 7, "ech-opts": 9, "allowInsecure": 4, "fp": 4, "ech": 2, "insecure": 4, "network": 2, "skip-cert-verify": 33, "alpn": 20}`
-- 强制改写字段：`{"skip-cert-verify": 3680}`
+- 丢弃未知字段：`{"x-toolall-mihomo": 145, "sub_tag": 2064, "sni": 67, "username": 1, "country": 1, "tls": 98, "encryption": 258, "xhttp-opts": 41, "delay": 2, "security": 11, "headerType": 7, "ech-opts": 9, "servername": 30, "allowInsecure": 4, "fp": 4, "ech": 2, "insecure": 4, "http-opts": 5, "network": 2, "skip-cert-verify": 33, "alpn": 20}`
+- 强制改写字段：`{"skip-cert-verify": 3685}`
 
 ## 四、性能
 
 ### 延迟（实测）
 
-- 样本：305
-- 最小 / 中位 / 最大：9 / 156 / 1501 ms
+- 样本：298
+- 最小 / 中位 / 最大：8 / 168 / 1677 ms
 
 | 区间 | 数量 |
 |---|---|
-| <100ms | 56 |
+| <100ms | 37 |
 | 100-300ms | 235 |
-| 300-800ms | 12 |
-| >=800ms | 2 |
+| 300-800ms | 20 |
+| >=800ms | 6 |
 
 ### 下载速度（实测）
 
-- 样本：291
-- 最小 / 最大：0.09 / 10.29 Mbps
+- 样本：286
+- 最小 / 最大：0.04 / 9.6 Mbps
 
 | 区间 | 数量 |
 |---|---|
-| <0.5 | 67 |
-| 0.5-2 | 192 |
-| 2-5 | 26 |
-| >=5 | 6 |
+| <0.5 | 78 |
+| 0.5-2 | 188 |
+| 2-5 | 19 |
+| >=5 | 1 |
 
 ## 五、协议分布
 
 | 协议 | 数量 |
 |---|---|
-| ss | 146 |
-| socks5 | 53 |
-| vless | 39 |
-| vmess | 35 |
-| http | 24 |
-| trojan | 4 |
-| anytls | 2 |
+| ss | 137 |
+| socks5 | 57 |
+| vless | 45 |
+| http | 32 |
+| vmess | 19 |
+| trojan | 1 |
 
 ## 六、订阅发布
 
 | 文件 | 节点数 | 状态 |
 |---|---|---|
-| `mobile.yaml` | 303 | ✅ |
-| `desktop.yaml` | 303 | ✅ |
-| `fast.yaml` | 104 | ✅ |
-| `stable.yaml` | 290 | ✅ |
-| `mobile-compat.yaml` | 262 | ✅ |
-| `desktop-compat.yaml` | 262 | ✅ |
+| `mobile.yaml` | 291 | ✅ |
+| `desktop.yaml` | 291 | ✅ |
+| `fast.yaml` | 66 | ✅ |
+| `stable.yaml` | 273 | ✅ |
+| `mobile-compat.yaml` | 246 | ✅ |
+| `desktop-compat.yaml` | 246 | ✅ |
 
 ---
 
