@@ -1,9 +1,9 @@
 {
  "meta": {
-  "generated_at": "2026-12-27T00:29:35Z",
-  "run_id": "52030743505",
-  "commit": "8ca4ecd8",
-  "duration_sec": 517.2,
+  "generated_at": "2026-12-27T06:38:01Z",
+  "run_id": "52068719276",
+  "commit": "4a28e603",
+  "duration_sec": 684.3,
   "engine": "clash-sub 2.0"
  },
  "sources": {
@@ -18,7 +18,7 @@
    },
    "ermaozi": {
     "ok": true,
-    "items": 479,
+    "items": 513,
     "error": ""
    },
    "pawdroid": {
@@ -33,7 +33,7 @@
    },
    "barabama": {
     "ok": true,
-    "items": 2429,
+    "items": 2435,
     "error": ""
    },
    "w1770946466": {
@@ -43,12 +43,12 @@
    },
    "mahdibland": {
     "ok": true,
-    "items": 26,
+    "items": 28,
     "error": ""
    },
    "peasoft": {
     "ok": true,
-    "items": 16,
+    "items": 13,
     "error": ""
    },
    "ripaojiedian": {
@@ -59,134 +59,134 @@
   }
  },
  "funnel": {
-  "candidates": 3729,
-  "parsed": 3729,
-  "deduped": 3729,
-  "security_passed": 3506,
-  "security_rejected": 223,
+  "candidates": 3768,
+  "parsed": 3768,
+  "deduped": 3768,
+  "security_passed": 3527,
+  "security_rejected": 241,
   "tcp_reachable": 698,
-  "handshake_ok": 306,
-  "proxy_request_ok": 299,
-  "download_tested": 293,
-  "published_max": 299
+  "handshake_ok": 305,
+  "proxy_request_ok": 297,
+  "download_tested": 289,
+  "published_max": 297
  },
  "security": {
   "reject_by_code": {
-   "dns_unresolved": 123,
-   "protocol_not_allowed": 44,
-   "ip_literal_sni": 43,
+   "dns_unresolved": 136,
+   "protocol_not_allowed": 47,
+   "ip_literal_sni": 45,
    "denied_ip:loopback": 10,
    "invalid_domain": 3
   },
   "dropped_fields": {
-   "x-toolall-mihomo": 135,
-   "sub_tag": 2081,
-   "tls": 95,
+   "x-toolall-mihomo": 138,
+   "sub_tag": 2087,
+   "tls": 93,
+   "encryption": 143,
+   "xhttp-opts": 38,
+   "http-opts": 4,
    "auth": 2,
-   "encryption": 138,
-   "http-opts": 2,
-   "xhttp-opts": 32,
-   "alpn": 22,
    "skip-cert-verify": 32,
    "sni": 66,
-   "servername": 23
+   "servername": 23,
+   "alpn": 21
   },
   "rewritten_fields": {
-   "skip-cert-verify": 2662
+   "skip-cert-verify": 2682
   }
  },
  "tests": {
   "sample_total": 1128,
   "latency_ms": {
-   "count": 306,
-   "min": 7,
-   "median": 107,
-   "max": 2193,
+   "count": 305,
+   "min": 20,
+   "median": 166,
+   "max": 1958,
    "dist": [
     {
      "label": "<100ms",
-     "count": 122
+     "count": 43
     },
     {
      "label": "100-300ms",
-     "count": 165
+     "count": 243
     },
     {
      "label": "300-800ms",
-     "count": 17
+     "count": 14
     },
     {
      "label": ">=800ms",
-     "count": 2
+     "count": 5
     }
    ]
   },
   "download_mbps": {
-   "count": 293,
-   "min": 0.09,
-   "max": 17.09,
+   "count": 289,
+   "min": 0.05,
+   "max": 4.94,
    "dist": [
     {
      "label": "<0.5",
-     "count": 68
+     "count": 57
     },
     {
      "label": "0.5-2",
-     "count": 191
+     "count": 205
     },
     {
      "label": "2-5",
-     "count": 22
+     "count": 27
     },
     {
      "label": ">=5",
-     "count": 12
+     "count": 0
     }
    ]
   }
  },
  "protocols": {
-  "ss": 147,
-  "vmess": 23,
-  "trojan": 4,
-  "vless": 61,
-  "http": 24,
-  "socks5": 38,
-  "anytls": 2
+  "vless": 51,
+  "anytls": 2,
+  "ss": 153,
+  "http": 26,
+  "socks5": 37,
+  "vmess": 26,
+  "trojan": 2
  },
  "subscriptions": {
   "mobile.yaml": {
-   "count": 299,
+   "count": 297,
    "ok": true,
    "error": "",
    "published": true
   },
   "desktop.yaml": {
-   "count": 299,
+   "count": 297,
    "ok": true,
    "error": "",
    "published": true
   },
   "fast.yaml": {
-   "count": 201,
+   "count": 74,
    "ok": true,
    "error": "",
    "published": true
   },
   "stable.yaml": {
-   "count": 287,
+   "count": 283,
    "ok": true,
    "error": "",
    "published": true
   },
   "mobile-compat.yaml": {
-   "count": 236,
+   "count": 244,
    "ok": true,
    "error": "",
    "published": true
   },
   "desktop-compat.yaml": {
-   "count": 236,
+   "count": 244,
    "ok": true,
    "error": "",
    "published": true
