@@ -1,9 +1,9 @@
 {
  "meta": {
-  "generated_at": "2026-12-28T12:43:12Z",
-  "run_id": "52296196008",
-  "commit": "57ffc177",
-  "duration_sec": 440.7,
+  "generated_at": "2026-12-28T18:44:27Z",
+  "run_id": "52358367701",
+  "commit": "8238eebc",
+  "duration_sec": 901.8,
   "engine": "clash-sub 2.0"
  },
  "sources": {
@@ -62,19 +62,19 @@
   "candidates": 3627,
   "parsed": 3627,
   "deduped": 3627,
-  "security_passed": 3458,
-  "security_rejected": 169,
-  "tcp_reachable": 697,
+  "security_passed": 3457,
+  "security_rejected": 170,
+  "tcp_reachable": 698,
   "handshake_ok": 333,
-  "proxy_request_ok": 323,
-  "download_tested": 317,
-  "published_max": 323
+  "proxy_request_ok": 329,
+  "download_tested": 315,
+  "published_max": 329
  },
  "security": {
   "reject_by_code": {
    "protocol_not_allowed": 39,
    "ip_literal_sni": 45,
-   "dns_unresolved": 75,
+   "dns_unresolved": 76,
    "denied_ip:loopback": 10
   },
   "dropped_fields": {
@@ -86,7 +86,7 @@
    "tls": 58,
    "auth": 1,
    "xhttp-opts": 47,
-   "alpn": 22,
+   "alpn": 21,
    "http-opts": 2,
    "delay": 1,
    "skip-cert-verify": 32,
@@ -97,71 +97,71 @@
   }
  },
  "tests": {
-  "sample_total": 1092,
+  "sample_total": 1103,
   "latency_ms": {
    "count": 333,
-   "min": 7,
-   "median": 106,
-   "max": 1353,
+   "min": 4,
+   "median": 110,
+   "max": 2147,
    "dist": [
     {
      "label": "<100ms",
-     "count": 139
+     "count": 128
     },
     {
      "label": "100-300ms",
-     "count": 181
+     "count": 196
     },
     {
      "label": "300-800ms",
-     "count": 12
+     "count": 7
     },
     {
      "label": ">=800ms",
-     "count": 1
+     "count": 2
     }
    ]
   },
   "download_mbps": {
-   "count": 317,
-   "min": 0.07,
-   "max": 14.26,
+   "count": 315,
+   "min": 0.1,
+   "max": 13.39,
    "dist": [
     {
      "label": "<0.5",
-     "count": 49
+     "count": 42
     },
     {
      "label": "0.5-2",
-     "count": 230
+     "count": 234
     },
     {
      "label": "2-5",
-     "count": 29
+     "count": 28
     },
     {
      "label": ">=5",
-     "count": 9
+     "count": 11
     }
    ]
   }
  },
  "protocols": {
-  "ss": 155,
   "vmess": 55,
-  "vless": 73,
-  "socks5": 26,
-  "http": 14
+  "ss": 162,
+  "vless": 74,
+  "http": 14,
+  "socks5": 24
  },
  "subscriptions": {
   "mobile.yaml": {
-   "count": 323,
+   "count": 329,
    "ok": true,
    "error": "",
    "published": true
   },
   "desktop.yaml": {
-   "count": 323,
+   "count": 329,
    "ok": true,
    "error": "",
    "published": true
@@ -173,19 +173,19 @@
    "published": true
   },
   "stable.yaml": {
-   "count": 315,
+   "count": 326,
    "ok": true,
    "error": "",
    "published": true
   },
   "mobile-compat.yaml": {
-   "count": 250,
+   "count": 255,
    "ok": true,
    "error": "",
    "published": true
   },
   "desktop-compat.yaml": {
-   "count": 250,
+   "count": 255,
    "ok": true,
    "error": "",
    "published": true
