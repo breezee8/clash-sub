@@ -1,9 +1,9 @@
 # REPORT
 
-> 生成时间：2026-12-31T13:44:17Z  
-> 运行 ID：`52974090546`  
-> Commit：`13b9e849`  
-> 耗时：542.4 秒
+> 生成时间：2026-12-31T23:02:14Z  
+> 运行 ID：`53051512790`  
+> Commit：`a6f95aee`  
+> 耗时：496.9 秒
 
 ## 一、来源
 
@@ -15,26 +15,26 @@
 |---|---|---|---|
 | ruk1ng001 | ✅ | 344 | — |
 | ermaozi | ✅ | 312 | — |
-| pawdroid | ✅ | 1 | — |
-| anaer | ✅ | 1869 | — |
-| barabama | ✅ | 3632 | — |
+| pawdroid | ✅ | 0 | — |
+| anaer | ✅ | 1830 | — |
+| barabama | ✅ | 3636 | — |
 | w1770946466 | ✅ | 184 | — |
 | mahdibland | ✅ | 13 | — |
-| peasoft | ✅ | 0 | — |
+| peasoft | ✅ | 7 | — |
 | ripaojiedian | ✅ | 18 | — |
 
 ## 二、漏斗
 
 | 阶段 | 数量 | 占候选 |
 |---|---|---|
-| 候选池 | 6373 | 100% |
-| 解析成功 | 6373 | 100% |
-| 去重后 | 6373 | 100% |
-| 安全通过 | 6186 | 97% |
+| 候选池 | 6344 | 100% |
+| 解析成功 | 6344 | 100% |
+| 去重后 | 6344 | 100% |
+| 安全通过 | 6157 | 97% |
 | TCP 可达 | 699 | 11% |
-| 握手成功 | 195 | 3% |
-| 代理请求成功 | 191 | 3% |
-| 测速成功 | 184 | 3% |
+| 握手成功 | 193 | 3% |
+| 代理请求成功 | 189 | 3% |
+| 测速成功 | 189 | 3% |
 
 ## 三、安全
 
@@ -42,61 +42,61 @@
 
 | 拒绝码 | 数量 |
 |---|---|
-| `dns_unresolved` | 78 |
-| `ip_literal_sni` | 55 |
+| `dns_unresolved` | 73 |
+| `ip_literal_sni` | 60 |
 | `protocol_not_allowed` | 40 |
 | `denied_ip:loopback` | 10 |
 | `invalid_domain` | 4 |
 
-- 丢弃未知字段：`{"sub_tag": 3281, "x-toolall-mihomo": 256, "encryption": 181, "http-opts": 5, "country": 1, "delay": 1, "tls": 98, "xhttp-opts": 43, "alpn": 21, "auth": 2, "skip-cert-verify": 25, "servername": 29, "sni": 11}`
-- 强制改写字段：`{"skip-cert-verify": 4244}`
+- 丢弃未知字段：`{"sub_tag": 3285, "x-toolall-mihomo": 257, "encryption": 180, "http-opts": 4, "country": 1, "delay": 2, "tls": 98, "xhttp-opts": 41, "alpn": 21, "auth": 2, "skip-cert-verify": 25, "servername": 29, "sni": 11}`
+- 强制改写字段：`{"skip-cert-verify": 4225}`
 
 ## 四、性能
 
 ### 延迟（实测）
 
-- 样本：195
-- 最小 / 中位 / 最大：8 / 113 / 360 ms
+- 样本：193
+- 最小 / 中位 / 最大：5 / 149 / 3272 ms
 
 | 区间 | 数量 |
 |---|---|
-| <100ms | 67 |
-| 100-300ms | 117 |
-| 300-800ms | 11 |
-| >=800ms | 0 |
+| <100ms | 29 |
+| 100-300ms | 155 |
+| 300-800ms | 7 |
+| >=800ms | 2 |
 
 ### 下载速度（实测）
 
-- 样本：184
-- 最小 / 最大：0.05 / 13.74 Mbps
+- 样本：189
+- 最小 / 最大：0.09 / 14.78 Mbps
 
 | 区间 | 数量 |
 |---|---|
 | <0.5 | 41 |
-| 0.5-2 | 127 |
+| 0.5-2 | 131 |
 | 2-5 | 14 |
-| >=5 | 2 |
+| >=5 | 3 |
 
 ## 五、协议分布
 
 | 协议 | 数量 |
 |---|---|
-| ss | 119 |
+| ss | 109 |
 | socks5 | 36 |
-| vless | 23 |
+| vless | 25 |
+| vmess | 10 |
 | http | 9 |
-| vmess | 4 |
 
 ## 六、订阅发布
 
 | 文件 | 节点数 | 状态 |
 |---|---|---|
-| `mobile.yaml` | 191 | ✅ |
-| `desktop.yaml` | 191 | ✅ |
-| `fast.yaml` | 116 | ✅ |
-| `stable.yaml` | 190 | ✅ |
-| `mobile-compat.yaml` | 168 | ✅ |
-| `desktop-compat.yaml` | 168 | ✅ |
+| `mobile.yaml` | 189 | ✅ |
+| `desktop.yaml` | 189 | ✅ |
+| `fast.yaml` | 88 | ✅ |
+| `stable.yaml` | 185 | ✅ |
+| `mobile-compat.yaml` | 164 | ✅ |
+| `desktop-compat.yaml` | 164 | ✅ |
 
 ---
 
